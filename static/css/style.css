@@ -831,10 +831,13 @@ textarea:focus-visible {
     }
 }
 .smart-city-page {
+    min-height: 100vh;
+    color: #eaf6ff;
+
     background:
         linear-gradient(
-            rgba(3, 15, 35, 0.55),
-            rgba(3, 15, 35, 0.65)
+            rgba(2, 15, 35, 0.25),
+            rgba(2, 15, 35, 0.38)
         ),
         url("../images/smart-city-bg.png");
 
@@ -1447,4 +1450,39 @@ textarea:focus-visible {
         flex-direction: column;
         align-items: flex-start;
     }
+}
+/* GLASS DASHBOARD CARDS */
+
+.sc-kpi-card {
+    background: rgba(5, 39, 70, 0.72);
+
+    border: 1px solid rgba(45, 205, 255, 0.75);
+    border-radius: 20px;
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.25),
+        inset 0 0 20px rgba(50, 180, 255, 0.06);
+}
+
+.sc-kpi-card:hover {
+    background: rgba(5, 48, 83, 0.8);
+    border-color: #21d5ff;
+
+    box-shadow:
+        0 8px 30px rgba(0, 160, 255, 0.2),
+        0 0 18px rgba(0, 190, 255, 0.15);
+}
+/* GLASS HEADER AND NAVIGATION */
+
+.sc-header {
+    background: rgba(3, 23, 47, 0.55);
+    backdrop-filter: blur(8px);
+}
+
+.sc-navigation {
+    background: rgba(3, 22, 45, 0.82);
+    backdrop-filter: blur(12px);
 }
