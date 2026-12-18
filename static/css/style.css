@@ -1529,3 +1529,357 @@ textarea:focus-visible {
         flex-direction: column;
     }
 }
+
+/* ==========================================
+   DEVICES PAGE - FUTURISTIC GLASS DESIGN
+========================================== */
+
+.devices-main {
+    max-width: 1450px;
+    margin: 0 auto;
+    padding: 40px 35px;
+}
+
+/* Main panels */
+
+.devices-panel {
+    background: rgba(4, 30, 57, 0.78);
+    border: 1px solid rgba(45, 205, 255, 0.55);
+    border-radius: 18px;
+    padding: 28px;
+    margin-bottom: 30px;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.25),
+        inset 0 0 25px rgba(45, 180, 255, 0.04);
+}
+
+.devices-panel:hover {
+    border-color: rgba(45, 205, 255, 0.85);
+}
+
+/* Section heading */
+
+.devices-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.devices-heading-icon {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #35d8ff;
+    font-size: 25px;
+
+    background: rgba(25, 160, 220, 0.15);
+    border: 1px solid rgba(45, 205, 255, 0.5);
+    border-radius: 12px;
+}
+
+.devices-section-heading h3 {
+    color: #eaf8ff;
+    font-size: 21px;
+    margin: 0 0 6px;
+}
+
+.devices-section-heading p {
+    color: #9ebbd0;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Add device form */
+
+.device-add-form {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: end;
+}
+
+.device-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.device-form-group label {
+    color: #b9eaff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.device-form-group input,
+.device-form-group select {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 46px;
+
+    padding: 12px 14px;
+
+    color: #eaf8ff;
+    background: rgba(2, 19, 39, 0.8);
+
+    border: 1px solid rgba(66, 177, 220, 0.4);
+    border-radius: 9px;
+
+    outline: none;
+    font-size: 14px;
+    transition: 0.25s;
+}
+
+.device-form-group input::placeholder {
+    color: #7895aa;
+}
+
+.device-form-group select option {
+    color: #eaf8ff;
+    background: #082441;
+}
+
+.device-form-group input:focus,
+.device-form-group select:focus {
+    border-color: #28d5ff;
+    box-shadow: 0 0 12px rgba(40, 213, 255, 0.2);
+}
+
+/* Add button */
+
+.device-add-btn {
+    min-height: 46px;
+    padding: 12px 20px;
+
+    color: #031c30;
+    background: linear-gradient(135deg, #36d9ff, #159acb);
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.device-add-btn:hover {
+    background: linear-gradient(135deg, #75e8ff, #27b9ec);
+    box-shadow: 0 0 18px rgba(40, 213, 255, 0.35);
+    transform: translateY(-2px);
+}
+
+/* Registered devices table */
+
+.devices-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.devices-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+.devices-table thead {
+    background: rgba(14, 83, 122, 0.35);
+}
+
+.devices-table th {
+    padding: 16px 14px;
+    text-align: left;
+
+    color: #65dcff;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+
+    border-bottom: 1px solid rgba(45, 205, 255, 0.35);
+}
+
+.devices-table td {
+    padding: 16px 14px;
+
+    color: #d7eaf6;
+    font-size: 13px;
+
+    border-bottom: 1px solid rgba(130, 190, 220, 0.12);
+}
+
+.devices-table tbody tr {
+    transition: background 0.2s;
+}
+
+.devices-table tbody tr:hover {
+    background: rgba(28, 144, 190, 0.12);
+}
+
+.device-id {
+    color: #6edfff !important;
+    font-weight: 700;
+}
+
+.device-name-cell {
+    color: #ffffff !important;
+    font-weight: 600;
+}
+
+/* Device status */
+
+.device-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 7px 11px;
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    display: inline-block;
+    border-radius: 50%;
+}
+
+.device-status.online {
+    color: #65f0b1;
+    background: rgba(35, 210, 130, 0.12);
+    border: 1px solid rgba(65, 230, 155, 0.3);
+}
+
+.device-status.online .status-dot {
+    background: #42e99c;
+    box-shadow: 0 0 8px #42e99c;
+}
+
+.device-status.offline {
+    color: #ff9999;
+    background: rgba(255, 75, 75, 0.1);
+    border: 1px solid rgba(255, 100, 100, 0.3);
+}
+
+.device-status.offline .status-dot {
+    background: #ff6666;
+    box-shadow: 0 0 8px #ff6666;
+}
+
+/* Device action buttons */
+
+.device-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.device-action-btn {
+    padding: 8px 12px;
+    border-radius: 7px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.turn-on-btn {
+    color: #6af0b2;
+    background: rgba(35, 210, 130, 0.12);
+    border: 1px solid rgba(65, 230, 155, 0.45);
+}
+
+.turn-on-btn:hover {
+    background: rgba(35, 210, 130, 0.25);
+}
+
+.turn-off-btn {
+    color: #ffd477;
+    background: rgba(255, 180, 50, 0.1);
+    border: 1px solid rgba(255, 190, 70, 0.4);
+}
+
+.turn-off-btn:hover {
+    background: rgba(255, 180, 50, 0.23);
+}
+
+.delete-btn {
+    color: #ff9292;
+    background: rgba(255, 65, 65, 0.1);
+    border: 1px solid rgba(255, 90, 90, 0.4);
+}
+
+.delete-btn:hover {
+    background: rgba(255, 65, 65, 0.25);
+}
+
+/* Empty state */
+
+.devices-empty {
+    padding: 45px 15px !important;
+    text-align: center;
+}
+
+.devices-empty-icon {
+    color: #43d9ff;
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.devices-empty strong {
+    display: block;
+    color: #eaf8ff;
+    font-size: 16px;
+}
+
+.devices-empty p {
+    color: #9ebbd0;
+    font-size: 13px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+    .device-add-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .device-add-btn {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 600px) {
+    .devices-main {
+        padding: 25px 15px;
+    }
+
+    .devices-panel {
+        padding: 18px;
+    }
+
+    .device-add-form {
+        grid-template-columns: 1fr;
+    }
+
+    .device-add-btn {
+        grid-column: auto;
+    }
+
+    .devices-section-heading h3 {
+        font-size: 18px;
+    }
+}
