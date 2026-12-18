@@ -1486,3 +1486,46 @@ textarea:focus-visible {
     background: rgba(3, 22, 45, 0.82);
     backdrop-filter: blur(12px);
 }
+/* NOTIFICATIONS MANAGEMENT */
+
+.notifications-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.notifications-heading h2 {
+    margin-bottom: 5px;
+}
+
+.notifications-heading p {
+    color: #a9cce6;
+}
+
+.clear-notifications-btn {
+    background: linear-gradient(135deg, #e34b62, #a91f3b);
+    border: 1px solid rgba(255, 120, 140, 0.5);
+}
+
+.clear-notifications-btn:hover {
+    background: linear-gradient(135deg, #ff647c, #c52c4b);
+    box-shadow: 0 0 18px rgba(255, 70, 100, 0.35);
+}
+
+.empty-notifications {
+    text-align: center;
+    padding: 40px;
+}
+
+.empty-notifications h3 {
+    margin-bottom: 10px;
+}
+
+@media (max-width: 600px) {
+    .notifications-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
