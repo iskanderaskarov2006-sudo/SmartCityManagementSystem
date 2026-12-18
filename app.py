@@ -208,6 +208,19 @@ def notifications():
     )
 
 
+# Clear all system notifications
+@app.route("/notifications/clear", methods=["POST"])
+def clear_notifications():
+    try:
+        Notification.query.delete()
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+        raise
+
+    return redirect(url_for("notifications"))
+
+
 # Display system configuration
 @app.route("/system-info")
 def system_info():
