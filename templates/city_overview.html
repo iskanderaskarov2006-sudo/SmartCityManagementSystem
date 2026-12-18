@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>City Overview - Smart City</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="smart-city-page">
+
+<header class="sc-header">
+
+    <div class="sc-brand">
+        <div class="sc-logo">▥</div>
+
+        <div>
+            <h1>Smart City Management System</h1>
+            <p>Centralized City Analytics</p>
+        </div>
+    </div>
+
+    <div class="sc-system-status">
+        <span class="status-indicator"></span>
+        System Online
+    </div>
+
+</header>
+
+<nav class="sc-navigation">
+
+    <a href="{{ url_for('dashboard') }}">⌂ Dashboard</a>
+    <a href="{{ url_for('devices') }}">▦ Devices</a>
+    <a href="{{ url_for('traffic') }}">🚦 Traffic</a>
+    <a href="{{ url_for('notifications') }}">♧ Notifications</a>
+    <a href="{{ url_for('system_info') }}">▣ System Info</a>
+    <a href="{{ url_for('device_integration') }}">↗ Integration</a>
+    <a href="{{ url_for('city_overview') }}" class="active">▤ City Overview</a>
+
+</nav>
+
+<main class="sc-main">
+
+    <section class="sc-heading">
+        <div>
+            <h2>City Performance Overview</h2>
+            <p>Centralized monitoring of urban infrastructure and services</p>
+        </div>
+    </section>
+
+    <!-- IoT INFRASTRUCTURE -->
+
+    <section class="analytics-panel">
+
+        <div class="analytics-title">
+            <h2>▦ IoT Infrastructure</h2>
+            <span>Device Monitoring</span>
+        </div>
+
+        <div class="analytics-grid">
+
+            <div class="analytics-card">
+                <p>Total Devices</p>
+                <strong>{{ overview.total_devices }}</strong>
+                <small>Registered devices</small>
+            </div>
+
+            <div class="analytics-card">
+                <p>Online Devices</p>
+                <strong class="green-text">{{ overview.online_devices }}</strong>
+                <small>Currently online</small>
+            </div>
+
+            <div class="analytics-card">
+                <p>Offline Devices</p>
+                <strong class="red-text">{{ overview.offline_devices }}</strong>
+                <small>Currently offline</small>
+            </div>
+
+            <div class="analytics-card">
+                <p>Device Availability</p>
+                <strong>{{ "%.1f"|format(overview.device_availability) }}%</strong>
+
+                <progress class="analytics-progress green-progress"
+                          value="{{ overview.device_availability }}"
+                          max="100">
+                </progress>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- TRAFFIC ANALYSIS -->
+
+    <section class="analytics-panel">
+
+        <div class="analytics-title">
+            <h2>🚦 Traffic Analysis</h2>
+            <span>Traffic Light Monitoring</span>
+        </div>
+
+        <div class="analytics-grid">
+
+            <div class="analytics-card">
+                <p>Total Traffic Lights</p>
+                <strong>{{ overview.total_traffic_lights }}</strong>
+                <small>Registered traffic lights</small>
+            </div>
+
+            <div class="analytics-card">
+                <p>Active Lights</p>
+                <strong class="green-text">{{ overview.active_traffic_lights }}</strong>
+                <small>Currently active</small>
+            </div>
+
+            <div class="analytics-card">
+                <p>Inactive Lights</p>
+                <strong class="red-text">{{ overview.inactive_traffic_lights }}</strong>
+                <small>Currently inactive</small>
+            </div>
+
+        </div>
+
+        <div class="analytics-card signal-card">
+
+            <h3>Traffic Signal Distribution</h3>
+
+            <div class="signal-row">
+                <span class="signal-label">
+                    <i class="signal-dot red-dot"></i> Red
+                </span>
+                <strong>{{ overview.red_lights }}</strong>
+            </div>
+
+            <progress class="analytics-progress red-progress"
+                      value="{{ overview.red_lights / overview.total_traffic_lights * 100 if overview.total_traffic_lights > 0 else 0 }}"
+                      max="100">
+            </progress>
+
+            <div class="signal-row">
+                <span class="signal-label">
+                    <i class="signal-dot yellow-dot"></i> Yellow
+                </span>
+                <strong>{{ overview.yellow_lights }}</strong>
+            </div>
+
+            <progress class="analytics-progress yellow-progress"
+                      value="{{ overview.yellow_lights / overview.total_traffic_lights * 100 if overview.total_traffic_lights > 0 else 0 }}"
+                      max="100">
+            </progress>
+
+            <div class="signal-row">
+                <span class="signal-label">
+                    <i class="signal-dot green-dot"></i> Green
+                </span>
+                <strong>{{ overview.green_lights }}</strong>
+            </div>
+
+            <progress class="analytics-progress green-progress"
+                      value="{{ overview.green_lights / overview.total_traffic_lights * 100 if overview.total_traffic_lights > 0 else 0 }}"
+                      max="100">
+            </progress>
+
+        </div>
+
+    </section>
+
+    <!-- PARKING ANALYTICS -->
+
+    <section class="analytics-panel">
+
+        <div class="analytics-title">
+            <h2>▣ Parking Analytics</h2>
+            <span>Parking Availability</span>
+        </div>
+
+        <div class="analytics-grid">
+
+            <div class="analytics-card">
+                <p>Total Parking Spaces</p>
+                <strong>{{ overview.total_parking }}</strong>
+                <small>Total registered spaces</small>
+            </div>
+
+            <div class="analytics-card">
+                <p>Available Spaces</p>
+                <strong class="green-text">{{ overview.available_parking }}</strong>
+                <small>Ready for parking</small>
+            </div>
+
+            <div class="analytics-card">
+                <p>Occupied Spaces</p>
+                <strong class="red-text">{{ overview.occupied_parking }}</strong>
+                <small>Currently occupied</small>
+            </div>
+
+            <div class="analytics-card">
+                <p>Parking Occupancy</p>
+                <strong>{{ "%.1f"|format(overview.parking_occupancy) }}%</strong>
+
+                <progress class="analytics-progress blue-progress"
+                          value="{{ overview.parking_occupancy }}"
+                          max="100">
+                </progress>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ENVIRONMENT ANALYTICS -->
+
+    <section class="analytics-panel">
+
+        <div class="analytics-title">
+            <h2>♧ Environment Analytics</h2>
+            <span>Environmental Monitoring</span>
+        </div>
+
+        <div class="analytics-grid">
+
+            <div class="analytics-card">
+                <p>Average Air Quality</p>
+                <strong>{{ "%.2f"|format(overview.average_air_quality) }}</strong>
+                <small>Average AQI measurement</small>
+            </div>
+
+            <div class="analytics-card">
+                <p>Average Temperature</p>
+                <strong>{{ "%.1f"|format(overview.average_temperature) }} °C</strong>
+                <small>Average recorded temperature</small>
+            </div>
+
+            <div class="analytics-card">
+                <p>Monitoring Records</p>
+                <strong>{{ overview.environment_records }}</strong>
+                <small>Environmental measurements</small>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CITIZEN SERVICES -->
+
+    <section class="analytics-panel">
+
+        <div class="analytics-title">
+            <h2>♙ Citizen Services Analytics</h2>
+            <span>Public Service Requests</span>
+        </div>
+
+        <div class="analytics-grid">
+
+            <div class="analytics-card">
+                <p>Total Requests</p>
+                <strong>{{ overview.total_requests }}</strong>
+                <small>All citizen requests</small>
+            </div>
+
+            <div class="analytics-card">
+                <p>Pending Requests</p>
+                <strong class="yellow-text">{{ overview.pending_requests }}</strong>
+                <small>Awaiting resolution</small>
+            </div>
+
+            <div class="analytics-card">
+                <p>Resolved Requests</p>
+                <strong class="green-text">{{ overview.resolved_requests }}</strong>
+                <small>Successfully resolved</small>
+            </div>
+
+        </div>
+
+        <div class="analytics-card category-card">
+
+            <h3>Requests by Category</h3>
+
+            {% for item in overview.category_statistics %}
+
+                <div class="category-row">
+
+                    <div class="category-info">
+                        <span>{{ item.category }}</span>
+                        <strong>{{ item.count }}</strong>
+                    </div>
+
+                    <progress class="analytics-progress purple-progress"
+                              value="{{ item.count / overview.total_requests * 100 if overview.total_requests > 0 else 0 }}"
+                              max="100">
+                    </progress>
+
+                </div>
+
+            {% else %}
+
+                <p>No request categories available.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="sc-footer">
+    Smart City Management System © 2026
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - Smart City</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>System Notifications</h1>
+        <p>Smart City event monitoring</p>
+    </header>
+
+    <main>
+
+        <nav>
+            <a href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+            <a href="{{ url_for('devices') }}">Manage Devices</a>
+            <a href="{{ url_for('city_overview') }}">City Overview</a>
+        </nav>
+
+        <h2>Notifications History</h2>
+
+        {% if notifications %}
+
+            <div class="notification-list">
+
+                {% for notification in notifications %}
+
+                    <div class="card">
+
+                        <h3>Device Status Update</h3>
+
+                        <p>{{ notification.message }}</p>
+
+                        <p>
+                            <strong>Date:</strong>
+                            {% if notification.created_at %}
+                                {{ notification.created_at.strftime("%d.%m.%Y %H:%M") }}
+                            {% else %}
+                                Unknown
+                            {% endif %}
+                        </p>
+
+                        <p>
+                            <strong>Status:</strong>
+
+                            {% if notification.is_read %}
+                                Read
+                            {% else %}
+                                Unread
+                            {% endif %}
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="card">
+                <p>No notifications available.</p>
+            </div>
+
+        {% endif %}
+
+    </main>
+
+    <footer>
+        <p>Smart City Management System © 2026</p>
+    </footer>
+
+</body>
+</html>

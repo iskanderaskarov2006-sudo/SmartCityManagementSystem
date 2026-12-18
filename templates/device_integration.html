@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Device Integration - Smart City</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>Device Integration</h1>
+        <p>External manufacturer compatibility</p>
+    </header>
+
+    <main>
+
+        <nav>
+            <a href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+            <a href="{{ url_for('devices') }}">Manage Devices</a>
+            <a href="{{ url_for('city_overview') }}">City Overview</a>
+        </nav>
+
+        <h2>Connected External Devices</h2>
+
+        <div class="dashboard">
+
+            {% for device in devices %}
+
+                <div class="card">
+
+                    <h3>{{ device.manufacturer }}</h3>
+
+                    <p>
+                        <strong>Standardized Status:</strong>
+                        {{ device.status }}
+                    </p>
+
+                    {% if device.status == "Online" %}
+                        <p>Device connection is available.</p>
+                    {% else %}
+                        <p>Device connection is unavailable.</p>
+                    {% endif %}
+
+                    <p>
+                        The Adapter converts the manufacturer's
+                        specific interface into a standardized
+                        status used by the Smart City system.
+                    </p>
+
+                </div>
+
+            {% else %}
+
+                <div class="card">
+                    <p>No external devices available.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        <h2>How Device Integration Works</h2>
+
+        <div class="card">
+
+            <p>
+                <strong>Manufacturer A:</strong>
+                Provides connection information through
+                the get_connection_info() method.
+            </p>
+
+            <p>
+                <strong>Manufacturer B:</strong>
+                Checks device availability through
+                the check_online() method.
+            </p>
+
+            <p>
+                <strong>Device Adapter:</strong>
+                Converts both interfaces into a common
+                get_status() method that returns Online or Offline.
+            </p>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Smart City Management System © 2026</p>
+    </footer>
+
+</body>
+</html>

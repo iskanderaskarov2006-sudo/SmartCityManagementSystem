@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoT Devices - Smart City</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>IoT Devices Management</h1>
+        <p>Manage connected smart city devices</p>
+    </header>
+
+    <main>
+
+        <nav>
+            <a href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+            <a href="{{ url_for('notifications') }}">View Notifications</a>
+            <a href="{{ url_for('device_integration') }}">Device Integration</a>
+        </nav>
+
+        <h2>Add New Device</h2>
+
+        <form method="POST" action="{{ url_for('add_device') }}">
+            <input type="text"
+                   name="name"
+                   placeholder="Device name"
+                   maxlength="100"
+                   required>
+
+            <select name="device_type" required>
+                <option value="">Select device type</option>
+                <option value="Air Quality Sensor">Air Quality Sensor</option>
+                <option value="Camera">Camera</option>
+                <option value="Motion Sensor">Motion Sensor</option>
+                <option value="Temperature Sensor">Temperature Sensor</option>
+            </select>
+
+            <input type="text"
+                   name="location"
+                   placeholder="Device location"
+                   maxlength="100"
+                   required>
+
+            <button type="submit">Add Device</button>
+        </form>
+
+        <h2>Registered Devices</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for device in devices %}
+                <tr>
+                    <td>{{ device.id }}</td>
+                    <td>{{ device.name }}</td>
+                    <td>{{ device.device_type }}</td>
+                    <td>{{ device.location }}</td>
+                    <td>
+                        {% if device.status == "Online" %}
+                            <strong>Online</strong>
+                        {% else %}
+                            <strong>Offline</strong>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <form method="POST"
+                              action="{{ url_for('toggle_device', device_id=device.id) }}">
+                            {% if device.status == "Online" %}
+                                <button type="submit">Turn Off</button>
+                            {% else %}
+                                <button type="submit">Turn On</button>
+                            {% endif %}
+                        </form>
+
+                        <form method="POST"
+                              action="{{ url_for('delete_device', device_id=device.id) }}"
+                              onsubmit="return confirm('Are you sure you want to delete this device?');">
+                            <button type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6">No devices registered.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </main>
+
+</body>
+</html>

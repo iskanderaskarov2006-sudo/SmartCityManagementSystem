@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart City Management System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="smart-city-page">
+
+<header class="sc-header">
+
+    <div class="sc-brand">
+        <div class="sc-logo">▥</div>
+
+        <div>
+            <h1>Smart City Management System</h1>
+            <p>Intelligent Urban Infrastructure Management</p>
+        </div>
+    </div>
+
+    <div class="sc-system-status">
+        <span class="status-indicator"></span>
+        System Online
+    </div>
+
+</header>
+
+<nav class="sc-navigation">
+
+    <a href="{{ url_for('dashboard') }}" class="active">
+        <span>⌂</span> Dashboard
+    </a>
+
+    <a href="{{ url_for('devices') }}">
+        <span>▦</span> Devices
+    </a>
+
+    <a href="{{ url_for('traffic') }}">
+        <span>🚦</span> Traffic
+    </a>
+
+    <a href="{{ url_for('notifications') }}">
+        <span>♧</span> Notifications
+    </a>
+
+    <a href="{{ url_for('system_info') }}">
+        <span>▣</span> System Info
+    </a>
+
+    <a href="{{ url_for('device_integration') }}">
+        <span>↗</span> Integration
+    </a>
+
+    <a href="{{ url_for('city_overview') }}">
+        <span>▤</span> City Overview
+    </a>
+
+</nav>
+
+<main class="sc-main">
+
+    <section class="sc-heading">
+        <div>
+            <h2>City Dashboard</h2>
+            <p>Real-time overview of city infrastructure and services</p>
+        </div>
+    </section>
+
+    <!-- KEY PERFORMANCE INDICATORS -->
+
+    <section class="sc-kpi-grid">
+
+        <div class="sc-kpi-card">
+            <div class="sc-kpi-icon cyan">▦</div>
+            <div>
+                <h3>IoT Devices</h3>
+                <div class="sc-kpi-value">{{ stats.devices }}</div>
+                <p>Registered devices</p>
+            </div>
+        </div>
+
+        <div class="sc-kpi-card">
+            <div class="sc-kpi-icon green">🚦</div>
+            <div>
+                <h3>Traffic Lights</h3>
+                <div class="sc-kpi-value">{{ stats.traffic_lights }}</div>
+                <p>Traffic infrastructure</p>
+            </div>
+        </div>
+
+        <div class="sc-kpi-card">
+            <div class="sc-kpi-icon blue">P</div>
+            <div>
+                <h3>Parking Spaces</h3>
+                <div class="sc-kpi-value">{{ stats.parking_total }}</div>
+                <p>{{ stats.parking_available }} available</p>
+            </div>
+        </div>
+
+        <div class="sc-kpi-card">
+            <div class="sc-kpi-icon green">♧</div>
+            <div>
+                <h3>Air Quality (AQI)</h3>
+                <div class="sc-kpi-value">
+                    {{ "%.1f"|format(stats.average_air_quality or 0) }}
+                </div>
+                <p>Average air quality</p>
+            </div>
+        </div>
+
+        <div class="sc-kpi-card">
+            <div class="sc-kpi-icon purple">♙</div>
+            <div>
+                <h3>Citizen Requests</h3>
+                <div class="sc-kpi-value">{{ stats.requests }}</div>
+                <p>{{ stats.pending_requests }} pending</p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- CITY MANAGEMENT MODULES -->
+
+    <section class="sc-section">
+
+        <div class="sc-section-heading">
+            <h2>City Management Modules</h2>
+            <p>Manage and monitor urban infrastructure</p>
+        </div>
+
+        <div class="sc-module-grid">
+
+            <div class="sc-module-card">
+                <div class="sc-module-icon cyan">▦</div>
+                <h3>IoT Devices</h3>
+                <p>Total devices: {{ stats.devices }}</p>
+                <a href="{{ url_for('devices') }}">Manage Devices →</a>
+            </div>
+
+            <div class="sc-module-card">
+                <div class="sc-module-icon blue">🚦</div>
+                <h3>Traffic Management</h3>
+                <p>Total traffic lights: {{ stats.traffic_lights }}</p>
+                <a href="{{ url_for('traffic') }}">Manage Traffic →</a>
+            </div>
+
+            <div class="sc-module-card">
+                <div class="sc-module-icon blue">P</div>
+                <h3>Parking Management</h3>
+                <p>Total spaces: {{ stats.parking_total }}</p>
+                <p>Available: {{ stats.parking_available }}</p>
+                <p>Occupied: {{ stats.parking_occupied }}</p>
+                <a href="{{ url_for('city_overview') }}">View Statistics →</a>
+            </div>
+
+            <div class="sc-module-card">
+                <div class="sc-module-icon green">♧</div>
+                <h3>Environment Monitoring</h3>
+                <p>
+                    Average air quality:
+                    {{ "%.1f"|format(stats.average_air_quality or 0) }}
+                </p>
+                <a href="{{ url_for('city_overview') }}">View Details →</a>
+            </div>
+
+            <div class="sc-module-card">
+                <div class="sc-module-icon purple">♙</div>
+                <h3>Citizen Services</h3>
+                <p>Total requests: {{ stats.requests }}</p>
+                <p>Pending: {{ stats.pending_requests }}</p>
+                <a href="{{ url_for('city_overview') }}">View Requests →</a>
+            </div>
+
+            <div class="sc-module-card">
+                <div class="sc-module-icon cyan">▣</div>
+                <h3>System Information</h3>
+                <p>View platform configuration and system information.</p>
+                <a href="{{ url_for('system_info') }}">View Configuration →</a>
+            </div>
+
+            <div class="sc-module-card">
+                <div class="sc-module-icon blue">↗</div>
+                <h3>Device Integration</h3>
+                <p>View how devices from different manufacturers are integrated.</p>
+                <a href="{{ url_for('device_integration') }}">View Integration →</a>
+            </div>
+
+            <div class="sc-module-card">
+                <div class="sc-module-icon purple">♧</div>
+                <h3>Notifications</h3>
+                <p>View notifications generated by system events.</p>
+                <a href="{{ url_for('notifications') }}">View Notifications →</a>
+            </div>
+
+            <div class="sc-module-card">
+                <div class="sc-module-icon cyan">▤</div>
+                <h3>City Overview</h3>
+                <p>View centralized statistics from all city subsystems.</p>
+                <a href="{{ url_for('city_overview') }}">View City Overview →</a>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="sc-footer">
+    Smart City Management System © 2026
+</footer>
+
+</body>
+</html>

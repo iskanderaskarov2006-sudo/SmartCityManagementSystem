@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Management - Smart City</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>Traffic Management</h1>
+        <p>Smart traffic light control system</p>
+    </header>
+
+    <main>
+
+        <nav>
+            <a href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+            <a href="{{ url_for('city_overview') }}">City Overview</a>
+        </nav>
+
+        <h2>Registered Traffic Lights</h2>
+
+        {% if traffic_lights %}
+            {% for light in traffic_lights %}
+
+                <div class="card traffic-card">
+
+                    <h3>Traffic Light #{{ light.id }}</h3>
+
+                    <p>
+                        <strong>Location:</strong>
+                        {{ light.location }}
+                    </p>
+
+                    <p>
+                        <strong>Current Signal:</strong>
+
+                        {% if light.current_state == "Green" %}
+                            <strong>Green</strong>
+                        {% elif light.current_state == "Yellow" %}
+                            <strong>Yellow</strong>
+                        {% else %}
+                            <strong>Red</strong>
+                        {% endif %}
+                    </p>
+
+                    <h3>Apply Traffic Strategy</h3>
+
+                    <form method="POST"
+                          action="{{ url_for('control_traffic', light_id=light.id) }}">
+
+                        <label for="strategy-{{ light.id }}">
+                            Strategy:
+                        </label>
+
+                        <select id="strategy-{{ light.id }}"
+                                name="strategy"
+                                required>
+
+                            <option value="fixed">Fixed Timing</option>
+                            <option value="density">Traffic Density</option>
+                            <option value="emergency">Emergency Priority</option>
+
+                        </select>
+
+                        <label for="density-{{ light.id }}">
+                            Traffic Density:
+                        </label>
+
+                        <select id="density-{{ light.id }}"
+                                name="traffic_density"
+                                required>
+
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+
+                        </select>
+
+                        <label>
+                            <input type="checkbox"
+                                   name="emergency_vehicle"
+                                   value="yes">
+                            Emergency vehicle detected
+                        </label>
+
+                        <button type="submit">
+                            Apply Strategy
+                        </button>
+
+                    </form>
+
+                    <div>
+                        <h4>Available Strategies</h4>
+
+                        <p>
+                            <strong>Fixed Timing:</strong>
+                            Changes traffic signals in a predefined sequence.
+                        </p>
+
+                        <p>
+                            <strong>Traffic Density:</strong>
+                            Adjusts signals according to traffic density.
+                        </p>
+
+                        <p>
+                            <strong>Emergency Priority:</strong>
+                            Gives priority to emergency vehicles.
+                        </p>
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="card">
+                <p>No traffic lights registered.</p>
+            </div>
+
+        {% endif %}
+
+    </main>
+
+</body>
+</html>

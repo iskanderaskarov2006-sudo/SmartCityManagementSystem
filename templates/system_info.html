@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Information - Smart City</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>System Information</h1>
+        <p>Smart City platform configuration</p>
+    </header>
+
+    <main>
+
+        <nav>
+            <a href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+            <a href="{{ url_for('city_overview') }}">City Overview</a>
+        </nav>
+
+        <h2>System Configuration</h2>
+
+        <div class="card">
+
+            <h3>Platform Information</h3>
+
+            <p>
+                <strong>System Name:</strong>
+                {{ config.system_name }}
+            </p>
+
+            <p>
+                <strong>City:</strong>
+                {{ config.city_name }}
+            </p>
+
+            <p>
+                <strong>Version:</strong>
+                {{ config.version }}
+            </p>
+
+            <p>
+                <strong>Environment:</strong>
+                {{ config.environment }}
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Configuration Management</h3>
+
+            <p>
+                The system uses the Singleton design pattern
+                to maintain a single shared configuration instance.
+            </p>
+
+            <p>
+                All components accessing SystemConfig
+                receive the same configuration instance.
+            </p>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Smart City Management System © 2026</p>
+    </footer>
+
+</body>
+</html>
