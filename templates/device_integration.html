@@ -9,89 +9,197 @@
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body>
 
-    <header>
-        <h1>Device Integration</h1>
-        <p>External manufacturer compatibility</p>
+<body class="smart-city-page">
+
+    <header class="sc-header">
+        <div class="sc-brand">
+            <div class="sc-brand-icon">✦</div>
+            <div>
+                <h1>Smart City Management System</h1>
+                <p>Intelligent Urban Infrastructure Platform</p>
+            </div>
+        </div>
     </header>
 
-    <main>
+    <nav class="sc-navigation">
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('devices') }}">Devices</a>
+        <a href="{{ url_for('traffic') }}">Traffic Management</a>
+        <a href="{{ url_for('notifications') }}">Notifications</a>
+        <a href="{{ url_for('system_info') }}">System Information</a>
+        <a href="{{ url_for('device_integration') }}" class="active">Device Integration</a>
+        <a href="{{ url_for('city_overview') }}">City Overview</a>
+    </nav>
 
-        <nav>
-            <a href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
-            <a href="{{ url_for('devices') }}">Manage Devices</a>
-            <a href="{{ url_for('city_overview') }}">City Overview</a>
-        </nav>
+    <main class="sc-main integration-main">
 
-        <h2>Connected External Devices</h2>
+        <section class="sc-heading">
+            <div>
+                <span class="sc-eyebrow">IOT CONNECTIVITY</span>
+                <h2>Device Integration</h2>
+                <p>
+                    Connect external manufacturers and standardize
+                    device communication across the smart city network.
+                </p>
+            </div>
+        </section>
 
-        <div class="dashboard">
+        <!-- Connected External Devices -->
 
-            {% for device in devices %}
+        <section class="integration-panel">
 
-                <div class="card">
+            <div class="integration-section-heading">
+                <div class="integration-heading-icon">⌘</div>
+                <div>
+                    <h3>Connected External Devices</h3>
+                    <p>External manufacturer connection monitoring.</p>
+                </div>
+            </div>
 
-                    <h3>{{ device.manufacturer }}</h3>
+            <div class="integration-device-grid">
 
+                {% for device in devices %}
+
+                    <article class="integration-device-card">
+
+                        <div class="integration-device-top">
+                            <div class="integration-device-icon">▣</div>
+
+                            <span class="adapter-badge">
+                                ADAPTER
+                            </span>
+                        </div>
+
+                        <div class="integration-manufacturer">
+                            <span>MANUFACTURER</span>
+                            <h4>{{ device.manufacturer }}</h4>
+                        </div>
+
+                        <div class="integration-status-row">
+                            <span>Standardized Status</span>
+
+                            {% if device.status == "Online" %}
+                                <span class="integration-status online">
+                                    <span></span> Online
+                                </span>
+                            {% else %}
+                                <span class="integration-status offline">
+                                    <span></span> Offline
+                                </span>
+                            {% endif %}
+                        </div>
+
+                        <div class="integration-connection-info">
+
+                            {% if device.status == "Online" %}
+                                <span class="connection-indicator available">
+                                    ●
+                                </span>
+                                <p>Device connection is available.</p>
+                            {% else %}
+                                <span class="connection-indicator unavailable">
+                                    ●
+                                </span>
+                                <p>Device connection is unavailable.</p>
+                            {% endif %}
+
+                        </div>
+
+                        <div class="integration-description">
+                            <p>
+                                The Adapter converts the manufacturer's
+                                specific interface into a standardized
+                                status used by the Smart City system.
+                            </p>
+                        </div>
+
+                    </article>
+
+                {% else %}
+
+                    <div class="integration-empty">
+                        <div class="integration-empty-icon">⌘</div>
+                        <h3>No External Devices Available</h3>
+                        <p>
+                            There are currently no external devices
+                            connected to the integration system.
+                        </p>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <!-- How Integration Works -->
+
+        <section class="integration-panel adapter-explanation">
+
+            <div class="integration-section-heading">
+                <div class="integration-heading-icon">⇄</div>
+                <div>
+                    <h3>How Device Integration Works</h3>
+                    <p>Understanding the Adapter design pattern.</p>
+                </div>
+            </div>
+
+            <div class="adapter-flow">
+
+                <div class="adapter-flow-card">
+                    <div class="adapter-flow-icon">A</div>
+                    <h4>Manufacturer A</h4>
                     <p>
-                        <strong>Standardized Status:</strong>
-                        {{ device.status }}
+                        Uses the
+                        <code>get_connection_info()</code>
+                        method to provide connection information.
                     </p>
-
-                    {% if device.status == "Online" %}
-                        <p>Device connection is available.</p>
-                    {% else %}
-                        <p>Device connection is unavailable.</p>
-                    {% endif %}
-
-                    <p>
-                        The Adapter converts the manufacturer's
-                        specific interface into a standardized
-                        status used by the Smart City system.
-                    </p>
-
                 </div>
 
-            {% else %}
+                <div class="adapter-flow-arrow">→</div>
 
-                <div class="card">
-                    <p>No external devices available.</p>
+                <div class="adapter-center-card">
+                    <div class="adapter-center-icon">⇄</div>
+                    <h4>Device Adapter</h4>
+                    <p>Interface Conversion</p>
                 </div>
 
-            {% endfor %}
+                <div class="adapter-flow-arrow">←</div>
 
-        </div>
+                <div class="adapter-flow-card">
+                    <div class="adapter-flow-icon">B</div>
+                    <h4>Manufacturer B</h4>
+                    <p>
+                        Checks device availability through
+                        the <code>check_online()</code> method.
+                    </p>
+                </div>
 
-        <h2>How Device Integration Works</h2>
+            </div>
 
-        <div class="card">
+            <div class="adapter-result">
 
-            <p>
-                <strong>Manufacturer A:</strong>
-                Provides connection information through
-                the get_connection_info() method.
-            </p>
+                <div class="adapter-result-icon">✓</div>
 
-            <p>
-                <strong>Manufacturer B:</strong>
-                Checks device availability through
-                the check_online() method.
-            </p>
+                <div>
+                    <h4>Standardized Interface</h4>
+                    <p>
+                        Both manufacturers are converted into a common
+                        <code>get_status()</code> method that returns
+                        <strong>Online</strong> or <strong>Offline</strong>.
+                    </p>
+                </div>
 
-            <p>
-                <strong>Device Adapter:</strong>
-                Converts both interfaces into a common
-                get_status() method that returns Online or Offline.
-            </p>
+            </div>
 
-        </div>
+        </section>
+
+        <footer class="sc-footer">
+            <p>Smart City Management System | Device Integration</p>
+        </footer>
 
     </main>
-
-    <footer>
-        <p>Smart City Management System © 2026</p>
-    </footer>
 
 </body>
 </html>
