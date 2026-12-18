@@ -3,78 +3,98 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Notifications - Smart City</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
 </head>
+
 <body>
 
-    <header>
-        <h1>System Notifications</h1>
-        <p>Smart City event monitoring</p>
-    </header>
+<header>
+    <h1>System Notifications</h1>
+    <p>Smart City event monitoring</p>
+</header>
 
-    <main>
+<main>
 
-        <nav>
-            <a href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
-            <a href="{{ url_for('devices') }}">Manage Devices</a>
-            <a href="{{ url_for('city_overview') }}">City Overview</a>
-        </nav>
+    <nav>
+        <a href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+        <a href="{{ url_for('devices') }}">Manage Devices</a>
+        <a href="{{ url_for('city_overview') }}">City Overview</a>
+    </nav>
 
-        <h2>Notifications History</h2>
+    <div class="notifications-heading">
+        <div>
+            <h2>Notifications History</h2>
+            <p>Review and manage system notifications.</p>
+        </div>
 
         {% if notifications %}
+        <form action="{{ url_for('clear_notifications') }}"
+              method="POST"
+              onsubmit="return confirm('Are you sure you want to delete all notifications? This action cannot be undone.');">
 
-            <div class="notification-list">
+            <button type="submit" class="clear-notifications-btn">
+                Clear All
+            </button>
 
-                {% for notification in notifications %}
-
-                    <div class="card">
-
-                        <h3>Device Status Update</h3>
-
-                        <p>{{ notification.message }}</p>
-
-                        <p>
-                            <strong>Date:</strong>
-                            {% if notification.created_at %}
-                                {{ notification.created_at.strftime("%d.%m.%Y %H:%M") }}
-                            {% else %}
-                                Unknown
-                            {% endif %}
-                        </p>
-
-                        <p>
-                            <strong>Status:</strong>
-
-                            {% if notification.is_read %}
-                                Read
-                            {% else %}
-                                Unread
-                            {% endif %}
-                        </p>
-
-                    </div>
-
-                {% endfor %}
-
-            </div>
-
-        {% else %}
-
-            <div class="card">
-                <p>No notifications available.</p>
-            </div>
-
+        </form>
         {% endif %}
+    </div>
 
-    </main>
+    {% if notifications %}
 
-    <footer>
-        <p>Smart City Management System © 2026</p>
-    </footer>
+        <div class="notification-list">
+
+            {% for notification in notifications %}
+
+                <div class="card">
+
+                    <h3>Device Status Update</h3>
+
+                    <p>{{ notification.message }}</p>
+
+                    <p>
+                        <strong>Date:</strong>
+                        {% if notification.created_at %}
+                            {{ notification.created_at.strftime("%d.%m.%Y %H:%M") }}
+                        {% else %}
+                            Unknown
+                        {% endif %}
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+
+                        {% if notification.is_read %}
+                            Read
+                        {% else %}
+                            Unread
+                        {% endif %}
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="card empty-notifications">
+            <h3>No notifications available</h3>
+            <p>Your notification history is currently empty.</p>
+        </div>
+
+    {% endif %}
+
+</main>
+
+<footer>
+    <p>Smart City Management System © 2026</p>
+</footer>
 
 </body>
 </html>
