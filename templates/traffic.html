@@ -21,15 +21,17 @@
         </div>
     </header>
 
-    <nav class="sc-navigation">
-        <a href="{{ url_for('dashboard') }}">Dashboard</a>
-        <a href="{{ url_for('devices') }}">Devices</a>
-        <a href="{{ url_for('traffic') }}" class="active">Traffic Management</a>
-        <a href="{{ url_for('notifications') }}">Notifications</a>
-        <a href="{{ url_for('system_info') }}">System Information</a>
-        <a href="{{ url_for('device_integration') }}">Device Integration</a>
-        <a href="{{ url_for('city_overview') }}">City Overview</a>
-    </nav>
+    
+<nav class="sc-navigation">
+    <a href="{{ url_for('dashboard') }}">⌂ Dashboard</a>
+    <a href="{{ url_for('devices') }}">📡 Devices</a>
+    <a href="{{ url_for('traffic') }}">🚦 Traffic Management</a>
+    <a href="{{ url_for('notifications') }}">🔔 Notifications</a>
+    <a href="{{ url_for('system_info') }}">⚙️ System Information</a>
+    <a href="{{ url_for('device_integration') }}">🔌 Device Integration</a>
+    <a href="{{ url_for('city_overview') }}">🏙️ City Overview</a>
+</nav>
+
 
     <main class="sc-main traffic-main">
 
