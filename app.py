@@ -221,6 +221,28 @@ def clear_notifications():
     return redirect(url_for("notifications"))
 
 
+# Mark a notification as read
+@app.route("/notifications/read/<int:notification_id>", methods=["POST"])
+def mark_notification_read(notification_id):
+    notification = Notification.query.get_or_404(notification_id)
+
+    notification.is_read = True
+    db.session.commit()
+
+    return redirect(url_for("notifications"))
+
+
+# Delete a single notification
+@app.route("/notifications/delete/<int:notification_id>", methods=["POST"])
+def delete_notification(notification_id):
+    notification = Notification.query.get_or_404(notification_id)
+
+    db.session.delete(notification)
+    db.session.commit()
+
+    return redirect(url_for("notifications"))
+
+
 # Display system configuration
 @app.route("/system-info")
 def system_info():

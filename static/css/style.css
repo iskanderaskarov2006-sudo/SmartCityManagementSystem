@@ -3717,3 +3717,212 @@ textarea:focus-visible {
         display: none;
     }
 }
+
+/* ==========================================
+   NOTIFICATIONS CENTER - MANAGEMENT
+========================================== */
+
+.notifications-main {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 40px 35px;
+}
+
+.notifications-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin: 30px 0 22px;
+}
+
+.notifications-heading h3 {
+    color: #eaf8ff;
+    font-size: 20px;
+    margin: 0 0 7px;
+}
+
+.notifications-heading p {
+    color: #9ebbd0;
+    font-size: 13px;
+    margin: 0;
+}
+
+.notification-list {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.notification-card {
+    padding: 23px;
+
+    background: rgba(4, 30, 57, 0.85);
+    border: 1px solid rgba(45, 205, 255, 0.35);
+    border-radius: 15px;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    transition: 0.25s;
+}
+
+.notification-card:hover {
+    border-color: rgba(45, 205, 255, 0.7);
+    transform: translateY(-2px);
+}
+
+.unread-notification {
+    border-left: 4px solid #35cfff;
+}
+
+.read-notification {
+    border-left: 4px solid #42d99a;
+    opacity: 0.88;
+}
+
+.notification-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 17px;
+}
+
+.notification-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.notification-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(35, 165, 220, 0.15);
+    border: 1px solid rgba(45, 205, 255, 0.35);
+    border-radius: 11px;
+    font-size: 20px;
+}
+
+.notification-title h3 {
+    color: #eaf8ff;
+    font-size: 16px;
+    margin: 0 0 7px;
+}
+
+.notification-status {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 15px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.unread-badge {
+    color: #55d9ff;
+    background: rgba(35, 165, 220, 0.13);
+    border: 1px solid rgba(45, 205, 255, 0.3);
+}
+
+.read-badge {
+    color: #65e9ad;
+    background: rgba(35, 210, 130, 0.1);
+    border: 1px solid rgba(65, 230, 155, 0.3);
+}
+
+.notification-message {
+    color: #d0e4f0;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 13px;
+}
+
+.notification-date {
+    color: #91adc1;
+    font-size: 12px;
+    margin: 0 0 20px;
+}
+
+.notification-date strong {
+    color: #c5dce9;
+}
+
+.notification-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    padding-top: 15px;
+    border-top: 1px solid rgba(100, 180, 220, 0.18);
+}
+
+.notification-actions button,
+.clear-notifications-btn {
+    padding: 9px 15px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.mark-read-btn {
+    color: #70eab5;
+    background: rgba(35, 210, 130, 0.12);
+    border: 1px solid rgba(65, 230, 155, 0.4);
+}
+
+.mark-read-btn:hover {
+    background: rgba(35, 210, 130, 0.25);
+}
+
+.delete-notification-btn {
+    color: #ff9999;
+    background: rgba(255, 65, 65, 0.1);
+    border: 1px solid rgba(255, 90, 90, 0.35);
+}
+
+.delete-notification-btn:hover {
+    background: rgba(255, 65, 65, 0.22);
+}
+
+.clear-notifications-btn {
+    color: white;
+    background: linear-gradient(135deg, #c43d52, #e34c61);
+    border: 1px solid rgba(255, 120, 130, 0.5);
+}
+
+.clear-notifications-btn:hover {
+    filter: brightness(1.15);
+    transform: translateY(-1px);
+}
+
+@media (max-width: 650px) {
+    .notifications-main {
+        padding: 25px 15px;
+    }
+
+    .notifications-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .notification-card {
+        padding: 17px;
+    }
+
+    .notification-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .notification-actions form,
+    .notification-actions button {
+        width: 100%;
+    }
+}

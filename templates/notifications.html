@@ -12,135 +12,140 @@
 
 <body class="smart-city-page">
 
-    <header class="sc-header">
-        <div class="sc-brand">
-            <div class="sc-brand-icon">✦</div>
-            <div>
-                <h1>Smart City Management System</h1>
-                <p>Intelligent Urban Infrastructure Platform</p>
-            </div>
+<header class="sc-header">
+    <div class="sc-brand">
+        <div class="sc-brand-icon">✦</div>
+        <div>
+            <h1>Smart City Management System</h1>
+            <p>Intelligent Urban Infrastructure Platform</p>
         </div>
-    </header>
+    </div>
+</header>
 
-    
 <nav class="sc-navigation">
     <a href="{{ url_for('dashboard') }}">⌂ Dashboard</a>
     <a href="{{ url_for('devices') }}">📡 Devices</a>
     <a href="{{ url_for('traffic') }}">🚦 Traffic Management</a>
-    <a href="{{ url_for('notifications') }}">🔔 Notifications</a>
+    <a href="{{ url_for('notifications') }}" class="active">🔔 Notifications</a>
     <a href="{{ url_for('system_info') }}">⚙️ System Information</a>
     <a href="{{ url_for('device_integration') }}">🔌 Device Integration</a>
     <a href="{{ url_for('city_overview') }}">🏙️ City Overview</a>
 </nav>
 
+<main class="sc-main notifications-main">
 
-    <main class="sc-main notifications-main">
+    <section class="sc-heading">
+        <div>
+            <span class="sc-eyebrow">SYSTEM EVENT MONITORING</span>
+            <h2>Notifications Center</h2>
+            <p>Review, manage and organize system notifications.</p>
+        </div>
+    </section>
 
-        <section class="sc-heading">
-            <div>
-                <span class="sc-eyebrow">SYSTEM MONITORING</span>
-                <h2>System Notifications</h2>
-                <p>
-                    Monitor system events, device updates and important
-                    smart city notifications.
-                </p>
-            </div>
-        </section>
+    <div class="notifications-heading">
+        <div>
+            <h3>Notifications History</h3>
+            <p>Manage your system activity and alerts.</p>
+        </div>
 
-        <section class="notifications-panel">
+        {% if notifications %}
+        <form action="{{ url_for('clear_notifications') }}"
+              method="POST"
+              onsubmit="return confirm('Delete all notifications?');">
 
-            <div class="notifications-heading">
-                <div class="notifications-title">
-                    <div class="notifications-title-icon">🔔</div>
-                    <div>
-                        <h3>Notifications History</h3>
-                        <p>Review and manage system notifications.</p>
+            <button type="submit" class="clear-notifications-btn">
+                Clear All
+            </button>
+        </form>
+        {% endif %}
+    </div>
+
+    {% if notifications %}
+
+        <div class="notification-list">
+
+            {% for notification in notifications %}
+
+                <article class="notification-card
+                    {% if not notification.is_read %}unread-notification{% else %}read-notification{% endif %}">
+
+                    <div class="notification-card-header">
+
+                        <div class="notification-title">
+                            <span class="notification-icon">🔔</span>
+                            <div>
+                                <h3>Device Status Update</h3>
+
+                                {% if notification.is_read %}
+                                    <span class="notification-status read-badge">
+                                        ✓ Read
+                                    </span>
+                                {% else %}
+                                    <span class="notification-status unread-badge">
+                                        ● Unread
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </div>
+
                     </div>
-                </div>
 
-                {% if notifications %}
-                <form action="{{ url_for('clear_notifications') }}"
-                      method="POST"
-                      onsubmit="return confirm('Are you sure you want to delete all notifications? This action cannot be undone.');">
-
-                    <button type="submit" class="clear-notifications-btn">
-                        <span>⌫</span> Clear All
-                    </button>
-
-                </form>
-                {% endif %}
-            </div>
-
-            {% if notifications %}
-
-                <div class="notification-list">
-
-                    {% for notification in notifications %}
-
-                        <article class="notification-card">
-
-                            <div class="notification-icon">
-                                <span>📢</span>
-                            </div>
-
-                            <div class="notification-content">
-
-                                <div class="notification-card-heading">
-                                    <h4>Device Status Update</h4>
-
-                                    {% if notification.is_read %}
-                                        <span class="notification-status read-status">
-                                            <span></span> Read
-                                        </span>
-                                    {% else %}
-                                        <span class="notification-status unread-status">
-                                            <span></span> Unread
-                                        </span>
-                                    {% endif %}
-                                </div>
-
-                                <p class="notification-message">
-                                    {{ notification.message }}
-                                </p>
-
-                                <div class="notification-date">
-                                    <span>◷</span>
-
-                                    {% if notification.created_at %}
-                                        {{ notification.created_at.strftime("%d.%m.%Y %H:%M") }}
-                                    {% else %}
-                                        Unknown
-                                    {% endif %}
-                                </div>
-
-                            </div>
-
-                        </article>
-
-                    {% endfor %}
-
-                </div>
-
-            {% else %}
-
-                <div class="empty-notifications">
-                    <div class="empty-notifications-icon">🔔</div>
-                    <h3>No Notifications Available</h3>
-                    <p>
-                        Your notification history is currently empty.
-                        System events will appear here.
+                    <p class="notification-message">
+                        {{ notification.message }}
                     </p>
-                </div>
 
-            {% endif %}
+                    <p class="notification-date">
+                        <strong>Date:</strong>
+                        {% if notification.created_at %}
+                            {{ notification.created_at.strftime("%d.%m.%Y %H:%M") }}
+                        {% else %}
+                            Unknown
+                        {% endif %}
+                    </p>
 
-        </section>
+                    <div class="notification-actions">
 
-        <footer class="sc-footer">
-            <p>Smart City Management System | System Notifications</p>
-        </footer>
+                        {% if not notification.is_read %}
+                        <form method="POST"
+                              action="{{ url_for('mark_notification_read', notification_id=notification.id) }}">
 
-    </main>
+                            <button type="submit" class="mark-read-btn">
+                                ✓ Mark as Read
+                            </button>
+                        </form>
+                        {% endif %}
+
+                        <form method="POST"
+                              action="{{ url_for('delete_notification', notification_id=notification.id) }}"
+                              onsubmit="return confirm('Delete this notification?');">
+
+                            <button type="submit" class="delete-notification-btn">
+                                🗑 Delete
+                            </button>
+                        </form>
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="card empty-notifications">
+            <h3>🔔 No Notifications</h3>
+            <p>Your notification history is currently empty.</p>
+        </div>
+
+    {% endif %}
+
+    <footer class="sc-footer">
+        <p>Smart City Management System | Notifications Center</p>
+    </footer>
+
+</main>
 
 </body>
 </html>
