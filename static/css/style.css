@@ -25,7 +25,7 @@ body {
             rgba(3, 15, 35, 0.48),
             rgba(3, 15, 35, 0.68)
         ),
-        url("../images/smart-city-bg.png");
+        url("../images/smart-city-bg.gif");
 
     background-size: cover;
     background-position: center;
