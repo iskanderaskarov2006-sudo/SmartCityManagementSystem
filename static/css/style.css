@@ -839,7 +839,7 @@ textarea:focus-visible {
             rgba(2, 15, 35, 0.25),
             rgba(2, 15, 35, 0.38)
         ),
-        url("../images/smart-city-bg.png");
+        url("../images/smart-city-bg.gif");
 
     background-size: cover;
     background-position: center;
