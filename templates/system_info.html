@@ -3,74 +3,165 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>System Information - Smart City</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body>
 
-    <header>
-        <h1>System Information</h1>
-        <p>Smart City platform configuration</p>
+<body class="smart-city-page">
+
+    <header class="sc-header">
+        <div class="sc-brand">
+            <div class="sc-brand-icon">✦</div>
+            <div>
+                <h1>Smart City Management System</h1>
+                <p>Intelligent Urban Infrastructure Platform</p>
+            </div>
+        </div>
     </header>
 
-    <main>
+    <nav class="sc-navigation">
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('devices') }}">Devices</a>
+        <a href="{{ url_for('traffic') }}">Traffic Management</a>
+        <a href="{{ url_for('notifications') }}">Notifications</a>
+        <a href="{{ url_for('system_info') }}" class="active">System Information</a>
+        <a href="{{ url_for('device_integration') }}">Device Integration</a>
+        <a href="{{ url_for('city_overview') }}">City Overview</a>
+    </nav>
 
-        <nav>
-            <a href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
-            <a href="{{ url_for('city_overview') }}">City Overview</a>
-        </nav>
+    <main class="sc-main system-info-main">
 
-        <h2>System Configuration</h2>
+        <section class="sc-heading">
+            <div>
+                <span class="sc-eyebrow">PLATFORM CONFIGURATION</span>
+                <h2>System Information</h2>
+                <p>
+                    View platform details and understand the
+                    configuration management architecture.
+                </p>
+            </div>
+        </section>
 
-        <div class="card">
+        <!-- Platform Information -->
 
-            <h3>Platform Information</h3>
+        <section class="system-info-panel">
 
-            <p>
-                <strong>System Name:</strong>
-                {{ config.system_name }}
-            </p>
+            <div class="system-panel-heading">
+                <div class="system-panel-icon">◈</div>
+                <div>
+                    <h3>Platform Information</h3>
+                    <p>Core information about the Smart City platform.</p>
+                </div>
+            </div>
 
-            <p>
-                <strong>City:</strong>
-                {{ config.city_name }}
-            </p>
+            <div class="system-info-grid">
 
-            <p>
-                <strong>Version:</strong>
-                {{ config.version }}
-            </p>
+                <div class="system-info-item">
+                    <span class="system-info-label">SYSTEM NAME</span>
+                    <strong>{{ config.system_name }}</strong>
+                    <span class="system-info-description">
+                        Platform identification
+                    </span>
+                </div>
 
-            <p>
-                <strong>Environment:</strong>
-                {{ config.environment }}
-            </p>
+                <div class="system-info-item">
+                    <span class="system-info-label">CITY</span>
+                    <strong>{{ config.city_name }}</strong>
+                    <span class="system-info-description">
+                        Managed urban environment
+                    </span>
+                </div>
 
-        </div>
+                <div class="system-info-item">
+                    <span class="system-info-label">VERSION</span>
+                    <strong>{{ config.version }}</strong>
+                    <span class="system-info-description">
+                        Current platform version
+                    </span>
+                </div>
 
-        <div class="card">
+                <div class="system-info-item">
+                    <span class="system-info-label">ENVIRONMENT</span>
+                    <strong>{{ config.environment }}</strong>
+                    <span class="system-info-description">
+                        Application environment
+                    </span>
+                </div>
 
-            <h3>Configuration Management</h3>
+            </div>
 
-            <p>
-                The system uses the Singleton design pattern
-                to maintain a single shared configuration instance.
-            </p>
+        </section>
 
-            <p>
-                All components accessing SystemConfig
-                receive the same configuration instance.
-            </p>
+        <!-- Configuration Management -->
 
-        </div>
+        <section class="system-info-panel configuration-panel">
+
+            <div class="system-panel-heading">
+                <div class="system-panel-icon">⚙</div>
+                <div>
+                    <h3>Configuration Management</h3>
+                    <p>Singleton design pattern implementation.</p>
+                </div>
+            </div>
+
+            <div class="singleton-content">
+
+                <div class="singleton-visual">
+                    <div class="singleton-node">
+                        <span>SC</span>
+                    </div>
+
+                    <div class="singleton-connection"></div>
+
+                    <div class="singleton-label">
+                        <strong>SystemConfig</strong>
+                        <small>Single Shared Instance</small>
+                    </div>
+                </div>
+
+                <div class="singleton-description">
+
+                    <h4>Singleton Design Pattern</h4>
+
+                    <p>
+                        The system uses the Singleton design pattern
+                        to maintain a single shared configuration instance.
+                    </p>
+
+                    <p>
+                        All components accessing SystemConfig
+                        receive the same configuration instance.
+                    </p>
+
+                    <div class="singleton-feature">
+                        <span>✓</span>
+                        <p>One shared configuration instance</p>
+                    </div>
+
+                    <div class="singleton-feature">
+                        <span>✓</span>
+                        <p>Centralized platform configuration</p>
+                    </div>
+
+                    <div class="singleton-feature">
+                        <span>✓</span>
+                        <p>Consistent configuration across components</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="sc-footer">
+            <p>Smart City Management System | Platform Configuration</p>
+        </footer>
 
     </main>
-
-    <footer>
-        <p>Smart City Management System © 2026</p>
-    </footer>
 
 </body>
 </html>
