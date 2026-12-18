@@ -8,122 +8,265 @@
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body>
 
-    <header>
-        <h1>Traffic Management</h1>
-        <p>Smart traffic light control system</p>
+<body class="smart-city-page">
+
+    <header class="sc-header">
+        <div class="sc-brand">
+            <div class="sc-brand-icon">✦</div>
+            <div>
+                <h1>Smart City Management System</h1>
+                <p>Intelligent Urban Infrastructure Platform</p>
+            </div>
+        </div>
     </header>
 
-    <main>
+    <nav class="sc-navigation">
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('devices') }}">Devices</a>
+        <a href="{{ url_for('traffic') }}" class="active">Traffic Management</a>
+        <a href="{{ url_for('notifications') }}">Notifications</a>
+        <a href="{{ url_for('system_info') }}">System Information</a>
+        <a href="{{ url_for('device_integration') }}">Device Integration</a>
+        <a href="{{ url_for('city_overview') }}">City Overview</a>
+    </nav>
 
-        <nav>
-            <a href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
-            <a href="{{ url_for('city_overview') }}">City Overview</a>
-        </nav>
+    <main class="sc-main traffic-main">
 
-        <h2>Registered Traffic Lights</h2>
+        <section class="sc-heading">
+            <div>
+                <span class="sc-eyebrow">URBAN TRANSPORTATION</span>
+                <h2>Traffic Management</h2>
+                <p>
+                    Monitor traffic signals and control intelligent
+                    traffic management strategies.
+                </p>
+            </div>
+        </section>
 
-        {% if traffic_lights %}
-            {% for light in traffic_lights %}
+        <section class="traffic-intro-panel">
+            <div class="traffic-intro-icon">🚦</div>
+            <div>
+                <h3>Smart Traffic Control Center</h3>
+                <p>
+                    Manage registered traffic lights and apply intelligent
+                    strategies to optimize urban traffic flow.
+                </p>
+            </div>
+        </section>
 
-                <div class="card traffic-card">
+        <section class="traffic-section">
 
-                    <h3>Traffic Light #{{ light.id }}</h3>
+            <div class="traffic-section-heading">
+                <div>
+                    <h3>Registered Traffic Lights</h3>
+                    <p>Traffic signal monitoring and configuration</p>
+                </div>
+            </div>
 
-                    <p>
-                        <strong>Location:</strong>
-                        {{ light.location }}
-                    </p>
+            {% if traffic_lights %}
 
-                    <p>
-                        <strong>Current Signal:</strong>
+                <div class="traffic-grid">
 
-                        {% if light.current_state == "Green" %}
-                            <strong>Green</strong>
-                        {% elif light.current_state == "Yellow" %}
-                            <strong>Yellow</strong>
-                        {% else %}
-                            <strong>Red</strong>
-                        {% endif %}
-                    </p>
+                    {% for light in traffic_lights %}
 
-                    <h3>Apply Traffic Strategy</h3>
+                        <article class="traffic-control-card">
 
-                    <form method="POST"
-                          action="{{ url_for('control_traffic', light_id=light.id) }}">
+                            <div class="traffic-card-top">
+                                <div>
+                                    <span class="traffic-card-label">
+                                        TRAFFIC SIGNAL
+                                    </span>
+                                    <h3>Traffic Light #{{ light.id }}</h3>
+                                </div>
 
-                        <label for="strategy-{{ light.id }}">
-                            Strategy:
-                        </label>
+                                <div class="traffic-icon">🚦</div>
+                            </div>
 
-                        <select id="strategy-{{ light.id }}"
-                                name="strategy"
-                                required>
+                            <div class="traffic-location">
+                                <span>⌖</span>
+                                <div>
+                                    <small>LOCATION</small>
+                                    <strong>{{ light.location }}</strong>
+                                </div>
+                            </div>
 
-                            <option value="fixed">Fixed Timing</option>
-                            <option value="density">Traffic Density</option>
-                            <option value="emergency">Emergency Priority</option>
+                            <div class="traffic-signal-box">
 
-                        </select>
+                                <div class="traffic-signal-title">
+                                    Current Signal
+                                </div>
 
-                        <label for="density-{{ light.id }}">
-                            Traffic Density:
-                        </label>
+                                <div class="traffic-signal-display">
 
-                        <select id="density-{{ light.id }}"
-                                name="traffic_density"
-                                required>
+                                    <div class="signal-light
+                                        {% if light.current_state == 'Red' %}
+                                            signal-active-red
+                                        {% endif %}">
+                                    </div>
 
-                            <option value="Low">Low</option>
-                            <option value="Medium">Medium</option>
-                            <option value="High">High</option>
+                                    <div class="signal-light
+                                        {% if light.current_state == 'Yellow' %}
+                                            signal-active-yellow
+                                        {% endif %}">
+                                    </div>
 
-                        </select>
+                                    <div class="signal-light
+                                        {% if light.current_state == 'Green' %}
+                                            signal-active-green
+                                        {% endif %}">
+                                    </div>
 
-                        <label>
-                            <input type="checkbox"
-                                   name="emergency_vehicle"
-                                   value="yes">
-                            Emergency vehicle detected
-                        </label>
+                                    <div class="signal-state-text">
+                                        {% if light.current_state == "Green" %}
+                                            <strong class="signal-green-text">
+                                                Green
+                                            </strong>
+                                        {% elif light.current_state == "Yellow" %}
+                                            <strong class="signal-yellow-text">
+                                                Yellow
+                                            </strong>
+                                        {% else %}
+                                            <strong class="signal-red-text">
+                                                Red
+                                            </strong>
+                                        {% endif %}
+                                    </div>
 
-                        <button type="submit">
-                            Apply Strategy
-                        </button>
+                                </div>
 
-                    </form>
+                            </div>
 
-                    <div>
-                        <h4>Available Strategies</h4>
+                            <div class="traffic-strategy-form">
 
-                        <p>
-                            <strong>Fixed Timing:</strong>
-                            Changes traffic signals in a predefined sequence.
-                        </p>
+                                <h4>Apply Traffic Strategy</h4>
 
-                        <p>
-                            <strong>Traffic Density:</strong>
-                            Adjusts signals according to traffic density.
-                        </p>
+                                <form method="POST"
+                                      action="{{ url_for('control_traffic', light_id=light.id) }}">
 
-                        <p>
-                            <strong>Emergency Priority:</strong>
-                            Gives priority to emergency vehicles.
-                        </p>
-                    </div>
+                                    <div class="traffic-form-group">
+                                        <label for="strategy-{{ light.id }}">
+                                            Control Strategy
+                                        </label>
+
+                                        <select id="strategy-{{ light.id }}"
+                                                name="strategy"
+                                                required>
+
+                                            <option value="fixed">
+                                                Fixed Timing
+                                            </option>
+
+                                            <option value="density">
+                                                Traffic Density
+                                            </option>
+
+                                            <option value="emergency">
+                                                Emergency Priority
+                                            </option>
+
+                                        </select>
+                                    </div>
+
+                                    <div class="traffic-form-group">
+                                        <label for="density-{{ light.id }}">
+                                            Traffic Density
+                                        </label>
+
+                                        <select id="density-{{ light.id }}"
+                                                name="traffic_density"
+                                                required>
+
+                                            <option value="Low">Low</option>
+                                            <option value="Medium">Medium</option>
+                                            <option value="High">High</option>
+
+                                        </select>
+                                    </div>
+
+                                    <label class="emergency-option">
+                                        <input type="checkbox"
+                                               name="emergency_vehicle"
+                                               value="yes">
+
+                                        <span class="emergency-checkbox-text">
+                                            <strong>Emergency vehicle detected</strong>
+                                            <small>Give priority to emergency transport</small>
+                                        </span>
+                                    </label>
+
+                                    <button type="submit"
+                                            class="apply-traffic-btn">
+                                        Apply Strategy
+                                        <span>→</span>
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                            <div class="available-strategies">
+
+                                <h4>Available Strategies</h4>
+
+                                <div class="strategy-item">
+                                    <span class="strategy-number">01</span>
+                                    <div>
+                                        <strong>Fixed Timing</strong>
+                                        <p>
+                                            Changes traffic signals in a
+                                            predefined sequence.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="strategy-item">
+                                    <span class="strategy-number">02</span>
+                                    <div>
+                                        <strong>Traffic Density</strong>
+                                        <p>
+                                            Adjusts signals according to
+                                            traffic density.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="strategy-item">
+                                    <span class="strategy-number">03</span>
+                                    <div>
+                                        <strong>Emergency Priority</strong>
+                                        <p>
+                                            Gives priority to emergency vehicles.
+                                        </p>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
 
                 </div>
 
-            {% endfor %}
+            {% else %}
 
-        {% else %}
+                <div class="traffic-empty-panel">
+                    <div class="traffic-empty-icon">🚦</div>
+                    <h3>No Traffic Lights Registered</h3>
+                    <p>
+                        There are currently no traffic lights available
+                        in the system.
+                    </p>
+                </div>
 
-            <div class="card">
-                <p>No traffic lights registered.</p>
-            </div>
+            {% endif %}
 
-        {% endif %}
+        </section>
+
+        <footer class="sc-footer">
+            <p>Smart City Management System | Intelligent Traffic Control</p>
+        </footer>
 
     </main>
 
