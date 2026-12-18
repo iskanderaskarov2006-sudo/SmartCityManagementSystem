@@ -3364,3 +3364,357 @@ textarea:focus-visible {
         min-height: 170px;
     }
 }
+
+/* ==========================================
+   CITY OVERVIEW - FUTURISTIC ANALYTICS
+========================================== */
+
+.city-overview-main {
+    max-width: 1450px;
+    margin: 0 auto;
+    padding: 40px 35px;
+}
+
+/* Analytics panels */
+
+.city-analytics-panel {
+    padding: 28px;
+    margin-bottom: 27px;
+
+    background: rgba(4, 30, 57, 0.82);
+    border: 1px solid rgba(45, 205, 255, 0.5);
+    border-radius: 18px;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.25),
+        inset 0 0 25px rgba(45, 180, 255, 0.04);
+
+    transition: 0.25s;
+}
+
+.city-analytics-panel:hover {
+    border-color: rgba(45, 205, 255, 0.75);
+}
+
+/* Section headings */
+
+.city-analytics-panel .analytics-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 25px;
+    padding-bottom: 18px;
+
+    border-bottom: 1px solid rgba(100, 180, 220, 0.2);
+}
+
+.city-analytics-panel .analytics-title h2 {
+    color: #eaf8ff;
+    font-size: 20px;
+    margin: 0 0 6px;
+}
+
+.city-analytics-panel .analytics-title p {
+    color: #91adc1;
+    font-size: 12px;
+    margin: 0;
+}
+
+.analytics-section-icon {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #43d9ff;
+    font-size: 24px;
+
+    background: rgba(25, 160, 220, 0.15);
+    border: 1px solid rgba(45, 205, 255, 0.4);
+    border-radius: 12px;
+}
+
+/* Analytics grid */
+
+.city-analytics-panel .analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+}
+
+/* Individual analytics cards */
+
+.city-analytics-panel .analytics-card {
+    min-width: 0;
+    padding: 21px;
+
+    background: rgba(2, 20, 40, 0.68);
+    border: 1px solid rgba(70, 165, 210, 0.25);
+    border-radius: 12px;
+
+    transition: 0.25s;
+}
+
+.city-analytics-panel .analytics-card:hover {
+    background: rgba(12, 57, 88, 0.7);
+    border-color: rgba(45, 205, 255, 0.6);
+    transform: translateY(-2px);
+}
+
+.city-analytics-panel .analytics-card > p {
+    color: #a9c5d8;
+    font-size: 12px;
+    margin: 0 0 13px;
+}
+
+.city-analytics-panel .analytics-card > strong {
+    display: block;
+    color: #f0f9ff;
+    font-size: 30px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    margin-bottom: 9px;
+}
+
+.city-analytics-panel .analytics-card > small {
+    color: #799db5;
+    font-size: 11px;
+}
+
+/* Metric colors */
+
+.city-analytics-panel .green-text {
+    color: #54e9a9 !important;
+}
+
+.city-analytics-panel .red-text {
+    color: #ff8181 !important;
+}
+
+.city-analytics-panel .yellow-text {
+    color: #ffda70 !important;
+}
+
+/* Progress bars */
+
+.city-analytics-panel .analytics-progress {
+    display: block;
+    width: 100%;
+    height: 7px;
+
+    margin-top: 14px;
+
+    overflow: hidden;
+    border: none;
+    border-radius: 10px;
+
+    background: rgba(120, 160, 190, 0.15);
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.city-analytics-panel .analytics-progress::-webkit-progress-bar {
+    background: rgba(120, 160, 190, 0.15);
+    border-radius: 10px;
+}
+
+.city-analytics-panel .analytics-progress::-webkit-progress-value {
+    border-radius: 10px;
+}
+
+.city-analytics-panel .analytics-progress::-moz-progress-bar {
+    border-radius: 10px;
+}
+
+.city-analytics-panel .green-progress::-webkit-progress-value {
+    background: linear-gradient(90deg, #159e77, #54edaa);
+}
+
+.city-analytics-panel .green-progress::-moz-progress-bar {
+    background: #35d99a;
+}
+
+.city-analytics-panel .red-progress::-webkit-progress-value {
+    background: linear-gradient(90deg, #d83d55, #ff7777);
+}
+
+.city-analytics-panel .red-progress::-moz-progress-bar {
+    background: #ff6262;
+}
+
+.city-analytics-panel .yellow-progress::-webkit-progress-value {
+    background: linear-gradient(90deg, #d99c28, #ffdb66);
+}
+
+.city-analytics-panel .yellow-progress::-moz-progress-bar {
+    background: #ffcb4d;
+}
+
+.city-analytics-panel .blue-progress::-webkit-progress-value {
+    background: linear-gradient(90deg, #167bb8, #42d5ff);
+}
+
+.city-analytics-panel .blue-progress::-moz-progress-bar {
+    background: #32c8f5;
+}
+
+.city-analytics-panel .purple-progress::-webkit-progress-value {
+    background: linear-gradient(90deg, #8052d5, #bb8cff);
+}
+
+.city-analytics-panel .purple-progress::-moz-progress-bar {
+    background: #a779ee;
+}
+
+/* Detail cards */
+
+.city-analytics-panel .city-detail-card {
+    margin-top: 22px;
+    padding: 23px;
+}
+
+.city-analytics-panel .signal-card h3,
+.city-analytics-panel .category-card h3 {
+    color: #eaf8ff;
+    font-size: 16px;
+    margin: 0 0 22px;
+}
+
+/* Traffic signal distribution */
+
+.city-analytics-panel .signal-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 17px;
+}
+
+.city-analytics-panel .signal-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #c5dce9;
+    font-size: 13px;
+}
+
+.city-analytics-panel .signal-row strong {
+    color: #f0f9ff;
+    font-size: 14px;
+}
+
+.city-analytics-panel .signal-dot {
+    width: 9px;
+    height: 9px;
+    display: inline-block;
+    border-radius: 50%;
+}
+
+.city-analytics-panel .red-dot {
+    background: #ff5e68;
+    box-shadow: 0 0 8px #ff5e68;
+}
+
+.city-analytics-panel .yellow-dot {
+    background: #ffd34d;
+    box-shadow: 0 0 8px #ffd34d;
+}
+
+.city-analytics-panel .green-dot {
+    background: #42e99c;
+    box-shadow: 0 0 8px #42e99c;
+}
+
+/* Request categories */
+
+.city-analytics-panel .category-row {
+    margin-bottom: 20px;
+}
+
+.city-analytics-panel .category-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 9px;
+}
+
+.city-analytics-panel .category-info span {
+    color: #c5dce9;
+    font-size: 13px;
+}
+
+.city-analytics-panel .category-info strong {
+    color: #65dcff;
+    font-size: 13px;
+}
+
+/* System status */
+
+.sc-system-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 9px 14px;
+
+    color: #72eab5;
+    background: rgba(35, 210, 130, 0.09);
+    border: 1px solid rgba(65, 230, 155, 0.3);
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.sc-system-status .status-indicator {
+    width: 8px;
+    height: 8px;
+    display: inline-block;
+
+    background: #42e99c;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #42e99c;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+    .city-analytics-panel .analytics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .city-overview-main {
+        padding: 25px 15px;
+    }
+
+    .city-analytics-panel {
+        padding: 18px;
+    }
+
+    .city-analytics-panel .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .city-analytics-panel .analytics-card > strong {
+        font-size: 26px;
+    }
+
+    .city-analytics-panel .analytics-title h2 {
+        font-size: 17px;
+    }
+
+    .sc-system-status {
+        display: none;
+    }
+}
