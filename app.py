@@ -320,6 +320,162 @@ def control_traffic(light_id):
     return redirect(url_for("traffic"))
 
 
+# =========================
+# Parking Management
+# =========================
+
+# Display all parking spots
+@app.route("/parking")
+@demo_or_admin_required
+def parking():
+    parking_spots = ParkingSpot.query.order_by(
+        ParkingSpot.id
+    ).all()
+
+    statistics = {
+        "total": ParkingSpot.query.count(),
+        "available": ParkingSpot.query.filter_by(
+            status="Available"
+        ).count(),
+        "occupied": ParkingSpot.query.filter_by(
+            status="Occupied"
+        ).count()
+    }
+
+    return render_template(
+        "parking.html",
+        parking_spots=parking_spots,
+        stats=statistics
+    )
+
+
+# Add a new parking spot
+@app.route("/parking/add", methods=["POST"])
+@admin_required
+def add_parking_spot():
+    location = request.form.get("location", "").strip()
+    price = request.form.get("price_per_hour", "").strip()
+
+    if not location or not price:
+        flash("Please fill in all fields.", "error")
+        return redirect(url_for("parking"))
+
+    try:
+        price = float(price)
+
+        if price < 0:
+            raise ValueError
+
+        new_spot = ParkingSpot(
+            location=location,
+            status="Available",
+            price_per_hour=price
+        )
+
+        db.session.add(new_spot)
+        db.session.commit()
+
+        flash("Parking spot added successfully.", "success")
+
+    except ValueError:
+        db.session.rollback()
+        flash("Please enter a valid non-negative price.", "error")
+
+    except Exception:
+        db.session.rollback()
+        raise
+
+    return redirect(url_for("parking"))
+
+
+# Toggle parking spot status
+@app.route("/parking/toggle/<int:spot_id>", methods=["POST"])
+@admin_required
+def toggle_parking_spot(spot_id):
+    spot = db.get_or_404(ParkingSpot, spot_id)
+
+    if spot.status == "Available":
+        spot.status = "Occupied"
+    else:
+        spot.status = "Available"
+
+    try:
+        db.session.commit()
+        flash("Parking status updated successfully.", "success")
+
+    except Exception:
+        db.session.rollback()
+        raise
+
+    return redirect(url_for("parking"))
+
+
+# Update parking price
+@app.route("/parking/update-price/<int:spot_id>", methods=["POST"])
+@admin_required
+def update_parking_price(spot_id):
+    spot = db.get_or_404(ParkingSpot, spot_id)
+
+    price = request.form.get("price_per_hour", "").strip()
+
+    try:
+        new_price = float(price)
+
+        if new_price < 0:
+            raise ValueError
+
+        spot.price_per_hour = new_price
+        db.session.commit()
+
+        flash("Parking price updated successfully.", "success")
+
+    except ValueError:
+        db.session.rollback()
+        flash("Please enter a valid non-negative price.", "error")
+
+    except Exception:
+        db.session.rollback()
+        raise
+
+    return redirect(url_for("parking"))
+
+
+# Delete a parking spot
+@app.route("/parking/delete/<int:spot_id>", methods=["POST"])
+@admin_required
+def delete_parking_spot(spot_id):
+    spot = db.get_or_404(ParkingSpot, spot_id)
+
+    try:
+        db.session.delete(spot)
+        db.session.commit()
+
+        flash("Parking spot deleted successfully.", "success")
+
+    except Exception:
+        db.session.rollback()
+        raise
+
+    return redirect(url_for("parking"))
+
+
+# Delete all parking spots
+@app.route("/parking/delete-all", methods=["POST"])
+@admin_required
+def delete_all_parking_spots():
+    try:
+        ParkingSpot.query.delete(synchronize_session=False)
+        db.session.commit()
+
+        flash("All parking spots have been deleted.", "success")
+
+    except Exception:
+        db.session.rollback()
+        raise
+
+    return redirect(url_for("parking"))
+
+
 # Display all IoT devices
 @app.route("/devices")
 @demo_or_admin_required
@@ -676,6 +832,125 @@ def delete_all_citizen_requests():
 # Create database tables
 with app.app_context():
     db.create_all()
+
+
+@app.route("/parking")
+@demo_or_admin_required
+def parking():
+    parking_spots = ParkingSpot.query.order_by(ParkingSpot.id).all()
+
+    total_spots = len(parking_spots)
+    available_spots = sum(
+        1 for spot in parking_spots
+        if spot.status == "Available"
+    )
+    occupied_spots = sum(
+        1 for spot in parking_spots
+        if spot.status == "Occupied"
+    )
+
+    return render_template(
+        "parking.html",
+        parking_spots=parking_spots,
+        total_spots=total_spots,
+        available_spots=available_spots,
+        occupied_spots=occupied_spots
+    )
+
+
+@app.route("/parking/add", methods=["POST"])
+@admin_required
+def add_parking_spot():
+    location = request.form.get("location", "").strip()
+    status = request.form.get("status", "Available")
+    price = request.form.get("price_per_hour", "").strip()
+
+    if not location or status not in ["Available", "Occupied"]:
+        flash("Please provide valid parking information.", "error")
+        return redirect(url_for("parking"))
+
+    try:
+        price_per_hour = float(price)
+
+        if price_per_hour < 0:
+            raise ValueError
+
+    except ValueError:
+        flash("Please enter a valid parking price.", "error")
+        return redirect(url_for("parking"))
+
+    spot = ParkingSpot(
+        location=location,
+        status=status,
+        price_per_hour=price_per_hour
+    )
+
+    db.session.add(spot)
+    db.session.commit()
+
+    flash("Parking spot added successfully.", "success")
+    return redirect(url_for("parking"))
+
+
+@app.route("/parking/toggle/<int:spot_id>", methods=["POST"])
+@admin_required
+def toggle_parking_status(spot_id):
+    spot = ParkingSpot.query.get_or_404(spot_id)
+
+    if spot.status == "Available":
+        spot.status = "Occupied"
+    else:
+        spot.status = "Available"
+
+    db.session.commit()
+
+    flash("Parking status updated successfully.", "success")
+    return redirect(url_for("parking"))
+
+
+@app.route("/parking/update-price/<int:spot_id>", methods=["POST"])
+@admin_required
+def update_parking_price(spot_id):
+    spot = ParkingSpot.query.get_or_404(spot_id)
+    price = request.form.get("price_per_hour", "").strip()
+
+    try:
+        price_per_hour = float(price)
+
+        if price_per_hour < 0:
+            raise ValueError
+
+    except ValueError:
+        flash("Please enter a valid parking price.", "error")
+        return redirect(url_for("parking"))
+
+    spot.price_per_hour = price_per_hour
+    db.session.commit()
+
+    flash("Parking price updated successfully.", "success")
+    return redirect(url_for("parking"))
+
+
+@app.route("/parking/delete/<int:spot_id>", methods=["POST"])
+@admin_required
+def delete_parking_spot(spot_id):
+    spot = ParkingSpot.query.get_or_404(spot_id)
+
+    db.session.delete(spot)
+    db.session.commit()
+
+    flash("Parking spot deleted successfully.", "success")
+    return redirect(url_for("parking"))
+
+
+@app.route("/parking/delete-all", methods=["POST"])
+@admin_required
+def delete_all_parking_spots():
+    ParkingSpot.query.delete()
+    db.session.commit()
+
+    flash("All parking spots have been deleted.", "success")
+    return redirect(url_for("parking"))
 
 
 if __name__ == "__main__":

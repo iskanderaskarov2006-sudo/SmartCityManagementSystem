@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Parking Management - Smart City</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="smart-city-page">
+
+    <header class="sc-header">
+        <div class="sc-brand">
+            <div>
+                <h1>Smart City Management System</h1>
+                <p>Intelligent Urban Infrastructure Platform</p>
+            </div>
+        </div>
+
+        <div class="sc-header-actions">
+            <div class="sc-system-status">
+                <span class="status-indicator"></span>
+                System Online
+            </div>
+
+            {% if session.get('user_id') %}
+                <form action="{{ url_for('logout') }}" method="POST">
+                    <button type="submit" class="sc-logout-btn">Logout</button>
+                </form>
+            {% else %}
+                <span class="demo-mode-label">Public Demo</span>
+            {% endif %}
+        </div>
+    </header>
+
+    <nav class="sc-navigation">
+        <a href="{{ url_for('dashboard') }}"><span>⌂</span> Dashboard</a>
+        <a href="{{ url_for('devices') }}"><span>▣</span> IoT Devices</a>
+        <a href="{{ url_for('traffic') }}"><span>🚦</span> Traffic</a>
+        <a href="{{ url_for('parking') }}" class="active"><span>🅿</span> Parking</a>
+        <a href="{{ url_for('notifications') }}"><span>♢</span> Notifications</a>
+        <a href="{{ url_for('system_info') }}"><span>ⓘ</span> System Info</a>
+        <a href="{{ url_for('device_integration') }}"><span>⌘</span> Integration</a>
+        <a href="{{ url_for('city_overview') }}"><span>▤</span> City Overview</a>
+        <a href="{{ url_for('citizen_requests') }}"><span>✉</span> Citizen Requests</a>
+    </nav>
+
+    <main class="parking-main">
+
+        <section class="parking-heading">
+            <div>
+                <h2>Parking Management</h2>
+                <p>Monitor parking availability and manage city parking facilities.</p>
+            </div>
+
+            <div class="parking-heading-icon">🅿</div>
+        </section>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="parking-messages">
+                    {% for category, message in messages %}
+                        <div class="parking-message {{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <!-- PARKING STATISTICS -->
+
+        <section class="parking-stats">
+
+            <div class="parking-stat-card">
+                <div class="parking-stat-icon">🅿</div>
+                <div>
+                    <span>Total Parking Spots</span>
+                    <h3>{{ total_spots }}</h3>
+                </div>
+            </div>
+
+            <div class="parking-stat-card">
+                <div class="parking-stat-icon available-icon">✓</div>
+                <div>
+                    <span>Available Spots</span>
+                    <h3>{{ available_spots }}</h3>
+                </div>
+            </div>
+
+            <div class="parking-stat-card">
+                <div class="parking-stat-icon occupied-icon">●</div>
+                <div>
+                    <span>Occupied Spots</span>
+                    <h3>{{ occupied_spots }}</h3>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ADD PARKING SPOT - ADMIN ONLY -->
+
+        {% if session.get('user_id') %}
+
+        <section class="parking-panel">
+
+            <div class="parking-section-heading">
+                <div>
+                    <h3>Add Parking Spot</h3>
+                    <p>Register a new parking space in the city system.</p>
+                </div>
+            </div>
+
+            <form action="{{ url_for('add_parking_spot') }}"
+                  method="POST"
+                  class="parking-add-form">
+
+                <div class="parking-form-group">
+                    <label for="location">Parking Location</label>
+                    <input type="text"
+                           id="location"
+                           name="location"
+                           placeholder="Enter parking location"
+                           maxlength="150"
+                           required>
+                </div>
+
+                <div class="parking-form-group">
+                    <label for="status">Initial Status</label>
+                    <select id="status" name="status" required>
+                        <option value="Available">Available</option>
+                        <option value="Occupied">Occupied</option>
+                    </select>
+                </div>
+
+                <div class="parking-form-group">
+                    <label for="price_per_hour">Price per Hour (KZT)</label>
+                    <input type="number"
+                           id="price_per_hour"
+                           name="price_per_hour"
+                           min="0"
+                           step="0.01"
+                           placeholder="e.g. 500"
+                           required>
+                </div>
+
+                <button type="submit" class="parking-add-btn">
+                    + Add Parking Spot
+                </button>
+
+            </form>
+
+        </section>
+
+        {% endif %}
+
+        <!-- PARKING SPOTS -->
+
+        <section class="parking-panel">
+
+            <div class="parking-section-heading">
+                <div>
+                    <h3>Registered Parking Spots</h3>
+                    <p>Current parking status and hourly rates.</p>
+                </div>
+
+                {% if session.get('user_id') and parking_spots %}
+                    <form action="{{ url_for('delete_all_parking_spots') }}"
+                          method="POST"
+                          onsubmit="return confirm('Delete all parking spots?');">
+
+                        <button type="submit" class="parking-delete-all-btn">
+                            Delete All
+                        </button>
+                    </form>
+                {% endif %}
+            </div>
+
+            {% if parking_spots %}
+
+                <div class="parking-table-wrapper">
+                    <table class="parking-table">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                                <th>Price per Hour</th>
+
+                                {% if session.get('user_id') %}
+                                    <th>Actions</th>
+                                {% endif %}
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for spot in parking_spots %}
+                            <tr>
+
+                                <td class="parking-id">#{{ spot.id }}</td>
+
+                                <td class="parking-location">
+                                    <span class="parking-location-icon">📍</span>
+                                    {{ spot.location }}
+                                </td>
+
+                                <td>
+                                    {% if spot.status == "Available" %}
+                                        <span class="parking-status available">
+                                            <span></span>
+                                            Available
+                                        </span>
+                                    {% else %}
+                                        <span class="parking-status occupied">
+                                            <span></span>
+                                            Occupied
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                                <td class="parking-price">
+                                    {{ "%.2f"|format(spot.price_per_hour) }} KZT
+                                </td>
+
+                                {% if session.get('user_id') %}
+                                <td>
+
+                                    <div class="parking-actions">
+
+                                        <form action="{{ url_for('toggle_parking_status', spot_id=spot.id) }}"
+                                              method="POST">
+
+                                            {% if spot.status == "Available" %}
+                                                <button type="submit"
+                                                        class="parking-action-btn occupy-btn">
+                                                    Mark Occupied
+                                                </button>
+                                            {% else %}
+                                                <button type="submit"
+                                                        class="parking-action-btn available-btn">
+                                                    Mark Available
+                                                </button>
+                                            {% endif %}
+
+                                        </form>
+
+                                        <form action="{{ url_for('update_parking_price', spot_id=spot.id) }}"
+                                              method="POST"
+                                              class="parking-price-form">
+
+                                            <input type="number"
+                                                   name="price_per_hour"
+                                                   min="0"
+                                                   step="0.01"
+                                                   value="{{ spot.price_per_hour }}"
+                                                   required>
+
+                                            <button type="submit"
+                                                    class="parking-action-btn price-btn">
+                                                Update Price
+                                            </button>
+
+                                        </form>
+
+                                        <form action="{{ url_for('delete_parking_spot', spot_id=spot.id) }}"
+                                              method="POST"
+                                              onsubmit="return confirm('Delete this parking spot?');">
+
+                                            <button type="submit"
+                                                    class="parking-action-btn parking-delete-btn">
+                                                Delete
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                </td>
+                                {% endif %}
+
+                            </tr>
+                            {% endfor %}
+
+                        </tbody>
+                    </table>
+                </div>
+
+            {% else %}
+
+                <div class="parking-empty">
+                    <div>🅿</div>
+                    <h3>No Parking Spots Found</h3>
+                    <p>There are currently no registered parking spaces.</p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+    <footer class="sc-footer">
+        <strong>Smart City Management System</strong>
+        <span>Parking Management Module</span>
+    </footer>
+
+</body>
+</html>
