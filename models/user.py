@@ -26,6 +26,12 @@ class User(db.Model):
         nullable=False
     )
 
+    role = db.Column(
+        db.String(20),
+        nullable=False,
+        default="Citizen"
+    )
+
     created_at = db.Column(
         db.DateTime(timezone=True),
         nullable=False,
