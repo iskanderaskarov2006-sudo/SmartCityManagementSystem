@@ -14,7 +14,6 @@ from auth.decorators import (
     admin_required,
     demo_or_admin_required
 )
-from auth.decorators import login_required, admin_required
 from extensions import db
 from patterns.device_factory import (
     AirQualitySensorFactory,
@@ -229,7 +228,7 @@ def logout():
 
 # Display traffic lights
 @app.route("/traffic")
-@admin_required
+@demo_or_admin_required
 def traffic():
     all_traffic_lights = TrafficLight.query.order_by(
         TrafficLight.id
@@ -323,7 +322,7 @@ def control_traffic(light_id):
 
 # Display all IoT devices
 @app.route("/devices")
-@admin_required
+@demo_or_admin_required
 def devices():
     all_devices = IoTDevice.query.order_by(IoTDevice.id).all()
 
@@ -383,7 +382,7 @@ def delete_all_devices():
 
 # Display system notifications
 @app.route("/notifications")
-@admin_required
+@demo_or_admin_required
 def notifications():
     all_notifications = Notification.query.order_by(
         Notification.created_at.desc()
@@ -435,7 +434,7 @@ def delete_notification(notification_id):
 
 # Display system configuration
 @app.route("/system-info")
-@admin_required
+@demo_or_admin_required
 def system_info():
     config_data = system_config.get_config()
 
@@ -447,7 +446,7 @@ def system_info():
 
 # Display external device integration
 @app.route("/device-integration")
-@admin_required
+@demo_or_admin_required
 def device_integration():
 
     manufacturer_a = ManufacturerADevice()
@@ -490,7 +489,7 @@ def device_integration():
 
 # Display centralized city overview
 @app.route("/city-overview")
-@admin_required
+@demo_or_admin_required
 def city_overview():
 
     facade = SmartCityFacade()
@@ -530,7 +529,7 @@ def citizen_portal():
 
 
 @app.route("/citizen-requests")
-@admin_required
+@demo_or_admin_required
 def citizen_requests():
     requests_list = CitizenRequest.query.order_by(
         CitizenRequest.created_at.desc()
@@ -680,4 +679,8 @@ with app.app_context():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(
+        host="127.0.0.1",
+        port=5000,
+        debug=False
+    )
