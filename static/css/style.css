@@ -5866,3 +5866,6 @@ body.modal-open {
 .smart-city-page .sc-navigation a.active {
     transform: none;
 }
+html {
+    overflow-y: scroll;
+}
