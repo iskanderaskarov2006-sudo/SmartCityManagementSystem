@@ -839,12 +839,12 @@ textarea:focus-visible {
 .smart-city-page {
     min-height: 100vh;
 
-    background-image:
-        linear-gradient(
-            rgba(2, 15, 35, 0.25),
-            rgba(2, 15, 35, 0.35)
-        ),
-        url("../images/smart-city-bg.png");
+    background:
+    linear-gradient(
+        rgba(2, 10, 25, 0.42),
+        rgba(2, 10, 25, 0.52)
+    ),
+    url("../images/smart-city-bg.png");
 
     background-size: 100% 100%;
     background-position: center;
