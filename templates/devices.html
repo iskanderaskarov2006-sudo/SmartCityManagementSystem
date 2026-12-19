@@ -58,11 +58,27 @@
                     <p>Overview of connected devices and their current status.</p>
                 </div>
 
-                <button type="button"
-                        class="device-add-btn modal-open-btn"
-                        id="openDeviceModal">
-                    <span>＋</span> Add Device
-                </button>
+                <div class="devices-header-actions">
+
+    <button type="button"
+            class="device-add-btn modal-open-btn"
+            id="openDeviceModal">
+        <span>＋</span> Add Device
+    </button>
+
+    {% if devices %}
+    <form method="POST"
+          action="{{ url_for('delete_all_devices') }}"
+          onsubmit="return confirm('Are you sure you want to delete ALL registered devices? This action cannot be undone.');">
+
+        <button type="submit" class="device-delete-all-btn">
+            🗑 Delete All Devices
+        </button>
+
+    </form>
+    {% endif %}
+
+</div>
             </div>
 
             <div class="devices-table-wrapper">

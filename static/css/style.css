@@ -4640,3 +4640,54 @@ body.modal-open {
         box-sizing: border-box;
     }
 }
+.devices-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+}
+
+.device-delete-all-btn {
+    padding: 12px 18px;
+    border: 1px solid rgba(255, 75, 90, 0.5);
+    border-radius: 10px;
+    background: rgba(220, 45, 60, 0.15);
+    color: #ff7b88;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.device-delete-all-btn:hover {
+    background: rgba(220, 45, 60, 0.3);
+    border-color: #ff596b;
+    box-shadow: 0 0 15px rgba(255, 75, 90, 0.2);
+}
+/* Delete All Traffic Lights */
+
+.traffic-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+}
+
+.traffic-delete-all-btn {
+    padding: 12px 18px;
+    border: 1px solid rgba(255, 75, 90, 0.5);
+    border-radius: 10px;
+    background: rgba(220, 45, 60, 0.15);
+    color: #ff7b88;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+    white-space: nowrap;
+}
+
+.traffic-delete-all-btn:hover {
+    background: rgba(220, 45, 60, 0.3);
+    border-color: #ff596b;
+    box-shadow: 0 0 15px rgba(255, 75, 90, 0.2);
+}

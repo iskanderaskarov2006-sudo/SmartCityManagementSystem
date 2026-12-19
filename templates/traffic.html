@@ -67,11 +67,27 @@
                     <p>Traffic signal monitoring and configuration</p>
                 </div>
 
-                <button type="button"
-                        class="traffic-add-btn"
-                        id="openTrafficModal">
-                    <span>＋</span> Add Traffic Light
-                </button>
+                <div class="traffic-header-actions">
+
+    <button type="button"
+            class="traffic-add-btn"
+            id="openTrafficModal">
+        <span>＋</span> Add Traffic Light
+    </button>
+
+    {% if traffic_lights %}
+    <form method="POST"
+          action="{{ url_for('delete_all_traffic_lights') }}"
+          onsubmit="return confirm('Are you sure you want to delete ALL registered traffic lights? This action cannot be undone.');">
+
+        <button type="submit" class="traffic-delete-all-btn">
+            🗑 Delete All Traffic Lights
+        </button>
+
+    </form>
+    {% endif %}
+
+</div>
             </div>
 
             {% if traffic_lights %}

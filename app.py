@@ -169,6 +169,7 @@ def delete_traffic_light(light_id):
     return redirect(url_for("traffic"))
 
 
+# Delete all traffic lights
 @app.route("/traffic/delete-all", methods=["POST"])
 def delete_all_traffic_lights():
     try:
@@ -246,7 +247,7 @@ def delete_device(device_id):
 
     return redirect(url_for("devices"))
 
-
+# Delete all devices
 @app.route("/devices/delete-all", methods=["POST"])
 def delete_all_devices():
     try:
