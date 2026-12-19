@@ -129,6 +129,46 @@ def traffic():
     )
 
 
+
+# Add a new traffic light
+@app.route("/traffic/add", methods=["POST"])
+def add_traffic_light():
+    location = request.form.get("location", "").strip()
+
+    if not location:
+        return redirect(url_for("traffic"))
+
+    new_light = TrafficLight(
+        location=location,
+        current_state="Red",
+        is_active=True
+    )
+
+    try:
+        db.session.add(new_light)
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+        raise
+
+    return redirect(url_for("traffic"))
+
+
+# Delete a traffic light
+@app.route("/traffic/delete/<int:light_id>", methods=["POST"])
+def delete_traffic_light(light_id):
+    light = TrafficLight.query.get_or_404(light_id)
+
+    try:
+        db.session.delete(light)
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+        raise
+
+    return redirect(url_for("traffic"))
+
+
 # Apply selected traffic strategy
 @app.route("/traffic/control/<int:light_id>", methods=["POST"])
 def control_traffic(light_id):

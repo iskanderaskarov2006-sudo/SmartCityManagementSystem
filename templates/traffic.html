@@ -21,17 +21,15 @@
         </div>
     </header>
 
-    
-<nav class="sc-navigation">
-    <a href="{{ url_for('dashboard') }}">⌂ Dashboard</a>
-    <a href="{{ url_for('devices') }}">📡 Devices</a>
-    <a href="{{ url_for('traffic') }}">🚦 Traffic Management</a>
-    <a href="{{ url_for('notifications') }}">🔔 Notifications</a>
-    <a href="{{ url_for('system_info') }}">⚙️ System Information</a>
-    <a href="{{ url_for('device_integration') }}">🔌 Device Integration</a>
-    <a href="{{ url_for('city_overview') }}">🏙️ City Overview</a>
-</nav>
-
+    <nav class="sc-navigation">
+        <a href="{{ url_for('dashboard') }}">⌂ Dashboard</a>
+        <a href="{{ url_for('devices') }}">📡 Devices</a>
+        <a href="{{ url_for('traffic') }}" class="active">🚦 Traffic Management</a>
+        <a href="{{ url_for('notifications') }}">🔔 Notifications</a>
+        <a href="{{ url_for('system_info') }}">⚙️ System Information</a>
+        <a href="{{ url_for('device_integration') }}">🔌 Device Integration</a>
+        <a href="{{ url_for('city_overview') }}">🏙️ City Overview</a>
+    </nav>
 
     <main class="sc-main traffic-main">
 
@@ -64,6 +62,12 @@
                     <h3>Registered Traffic Lights</h3>
                     <p>Traffic signal monitoring and configuration</p>
                 </div>
+
+                <button type="button"
+                        class="traffic-add-btn"
+                        id="openTrafficModal">
+                    <span>＋</span> Add Traffic Light
+                </button>
             </div>
 
             {% if traffic_lights %}
@@ -245,6 +249,19 @@
 
                             </div>
 
+                            <div class="traffic-card-footer">
+                                <form method="POST"
+                                      action="{{ url_for('delete_traffic_light', light_id=light.id) }}"
+                                      onsubmit="return confirm('Are you sure you want to delete this traffic light?');">
+
+                                    <button type="submit"
+                                            class="traffic-delete-btn">
+                                        <span>🗑</span> Delete Traffic Light
+                                    </button>
+
+                                </form>
+                            </div>
+
                         </article>
 
                     {% endfor %}
@@ -260,17 +277,116 @@
                         There are currently no traffic lights available
                         in the system.
                     </p>
+                    <p>Use the Add Traffic Light button to register your first one.</p>
                 </div>
 
             {% endif %}
 
         </section>
 
+        <!-- Add Traffic Light Modal -->
+        <div class="traffic-modal-overlay" id="trafficModal">
+
+            <div class="traffic-modal">
+
+                <button type="button"
+                        class="traffic-modal-close"
+                        id="closeTrafficModal"
+                        aria-label="Close">
+                    &times;
+                </button>
+
+                <div class="traffic-modal-heading">
+                    <div class="traffic-modal-icon">🚦</div>
+                    <div>
+                        <h3>Add New Traffic Light</h3>
+                        <p>Register a new traffic signal in the city network.</p>
+                    </div>
+                </div>
+
+                <form method="POST"
+                      action="{{ url_for('add_traffic_light') }}"
+                      class="traffic-add-form">
+
+                    <div class="traffic-form-group">
+                        <label for="new-traffic-location">
+                            Traffic Light Location
+                        </label>
+
+                        <input
+                            type="text"
+                            id="new-traffic-location"
+                            name="location"
+                            placeholder="Enter traffic light location"
+                            maxlength="150"
+                            required>
+                    </div>
+
+                    <div class="traffic-modal-actions">
+
+                        <button type="button"
+                                class="traffic-modal-cancel"
+                                id="cancelTrafficModal">
+                            Cancel
+                        </button>
+
+                        <button type="submit"
+                                class="traffic-add-btn">
+                            <span>＋</span> Add Traffic Light
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
         <footer class="sc-footer">
             <p>Smart City Management System | Intelligent Traffic Control</p>
         </footer>
 
     </main>
+
+    <script>
+        const trafficModal = document.getElementById("trafficModal");
+
+        const openTrafficModal =
+            document.getElementById("openTrafficModal");
+
+        const closeTrafficModal =
+            document.getElementById("closeTrafficModal");
+
+        const cancelTrafficModal =
+            document.getElementById("cancelTrafficModal");
+
+        function openModal() {
+            trafficModal.classList.add("active");
+            document.body.classList.add("modal-open");
+        }
+
+        function closeModal() {
+            trafficModal.classList.remove("active");
+            document.body.classList.remove("modal-open");
+        }
+
+        openTrafficModal.addEventListener("click", openModal);
+        closeTrafficModal.addEventListener("click", closeModal);
+        cancelTrafficModal.addEventListener("click", closeModal);
+
+        trafficModal.addEventListener("click", function(event) {
+            if (event.target === trafficModal) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                closeModal();
+            }
+        });
+    </script>
 
 </body>
 </html>
