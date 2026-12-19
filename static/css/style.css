@@ -5285,3 +5285,27 @@ body.modal-open {
 .no-requests {
     color: #a8c5dc;
 }
+/* Header Actions */
+
+.sc-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.sc-logout-btn {
+    padding: 10px 18px;
+    background: rgba(220, 50, 60, 0.15);
+    border: 1px solid rgba(255, 100, 110, 0.5);
+    border-radius: 8px;
+    color: #ff929b;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.sc-logout-btn:hover {
+    background: rgba(220, 50, 60, 0.3);
+    border-color: #ff596b;
+    box-shadow: 0 0 12px rgba(255, 75, 90, 0.2);
+}

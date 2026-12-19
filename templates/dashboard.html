@@ -20,9 +20,19 @@
             <p>Integrated platform for monitoring and managing city infrastructure</p>
         </div>
     </div>
+    <div class="sc-header-actions">
+
     <div class="sc-system-status">
-    <span class="status-indicator"></span>
-    System Online
+        <span class="status-indicator"></span>
+        System Online
+    </div>
+
+    <form method="POST" action="{{ url_for('logout') }}">
+        <button type="submit" class="sc-logout-btn">
+            Logout
+        </button>
+    </form>
+
 </div>
 </header>
 
