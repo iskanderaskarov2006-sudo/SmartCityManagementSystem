@@ -232,7 +232,7 @@
 
                                     <div class="parking-actions">
 
-                                        <form action="{{ url_for('toggle_parking_status', spot_id=spot.id) }}"
+                                        <form action="{{ url_for('toggle_parking_spot', spot_id=spot.id) }}"
                                               method="POST">
 
                                             {% if spot.status == "Available" %}
