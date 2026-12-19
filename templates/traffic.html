@@ -249,69 +249,6 @@
 </div>
 
 
-                                    <div class="traffic-form-group">
-                                        <label for="strategy-{{ light.id }}">
-                                            Control Strategy
-                                        </label>
-
-                                        <select id="strategy-{{ light.id }}"
-                                                name="strategy"
-                                                required>
-
-                                            <option value="fixed">
-                                                Fixed Timing
-                                            </option>
-
-                                            <option value="density">
-                                                Traffic Density
-                                            </option>
-
-                                            <option value="emergency">
-                                                Emergency Priority
-                                            </option>
-
-                                        </select>
-                                    </div>
-
-                                    <div class="traffic-form-group">
-                                        <label for="density-{{ light.id }}">
-                                            Traffic Density
-                                        </label>
-
-                                        <select id="density-{{ light.id }}"
-                                                name="traffic_density"
-                                                required>
-
-                                            <option value="Low">Low</option>
-                                            <option value="Medium">Medium</option>
-                                            <option value="High">High</option>
-
-                                        </select>
-                                    </div>
-
-                                    <label class="emergency-option">
-    <input type="checkbox"
-           name="emergency_vehicle"
-           value="yes">
-
-    <span class="emergency-checkbox-text">
-        <strong>Emergency vehicle detected</strong>
-        <small>
-            This option is only applied when Emergency Priority is selected.
-        </small>
-    </span>
-</label>
-
-                                    <button type="submit"
-                                            class="apply-traffic-btn">
-                                        Apply Strategy
-                                        <span>→</span>
-                                    </button>
-
-                                </form>
-
-                            </div>
-
                             <div class="available-strategies">
 
                                 <h4>Available Strategies</h4>
