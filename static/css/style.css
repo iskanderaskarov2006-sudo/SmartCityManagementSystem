@@ -4098,3 +4098,250 @@ body.modal-open {
         width: 100%;
     }
 }
+
+/* =========================================
+   TRAFFIC LIGHT MODAL AND ACTIONS
+========================================= */
+
+.traffic-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.traffic-add-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 12px 20px;
+
+    color: #eaf8ff;
+    background: linear-gradient(135deg, #087fc0, #05a8d8);
+
+    border: 1px solid rgba(90, 210, 255, 0.6);
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    white-space: nowrap;
+
+    box-shadow: 0 0 15px rgba(0, 165, 255, 0.18);
+    transition: 0.25s ease;
+}
+
+.traffic-add-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 22px rgba(0, 180, 255, 0.35);
+    background: linear-gradient(135deg, #0798dc, #08bce8);
+}
+
+.traffic-card-footer {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(100, 190, 255, 0.15);
+}
+
+.traffic-card-footer form {
+    width: 100%;
+}
+
+.traffic-delete-btn {
+    width: 100%;
+    padding: 10px 14px;
+
+    color: #ffb5c0;
+    background: rgba(220, 50, 75, 0.12);
+
+    border: 1px solid rgba(255, 90, 115, 0.35);
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.traffic-delete-btn:hover {
+    color: #ffffff;
+    background: rgba(220, 50, 75, 0.35);
+    border-color: rgba(255, 100, 120, 0.7);
+}
+
+/* Modal */
+
+.traffic-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(1, 8, 22, 0.78);
+    backdrop-filter: blur(8px);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.traffic-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.traffic-modal {
+    position: relative;
+
+    width: 100%;
+    max-width: 500px;
+
+    padding: 30px;
+
+    background: rgba(5, 24, 52, 0.97);
+    border: 1px solid rgba(57, 190, 255, 0.55);
+    border-radius: 18px;
+
+    box-shadow:
+        0 0 25px rgba(0, 153, 255, 0.15),
+        0 20px 60px rgba(0, 0, 0, 0.5);
+
+    transform: translateY(20px) scale(0.97);
+    transition: transform 0.25s ease;
+}
+
+.traffic-modal-overlay.active .traffic-modal {
+    transform: translateY(0) scale(1);
+}
+
+.traffic-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 17px;
+
+    width: 35px;
+    height: 35px;
+
+    border: none;
+    background: transparent;
+    color: #a9dfff;
+
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.traffic-modal-close:hover {
+    color: #ffffff;
+}
+
+.traffic-modal-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    margin-bottom: 25px;
+    padding-right: 25px;
+}
+
+.traffic-modal-heading h3 {
+    margin: 0 0 6px;
+}
+
+.traffic-modal-heading p {
+    margin: 0;
+    color: #a9cce5;
+    font-size: 13px;
+}
+
+.traffic-modal-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 52px;
+    height: 52px;
+
+    flex-shrink: 0;
+
+    background: rgba(0, 160, 230, 0.13);
+    border: 1px solid rgba(80, 200, 255, 0.3);
+    border-radius: 12px;
+
+    font-size: 25px;
+}
+
+.traffic-add-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.traffic-modal .traffic-form-group {
+    width: 100%;
+}
+
+.traffic-modal .traffic-form-group input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.traffic-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 5px;
+}
+
+.traffic-modal-cancel {
+    padding: 11px 20px;
+
+    color: #c5e7ff;
+    background: rgba(100, 150, 200, 0.12);
+
+    border: 1px solid rgba(120, 190, 255, 0.3);
+    border-radius: 8px;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.traffic-modal-cancel:hover {
+    background: rgba(100, 150, 200, 0.25);
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+@media (max-width: 600px) {
+    .traffic-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .traffic-section-heading .traffic-add-btn {
+        width: 100%;
+    }
+
+    .traffic-modal {
+        padding: 24px 18px;
+    }
+
+    .traffic-modal-actions {
+        flex-direction: column;
+    }
+
+    .traffic-modal-actions button {
+        width: 100%;
+    }
+}
