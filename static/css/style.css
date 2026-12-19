@@ -4741,11 +4741,6 @@ body.modal-open {
     input[name="strategy"][value="density"]:checked
 ) .density-group,
 
-.traffic-control-form:has(
-    input[name="strategy"][value="emergency"]:checked
-) .density-group {
-    display: block;
-}
 
 /* Show emergency checkbox only for Emergency Priority */
 
