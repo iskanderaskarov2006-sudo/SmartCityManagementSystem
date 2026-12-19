@@ -3999,23 +3999,32 @@ textarea:focus-visible {
 .device-modal-close {
     position: absolute;
     top: 12px;
-    right: 17px;
+    right: 12px;
 
-    width: 35px;
-    height: 35px;
+    width: 42px;
+    height: 42px;
 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
     border: none;
+    border-radius: 10px;
+
     background: transparent;
-    color: #a9dfff;
+    color: #ffffff;
 
     font-size: 30px;
-    cursor: pointer;
+    font-weight: 600;
+    line-height: 1;
 
-    transition: color 0.2s ease;
+    cursor: pointer;
+    transition: 0.2s ease;
 }
 
 .device-modal-close:hover {
-    color: #ffffff;
+    transform: scale(1.08);
 }
 
 .device-modal-heading {
@@ -4233,21 +4242,32 @@ body.modal-open {
 .traffic-modal-close {
     position: absolute;
     top: 12px;
-    right: 17px;
+    right: 12px;
 
-    width: 35px;
-    height: 35px;
+    width: 42px;
+    height: 42px;
 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
     border: none;
+    border-radius: 10px;
+
     background: transparent;
-    color: #a9dfff;
+    color: #ffffff;
 
     font-size: 30px;
+    font-weight: 600;
+    line-height: 1;
+
     cursor: pointer;
+    transition: 0.2s ease;
 }
 
 .traffic-modal-close:hover {
-    color: #ffffff;
+    transform: scale(1.08);
 }
 
 .traffic-modal-heading {
