@@ -5408,6 +5408,8 @@ body.modal-open {
     margin-bottom: 30px;
 }
 
+/* Parking Statistics Cards */
+
 .parking-stat-card {
     display: flex;
     align-items: center;
@@ -5416,36 +5418,77 @@ body.modal-open {
     box-sizing: border-box;
     padding: 28px;
 
-    background: rgba(4, 30, 57, 0.82);
-    border: 1px solid rgba(45, 205, 255, 0.45);
-    border-radius: 18px;
+    background: rgba(5, 39, 70, 0.72);
+    border: 1px solid rgba(45, 205, 255, 0.75);
+    border-radius: 20px;
 
-    backdrop-filter: blur(12px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.25),
+        inset 0 0 20px rgba(50, 180, 255, 0.06);
+
     transition: 0.25s ease;
 }
 
 .parking-stat-card:hover {
+    background: rgba(5, 48, 83, 0.8);
+    border-color: #21d5ff;
+
+    box-shadow:
+        0 8px 30px rgba(0, 160, 255, 0.2),
+        0 0 18px rgba(0, 190, 255, 0.15);
+
     transform: translateY(-3px);
-    border-color: #35d8ff;
-    box-shadow: 0 0 18px rgba(45, 205, 255, 0.15);
 }
 
+/* Parking Icons */
+
 .parking-stat-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 52px;
-    height: 52px;
     flex-shrink: 0;
+    display: grid;
+    place-items: center;
 
-    color: #43d9ff;
-    background: rgba(25, 160, 220, 0.14);
-    border: 1px solid rgba(45, 205, 255, 0.35);
-    border-radius: 12px;
+    width: 55px;
+    height: 55px;
 
-    font-size: 25px;
+    border-radius: 50%;
+    font-size: 27px;
+    font-weight: bold;
+
+    background: rgba(0, 174, 255, 0.13);
+}
+
+/* Parking Card Content */
+
+.parking-stat-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+    text-align: left;
+}
+
+.parking-stat-content h3 {
+    color: #ffffff;
+    font-size: 18px;
+    margin: 0;
+}
+
+.parking-stat-value {
+    color: white;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.12);
+}
+
+.parking-stat-content p {
+    color: #d1e8fa;
+    font-size: 14px;
+    margin: 0;
 }
 
 .available-icon {
