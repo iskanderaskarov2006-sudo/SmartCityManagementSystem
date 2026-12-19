@@ -524,6 +524,12 @@ textarea:focus-visible {
     text-shadow: 0 0 20px #00aaff;
 }
 
+.sc-logo {
+    display: block !important;
+    font-size: 42px !important;
+    min-width: 50px;
+}
+
 .sc-brand h1 {
     color: white;
     font-size: 25px;
