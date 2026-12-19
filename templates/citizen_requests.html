@@ -23,150 +23,71 @@
             </div>
         </div>
 
-        <div class="sc-system-status">
-            <span class="status-indicator"></span>
-            System Online
+        <div class="sc-header-actions">
+
+            <div class="sc-system-status">
+                <span class="status-indicator"></span>
+                System Online
+            </div>
+
+            <form method="POST" action="{{ url_for('logout') }}">
+                <button type="submit" class="sc-logout-btn">
+                    Logout
+                </button>
+            </form>
+
         </div>
 
     </header>
 
-    
-<nav class="sc-navigation">
-    <a href="{{ url_for('dashboard') }}"
-       class="{% if request.endpoint == 'dashboard' %}active{% endif %}">
-        📊 Dashboard
-    </a>
+    <nav class="sc-navigation">
 
-    <a href="{{ url_for('devices') }}"
-       class="{% if request.endpoint == 'devices' %}active{% endif %}">
-        📡 Devices
-    </a>
+        <a href="{{ url_for('dashboard') }}"
+           class="{% if request.endpoint == 'dashboard' %}active{% endif %}">
+            📊 Dashboard
+        </a>
 
-    <a href="{{ url_for('traffic') }}"
-       class="{% if request.endpoint == 'traffic' %}active{% endif %}">
-        🚦 Traffic Management
-    </a>
+        <a href="{{ url_for('devices') }}"
+           class="{% if request.endpoint == 'devices' %}active{% endif %}">
+            📡 Devices
+        </a>
 
-    <a href="{{ url_for('notifications') }}"
-       class="{% if request.endpoint == 'notifications' %}active{% endif %}">
-        🔔 Notifications
-    </a>
+        <a href="{{ url_for('traffic') }}"
+           class="{% if request.endpoint == 'traffic' %}active{% endif %}">
+            🚦 Traffic Management
+        </a>
 
-    <a href="{{ url_for('system_info') }}"
-       class="{% if request.endpoint == 'system_info' %}active{% endif %}">
-        ⚙️ System Information
-    </a>
+        <a href="{{ url_for('notifications') }}"
+           class="{% if request.endpoint == 'notifications' %}active{% endif %}">
+            🔔 Notifications
+        </a>
 
-    <a href="{{ url_for('device_integration') }}"
-       class="{% if request.endpoint == 'device_integration' %}active{% endif %}">
-        🔌 Device Integration
-    </a>
+        <a href="{{ url_for('system_info') }}"
+           class="{% if request.endpoint == 'system_info' %}active{% endif %}">
+            ⚙️ System Information
+        </a>
 
-    <a href="{{ url_for('city_overview') }}"
-       class="{% if request.endpoint == 'city_overview' %}active{% endif %}">
-        🏙️ City Overview
-    </a>
+        <a href="{{ url_for('device_integration') }}"
+           class="{% if request.endpoint == 'device_integration' %}active{% endif %}">
+            🔌 Device Integration
+        </a>
 
-    <a href="{{ url_for('citizen_requests') }}"
-       class="{% if request.endpoint == 'citizen_requests' %}active{% endif %}">
-        📨 Citizen Requests
-    </a>
-</nav>
+        <a href="{{ url_for('city_overview') }}"
+           class="{% if request.endpoint == 'city_overview' %}active{% endif %}">
+            🏙️ City Overview
+        </a>
 
+        <a href="{{ url_for('citizen_requests') }}"
+           class="{% if request.endpoint == 'citizen_requests' %}active{% endif %}">
+            📨 Citizen Requests
+        </a>
+
+    </nav>
 
     <main class="sc-main citizen-requests-main">
 
-<!-- CITIZEN REQUEST SUBMISSION -->
-
-<section class="analytics-panel citizen-submit-panel">
-
-    <div class="analytics-title">
-        <div>
-            <h2>Submit a Citizen Request</h2>
-            <p>Report an issue with city infrastructure or public services</p>
-        </div>
-
-        <span class="analytics-section-icon">📝</span>
-    </div>
-
-    <form method="POST"
-          action="{{ url_for('submit_citizen_request') }}"
-          class="citizen-submit-form">
-
-        <div class="citizen-submit-field">
-
-            <label for="citizen_name">Your Name</label>
-
-            <input type="text"
-                   id="citizen_name"
-                   name="citizen_name"
-                   placeholder="Enter your full name"
-                   maxlength="100"
-                   required>
-
-        </div>
-
-        <div class="citizen-submit-field">
-
-            <label for="category">Problem Category</label>
-
-            <select id="category"
-                    name="category"
-                    required>
-
-                <option value="" disabled selected>
-                    Select a category
-                </option>
-
-                <option value="Road Maintenance">
-                    Road Maintenance
-                </option>
-
-                <option value="Street Lighting">
-                    Street Lighting
-                </option>
-
-                <option value="Waste Management">
-                    Waste Management
-                </option>
-
-                <option value="Water Supply">
-                    Water Supply
-                </option>
-
-                <option value="Public Transportation">
-                    Public Transportation
-                </option>
-
-                <option value="Other">
-                    Other
-                </option>
-
-            </select>
-
-        </div>
-
-        <div class="citizen-submit-field">
-
-            <label for="description">Problem Description</label>
-
-            <textarea id="description"
-                      name="description"
-                      placeholder="Describe the problem and where it occurred..."
-                      rows="5"
-                      required></textarea>
-
-        </div>
-
-        <button type="submit" class="citizen-submit-btn">
-            Submit Request →
-        </button>
-
-    </form>
-
-</section>
-
         <section class="sc-heading">
+
             <div>
                 <span class="sc-eyebrow">PUBLIC SERVICE MANAGEMENT</span>
 
@@ -177,17 +98,20 @@
                     and monitor problem resolution.
                 </p>
             </div>
+
         </section>
 
         <section class="analytics-panel citizen-requests-panel">
 
             <div class="analytics-title">
+
                 <div>
                     <h2>Registered Requests</h2>
                     <p>All submitted citizen requests</p>
                 </div>
 
                 <span class="analytics-section-icon">📨</span>
+
             </div>
 
             {% if requests_list %}
@@ -220,10 +144,12 @@
                                     <strong>Citizen:</strong>
                                     {{ item.citizen_name }}
                                 </p>
+
                                 <p>
-    <strong>Responsible Department:</strong>
-    {{ item.assigned_department }}
-</p>
+                                    <strong>Responsible Department:</strong>
+                                    {{ item.assigned_department }}
+                                </p>
+
                                 <p>
                                     <strong>Description:</strong>
                                     {{ item.description }}
@@ -235,12 +161,16 @@
                                 </p>
 
                             </div>
+
                             {% if item.admin_comment %}
-    <div class="citizen-admin-comment">
-        <strong>Administrator's Comment</strong>
-        <p>{{ item.admin_comment }}</p>
-    </div>
-{% endif %}
+
+                                <div class="citizen-admin-comment">
+                                    <strong>Administrator's Comment</strong>
+                                    <p>{{ item.admin_comment }}</p>
+                                </div>
+
+                            {% endif %}
+
                             <div class="citizen-request-actions">
 
                                 <form method="POST"
@@ -279,16 +209,18 @@
                                         </option>
 
                                     </select>
-                                    <label for="admin-comment-{{ item.id }}">
-    Admin Comment
-</label>
 
-<textarea
-    id="admin-comment-{{ item.id }}"
-    name="admin_comment"
-    rows="3"
-    maxlength="2000"
-    placeholder="Enter an explanation or progress update...">{{ item.admin_comment or '' }}</textarea>
+                                    <label for="admin-comment-{{ item.id }}">
+                                        Admin Comment
+                                    </label>
+
+                                    <textarea
+                                        id="admin-comment-{{ item.id }}"
+                                        name="admin_comment"
+                                        rows="3"
+                                        maxlength="2000"
+                                        placeholder="Enter an explanation or progress update...">{{ item.admin_comment or '' }}</textarea>
+
                                     <button type="submit"
                                             class="request-update-btn">
                                         Update Status →
@@ -307,6 +239,7 @@
             {% else %}
 
                 <div class="citizen-requests-empty">
+
                     <span>📭</span>
 
                     <h3>No Citizen Requests</h3>
@@ -315,6 +248,7 @@
                         There are currently no registered
                         citizen requests in the system.
                     </p>
+
                 </div>
 
             {% endif %}
