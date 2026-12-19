@@ -5411,12 +5411,14 @@ body.modal-open {
 .parking-stat-card {
     display: flex;
     align-items: center;
-    gap: 18px;
-    padding: 23px;
+    gap: 22px;
+    min-height: 130px;
+    box-sizing: border-box;
+    padding: 28px;
 
     background: rgba(4, 30, 57, 0.82);
     border: 1px solid rgba(45, 205, 255, 0.45);
-    border-radius: 16px;
+    border-radius: 18px;
 
     backdrop-filter: blur(12px);
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
