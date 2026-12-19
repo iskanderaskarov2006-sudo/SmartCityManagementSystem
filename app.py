@@ -169,6 +169,18 @@ def delete_traffic_light(light_id):
     return redirect(url_for("traffic"))
 
 
+@app.route("/traffic/delete-all", methods=["POST"])
+def delete_all_traffic_lights():
+    try:
+        TrafficLight.query.delete(synchronize_session=False)
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+        raise
+
+    return redirect(url_for("traffic"))
+
+
 # Apply selected traffic strategy
 @app.route("/traffic/control/<int:light_id>", methods=["POST"])
 def control_traffic(light_id):
@@ -231,6 +243,18 @@ def delete_device(device_id):
     device = db.get_or_404(IoTDevice, device_id)
 
     device_service.delete_device(device)
+
+    return redirect(url_for("devices"))
+
+
+@app.route("/devices/delete-all", methods=["POST"])
+def delete_all_devices():
+    try:
+        IoTDevice.query.delete(synchronize_session=False)
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+        raise
 
     return redirect(url_for("devices"))
 
