@@ -4371,3 +4371,272 @@ body.modal-open {
         width: 100%;
     }
 }
+
+/* =========================================
+   DEVICE INTEGRATION STATISTICS
+========================================= */
+
+.integration-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.integration-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    padding: 22px;
+
+    background: rgba(5, 25, 52, 0.78);
+    border: 1px solid rgba(50, 175, 235, 0.25);
+    border-radius: 14px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(10px);
+}
+
+.integration-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+
+    border-radius: 12px;
+    background: rgba(0, 160, 230, 0.15);
+
+    color: #4bcaff;
+    font-size: 25px;
+}
+
+.online-stat-icon {
+    color: #43e6a0;
+    background: rgba(30, 210, 130, 0.12);
+}
+
+.offline-stat-icon {
+    color: #ffb45f;
+    background: rgba(255, 160, 50, 0.12);
+}
+
+.integration-stat-card span {
+    color: #83b8d8;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.integration-stat-card h3 {
+    margin: 5px 0;
+    color: #ffffff;
+    font-size: 29px;
+}
+
+.integration-stat-card p {
+    margin: 0;
+    color: #9bbbd1;
+    font-size: 12px;
+}
+
+
+/* =========================================
+   INTEGRATION METHOD DETAILS
+========================================= */
+
+.integration-method-details {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    margin-top: 20px;
+    padding: 15px;
+
+    background: rgba(0, 12, 30, 0.35);
+    border: 1px solid rgba(80, 175, 230, 0.15);
+    border-radius: 10px;
+}
+
+.integration-method {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.integration-method span {
+    color: #78afd0;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}
+
+.integration-method code {
+    display: inline-block;
+    width: fit-content;
+    max-width: 100%;
+
+    padding: 6px 9px;
+
+    color: #69d8ff;
+    background: rgba(0, 130, 200, 0.12);
+    border: 1px solid rgba(0, 170, 230, 0.2);
+    border-radius: 5px;
+
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   ADAPTER BENEFITS
+========================================= */
+
+.adapter-benefits {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+
+    margin-top: 22px;
+}
+
+.adapter-benefit {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 17px;
+
+    background: rgba(0, 20, 45, 0.38);
+    border: 1px solid rgba(70, 170, 230, 0.17);
+    border-radius: 10px;
+}
+
+.adapter-benefit > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 32px;
+    height: 32px;
+
+    color: #55d0ff;
+    background: rgba(0, 150, 220, 0.14);
+    border-radius: 7px;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.adapter-benefit strong {
+    display: block;
+    margin-bottom: 7px;
+    color: #e5f6ff;
+    font-size: 13px;
+}
+
+.adapter-benefit p {
+    margin: 0;
+    color: #9bbbd1;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   ADAPTER CENTER CARD
+========================================= */
+
+.adapter-center-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 180px;
+    padding: 22px 15px;
+
+    text-align: center;
+
+    background: rgba(0, 130, 205, 0.14);
+    border: 1px solid rgba(50, 190, 255, 0.5);
+    border-radius: 13px;
+
+    box-shadow: 0 0 20px rgba(0, 160, 255, 0.12);
+}
+
+.adapter-center-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    margin-bottom: 12px;
+
+    color: #5bd5ff;
+    background: rgba(0, 160, 230, 0.17);
+    border-radius: 12px;
+
+    font-size: 28px;
+}
+
+.adapter-center-card h4 {
+    margin: 0 0 7px;
+    color: #ffffff;
+}
+
+.adapter-center-card p {
+    margin: 0 0 9px;
+    color: #65d4ff;
+    font-size: 12px;
+}
+
+.adapter-center-card > span {
+    color: #a4c6db;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   RESPONSIVE INTEGRATION
+========================================= */
+
+@media (max-width: 900px) {
+    .integration-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .adapter-benefits {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .integration-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .integration-stat-card {
+        padding: 17px;
+    }
+
+    .adapter-flow {
+        flex-direction: column;
+    }
+
+    .adapter-flow-arrow {
+        transform: rotate(90deg);
+    }
+
+    .adapter-center-card,
+    .adapter-flow-card {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

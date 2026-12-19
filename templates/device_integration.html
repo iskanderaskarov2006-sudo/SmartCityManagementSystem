@@ -14,7 +14,7 @@
 
     <header class="sc-header">
         <div class="sc-brand">
-            <div class="sc-brand-icon">✦</div>
+            <div class="sc-logo">🌐</div>
             <div>
                 <h1>Smart City Management System</h1>
                 <p>Intelligent Urban Infrastructure Platform</p>
@@ -22,19 +22,21 @@
         </div>
     </header>
 
-    
-<nav class="sc-navigation">
-    <a href="{{ url_for('dashboard') }}">📊 Dashboard</a>
-    <a href="{{ url_for('devices') }}">📡 Devices</a>
-    <a href="{{ url_for('traffic') }}">🚦 Traffic Management</a>
-    <a href="{{ url_for('notifications') }}">🔔 Notifications</a>
-    <a href="{{ url_for('system_info') }}">⚙️ System Information</a>
-    <a href="{{ url_for('device_integration') }}">🔌 Device Integration</a>
-    <a href="{{ url_for('city_overview') }}">🏙️ City Overview</a>
-</nav>
-
+    <nav class="sc-navigation">
+        <a href="{{ url_for('dashboard') }}">📊 Dashboard</a>
+        <a href="{{ url_for('devices') }}">📡 Devices</a>
+        <a href="{{ url_for('traffic') }}">🚦 Traffic Management</a>
+        <a href="{{ url_for('notifications') }}">🔔 Notifications</a>
+        <a href="{{ url_for('system_info') }}">⚙️ System Information</a>
+        <a href="{{ url_for('device_integration') }}" class="active">
+            🔌 Device Integration
+        </a>
+        <a href="{{ url_for('city_overview') }}">🏙️ City Overview</a>
+    </nav>
 
     <main class="sc-main integration-main">
+
+        <!-- Page Heading -->
 
         <section class="sc-heading">
             <div>
@@ -47,6 +49,39 @@
             </div>
         </section>
 
+        <!-- Integration Statistics -->
+
+        <section class="integration-stats">
+
+            <div class="integration-stat-card">
+                <div class="integration-stat-icon">🔌</div>
+                <div>
+                    <span>TOTAL DEVICES</span>
+                    <h3>{{ total_devices }}</h3>
+                    <p>External manufacturers</p>
+                </div>
+            </div>
+
+            <div class="integration-stat-card">
+                <div class="integration-stat-icon online-stat-icon">✓</div>
+                <div>
+                    <span>ONLINE DEVICES</span>
+                    <h3>{{ online_devices }}</h3>
+                    <p>Available connections</p>
+                </div>
+            </div>
+
+            <div class="integration-stat-card">
+                <div class="integration-stat-icon offline-stat-icon">!</div>
+                <div>
+                    <span>OFFLINE DEVICES</span>
+                    <h3>{{ offline_devices }}</h3>
+                    <p>Unavailable connections</p>
+                </div>
+            </div>
+
+        </section>
+
         <!-- Connected External Devices -->
 
         <section class="integration-panel">
@@ -55,7 +90,10 @@
                 <div class="integration-heading-icon">⌘</div>
                 <div>
                     <h3>Connected External Devices</h3>
-                    <p>External manufacturer connection monitoring.</p>
+                    <p>
+                        External manufacturer monitoring and
+                        standardized connection status.
+                    </p>
                 </div>
             </div>
 
@@ -90,6 +128,20 @@
                                     <span></span> Offline
                                 </span>
                             {% endif %}
+                        </div>
+
+                        <div class="integration-method-details">
+
+                            <div class="integration-method">
+                                <span>ORIGINAL METHOD</span>
+                                <code>{{ device.original_method }}</code>
+                            </div>
+
+                            <div class="integration-method">
+                                <span>ADAPTER METHOD</span>
+                                <code>{{ device.adapter_method }}</code>
+                            </div>
+
                         </div>
 
                         <div class="integration-connection-info">
@@ -153,9 +205,8 @@
                     <div class="adapter-flow-icon">A</div>
                     <h4>Manufacturer A</h4>
                     <p>
-                        Uses the
-                        <code>get_connection_info()</code>
-                        method to provide connection information.
+                        Provides connection information using
+                        <code>get_connection_info()</code>.
                     </p>
                 </div>
 
@@ -165,6 +216,7 @@
                     <div class="adapter-center-icon">⇄</div>
                     <h4>Device Adapter</h4>
                     <p>Interface Conversion</p>
+                    <span>ManufacturerAAdapter / ManufacturerBAdapter</span>
                 </div>
 
                 <div class="adapter-flow-arrow">←</div>
@@ -173,8 +225,8 @@
                     <div class="adapter-flow-icon">B</div>
                     <h4>Manufacturer B</h4>
                     <p>
-                        Checks device availability through
-                        the <code>check_online()</code> method.
+                        Checks device availability using
+                        <code>check_online()</code>.
                     </p>
                 </div>
 
@@ -187,10 +239,47 @@
                 <div>
                     <h4>Standardized Interface</h4>
                     <p>
-                        Both manufacturers are converted into a common
-                        <code>get_status()</code> method that returns
+                        Both adapters implement the common
+                        <code>get_status()</code> method, returning
                         <strong>Online</strong> or <strong>Offline</strong>.
                     </p>
+                </div>
+
+            </div>
+
+            <div class="adapter-benefits">
+
+                <div class="adapter-benefit">
+                    <span>01</span>
+                    <div>
+                        <strong>Compatibility</strong>
+                        <p>
+                            Different manufacturer interfaces
+                            work with one common system interface.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="adapter-benefit">
+                    <span>02</span>
+                    <div>
+                        <strong>Flexibility</strong>
+                        <p>
+                            New manufacturer adapters can be
+                            implemented without changing the target interface.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="adapter-benefit">
+                    <span>03</span>
+                    <div>
+                        <strong>Standardization</strong>
+                        <p>
+                            The application receives a consistent
+                            device status from different sources.
+                        </p>
+                    </div>
                 </div>
 
             </div>

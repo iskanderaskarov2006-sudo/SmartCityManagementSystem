@@ -307,18 +307,33 @@ def device_integration():
     devices = [
         {
             "manufacturer": "Manufacturer A",
+            "original_method": "get_connection_info()",
+            "adapter_method": "get_status()",
             "status": adapter_a.get_status()
         },
         {
             "manufacturer": "Manufacturer B",
+            "original_method": "check_online()",
+            "adapter_method": "get_status()",
             "status": adapter_b.get_status()
         }
     ]
 
+    total_devices = len(devices)
+    online_devices = sum(
+        1 for device in devices
+        if device["status"] == "Online"
+    )
+    offline_devices = total_devices - online_devices
+
     return render_template(
         "device_integration.html",
-        devices=devices
+        devices=devices,
+        total_devices=total_devices,
+        online_devices=online_devices,
+        offline_devices=offline_devices
     )
+
 
 
 # Display centralized city overview
