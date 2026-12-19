@@ -5367,9 +5367,11 @@ body.modal-open {
 ========================================= */
 
 .parking-main {
-    max-width: 1450px;
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
     margin: 0 auto;
-    padding: 40px 35px;
+    padding: 40px 6.5%;
 }
 
 .parking-heading {
