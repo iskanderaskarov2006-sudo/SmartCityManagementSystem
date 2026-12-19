@@ -5923,3 +5923,12 @@ html {
     font-size: 14px;
     margin: 0;
 }
+.parking-stat-card {
+    justify-content: flex-start;
+    text-align: left;
+}
+
+.parking-stat-content {
+    align-items: flex-start;
+    text-align: left;
+}
