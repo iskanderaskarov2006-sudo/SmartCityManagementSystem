@@ -343,10 +343,12 @@ def parking():
     }
 
     return render_template(
-        "parking.html",
-        parking_spots=parking_spots,
-        stats=statistics
-    )
+    "parking.html",
+    parking_spots=parking_spots,
+    total_spots=statistics["total"],
+    available_spots=statistics["available"],
+    occupied_spots=statistics["occupied"]
+)
 
 
 # Add a new parking spot
@@ -832,125 +834,6 @@ def delete_all_citizen_requests():
 # Create database tables
 with app.app_context():
     db.create_all()
-
-
-@app.route("/parking")
-@demo_or_admin_required
-def parking():
-    parking_spots = ParkingSpot.query.order_by(ParkingSpot.id).all()
-
-    total_spots = len(parking_spots)
-    available_spots = sum(
-        1 for spot in parking_spots
-        if spot.status == "Available"
-    )
-    occupied_spots = sum(
-        1 for spot in parking_spots
-        if spot.status == "Occupied"
-    )
-
-    return render_template(
-        "parking.html",
-        parking_spots=parking_spots,
-        total_spots=total_spots,
-        available_spots=available_spots,
-        occupied_spots=occupied_spots
-    )
-
-
-@app.route("/parking/add", methods=["POST"])
-@admin_required
-def add_parking_spot():
-    location = request.form.get("location", "").strip()
-    status = request.form.get("status", "Available")
-    price = request.form.get("price_per_hour", "").strip()
-
-    if not location or status not in ["Available", "Occupied"]:
-        flash("Please provide valid parking information.", "error")
-        return redirect(url_for("parking"))
-
-    try:
-        price_per_hour = float(price)
-
-        if price_per_hour < 0:
-            raise ValueError
-
-    except ValueError:
-        flash("Please enter a valid parking price.", "error")
-        return redirect(url_for("parking"))
-
-    spot = ParkingSpot(
-        location=location,
-        status=status,
-        price_per_hour=price_per_hour
-    )
-
-    db.session.add(spot)
-    db.session.commit()
-
-    flash("Parking spot added successfully.", "success")
-    return redirect(url_for("parking"))
-
-
-@app.route("/parking/toggle/<int:spot_id>", methods=["POST"])
-@admin_required
-def toggle_parking_status(spot_id):
-    spot = ParkingSpot.query.get_or_404(spot_id)
-
-    if spot.status == "Available":
-        spot.status = "Occupied"
-    else:
-        spot.status = "Available"
-
-    db.session.commit()
-
-    flash("Parking status updated successfully.", "success")
-    return redirect(url_for("parking"))
-
-
-@app.route("/parking/update-price/<int:spot_id>", methods=["POST"])
-@admin_required
-def update_parking_price(spot_id):
-    spot = ParkingSpot.query.get_or_404(spot_id)
-    price = request.form.get("price_per_hour", "").strip()
-
-    try:
-        price_per_hour = float(price)
-
-        if price_per_hour < 0:
-            raise ValueError
-
-    except ValueError:
-        flash("Please enter a valid parking price.", "error")
-        return redirect(url_for("parking"))
-
-    spot.price_per_hour = price_per_hour
-    db.session.commit()
-
-    flash("Parking price updated successfully.", "success")
-    return redirect(url_for("parking"))
-
-
-@app.route("/parking/delete/<int:spot_id>", methods=["POST"])
-@admin_required
-def delete_parking_spot(spot_id):
-    spot = ParkingSpot.query.get_or_404(spot_id)
-
-    db.session.delete(spot)
-    db.session.commit()
-
-    flash("Parking spot deleted successfully.", "success")
-    return redirect(url_for("parking"))
-
-
-@app.route("/parking/delete-all", methods=["POST"])
-@admin_required
-def delete_all_parking_spots():
-    ParkingSpot.query.delete()
-    db.session.commit()
-
-    flash("All parking spots have been deleted.", "success")
-    return redirect(url_for("parking"))
 
 
 if __name__ == "__main__":
