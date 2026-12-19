@@ -5842,3 +5842,27 @@ body.modal-open {
         flex-wrap: wrap;
     }
 }
+/* Keep Parking header and navigation identical */
+
+.smart-city-page .sc-header {
+    width: 100%;
+    box-sizing: border-box;
+    transform: none;
+}
+
+.smart-city-page .sc-navigation {
+    width: 100%;
+    box-sizing: border-box;
+    transform: none;
+    zoom: 1;
+}
+
+.smart-city-page .sc-navigation a {
+    transform: none;
+    font-size: 15px;
+}
+
+.smart-city-page .sc-navigation a:hover,
+.smart-city-page .sc-navigation a.active {
+    transform: none;
+}
