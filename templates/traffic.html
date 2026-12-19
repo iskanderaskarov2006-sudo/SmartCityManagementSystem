@@ -163,12 +163,91 @@
 
                             </div>
 
-                            <div class="traffic-strategy-form">
+                            
+<div class="traffic-strategy-form">
 
-                                <h4>Apply Traffic Strategy</h4>
+    <h4>Apply Traffic Strategy</h4>
 
-                                <form method="POST"
-                                      action="{{ url_for('control_traffic', light_id=light.id) }}">
+    <form method="POST"
+          action="{{ url_for('control_traffic', light_id=light.id) }}"
+          class="traffic-control-form">
+
+        <div class="traffic-form-group strategy-selection">
+            <label>Control Strategy</label>
+
+            <div class="strategy-options">
+
+                <label class="strategy-option">
+                    <input type="radio"
+                           name="strategy"
+                           value="fixed"
+                           checked>
+                    <span>Fixed Timing</span>
+                </label>
+
+                <label class="strategy-option">
+                    <input type="radio"
+                           name="strategy"
+                           value="density">
+                    <span>Traffic Density</span>
+                </label>
+
+                <label class="strategy-option">
+                    <input type="radio"
+                           name="strategy"
+                           value="emergency">
+                    <span>Emergency Priority</span>
+                </label>
+
+            </div>
+        </div>
+
+        <div class="traffic-form-group density-group">
+
+            <label for="density-{{ light.id }}">
+                Traffic Density
+            </label>
+
+            <select id="density-{{ light.id }}"
+                    name="traffic_density"
+                    required>
+
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+
+            </select>
+
+        </div>
+
+        <div class="emergency-option-panel">
+
+            <label class="emergency-option">
+
+                <input type="checkbox"
+                       name="emergency_vehicle"
+                       value="yes">
+
+                <span class="emergency-checkbox-text">
+                    <strong>Emergency vehicle detected</strong>
+                    <small>
+                        Give priority to emergency transport.
+                    </small>
+                </span>
+
+            </label>
+
+        </div>
+
+        <button type="submit" class="apply-traffic-btn">
+            Apply Strategy
+            <span>→</span>
+        </button>
+
+    </form>
+
+</div>
+
 
                                     <div class="traffic-form-group">
                                         <label for="strategy-{{ light.id }}">

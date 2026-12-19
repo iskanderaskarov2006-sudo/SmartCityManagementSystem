@@ -4691,3 +4691,74 @@ body.modal-open {
     border-color: #ff596b;
     box-shadow: 0 0 15px rgba(255, 75, 90, 0.2);
 }
+
+/* Traffic Strategy Selection */
+
+.strategy-options {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 10px;
+}
+
+.strategy-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 13px;
+    border: 1px solid rgba(70, 190, 255, 0.2);
+    border-radius: 9px;
+    background: rgba(10, 35, 60, 0.45);
+    color: #eaf6ff;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.strategy-option:hover {
+    border-color: #19caff;
+    background: rgba(20, 100, 150, 0.2);
+}
+
+.strategy-option input {
+    accent-color: #19caff;
+}
+
+.strategy-option:has(input:checked) {
+    border-color: #19caff;
+    background: rgba(25, 202, 255, 0.12);
+}
+
+/* Hide density and emergency options by default */
+
+.traffic-control-form .density-group,
+.traffic-control-form .emergency-option-panel {
+    display: none;
+}
+
+/* Show density for Density and Emergency strategies */
+
+.traffic-control-form:has(
+    input[name="strategy"][value="density"]:checked
+) .density-group,
+
+.traffic-control-form:has(
+    input[name="strategy"][value="emergency"]:checked
+) .density-group {
+    display: block;
+}
+
+/* Show emergency checkbox only for Emergency Priority */
+
+.traffic-control-form:has(
+    input[name="strategy"][value="emergency"]:checked
+) .emergency-option-panel {
+    display: block;
+}
+
+.emergency-option-panel {
+    margin-top: 12px;
+    padding: 14px;
+    border: 1px solid rgba(255, 170, 60, 0.35);
+    border-radius: 12px;
+    background: rgba(255, 150, 40, 0.08);
+}
