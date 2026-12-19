@@ -377,7 +377,6 @@ def add_parking_spot():
         db.session.add(new_spot)
         db.session.commit()
 
-        flash("Parking spot added successfully.", "success")
 
     except ValueError:
         db.session.rollback()
