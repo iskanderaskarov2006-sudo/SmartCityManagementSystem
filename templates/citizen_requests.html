@@ -227,7 +227,15 @@
                                     </button>
 
                                 </form>
+                                <form method="POST"
+      action="{{ url_for('delete_citizen_request', request_id=item.id) }}"
+      onsubmit="return confirm('Are you sure you want to delete this request? This action cannot be undone.');">
 
+    <button type="submit" class="request-delete-btn">
+        🗑 Delete Request
+    </button>
+
+</form>
                             </div>
 
                         </div>

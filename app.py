@@ -630,6 +630,28 @@ def submit_citizen_request():
     return redirect(url_for("citizen_portal"))
 
 
+@app.route(
+    "/citizen-requests/delete/<int:request_id>",
+    methods=["POST"]
+)
+@admin_required
+def delete_citizen_request(request_id):
+
+    citizen_request = CitizenRequest.query.get_or_404(request_id)
+
+    try:
+        db.session.delete(citizen_request)
+        db.session.commit()
+
+    except Exception:
+        db.session.rollback()
+        raise
+
+    flash("Citizen request deleted successfully.", "success")
+
+    return redirect(url_for("citizen_requests"))
+
+
 # Create database tables
 with app.app_context():
     db.create_all()

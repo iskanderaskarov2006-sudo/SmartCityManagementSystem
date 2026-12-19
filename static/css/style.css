@@ -5309,3 +5309,26 @@ body.modal-open {
     border-color: #ff596b;
     box-shadow: 0 0 12px rgba(255, 75, 90, 0.2);
 }
+
+/* Delete Citizen Request */
+
+.request-delete-btn {
+    margin-top: 12px;
+    padding: 11px 18px;
+
+    background: rgba(220, 50, 60, 0.15);
+    border: 1px solid rgba(255, 100, 110, 0.5);
+    border-radius: 8px;
+
+    color: #ff929b;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.request-delete-btn:hover {
+    background: rgba(220, 50, 60, 0.3);
+    border-color: #ff596b;
+    box-shadow: 0 0 12px rgba(255, 75, 90, 0.2);
+}
