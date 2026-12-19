@@ -33,7 +33,7 @@ class FixedTimingStrategy(TrafficStrategy):
     ):
         self.validate_input(current_state, traffic_density)
 
-        signal_sequence = ["Red", "Green", "Yellow"]
+        signal_sequence = ["Red", "Yellow", "Green"]
 
         current_index = signal_sequence.index(current_state)
 
