@@ -426,20 +426,20 @@ def submit_citizen_request():
     category = request.form.get("category", "").strip()
     description = request.form.get("description", "").strip()
 
-    allowed_categories = {
-        "Road Maintenance",
-        "Street Lighting",
-        "Waste Management",
-        "Water Supply",
-        "Public Transportation",
-        "Other"
+    department_mapping = {
+        "Road Maintenance": "Road Maintenance Department",
+        "Street Lighting": "Electrical Services",
+        "Waste Management": "Sanitation Department",
+        "Water Supply": "Water Services",
+        "Public Transportation": "Transport Department",
+        "Other": "General City Services"
     }
 
     if (
         not citizen_name
         or not category
         or not description
-        or category not in allowed_categories
+        or category not in department_mapping
     ):
         return redirect(url_for("citizen_requests"))
 
@@ -447,7 +447,8 @@ def submit_citizen_request():
         citizen_name=citizen_name,
         category=category,
         description=description,
-        status="Pending"
+        status="Pending",
+        assigned_department=department_mapping[category]
     )
 
     try:
