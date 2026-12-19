@@ -56,6 +56,10 @@ class TrafficDensityStrategy(TrafficStrategy):
             return "Green"
 
         elif traffic_density == "Medium":
+
+            if current_state == "Yellow":
+                return "Green"
+
             return "Yellow"
 
         return "Red"
