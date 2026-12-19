@@ -6002,3 +6002,24 @@ html {
     justify-content: center;
     white-space: nowrap;
 }
+/* Exact same header dimensions on every page */
+
+.smart-city-page .sc-header {
+    height: 136px !important;
+    min-height: 136px !important;
+    max-height: 136px !important;
+    padding: 0 4% !important;
+    box-sizing: border-box !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+}
+
+.smart-city-page .sc-navigation {
+    height: 76px !important;
+    min-height: 76px !important;
+    max-height: 76px !important;
+    padding: 0 4.5% !important;
+    box-sizing: border-box !important;
+}
