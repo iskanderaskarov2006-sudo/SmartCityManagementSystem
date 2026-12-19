@@ -43,6 +43,96 @@
 
     <main class="sc-main citizen-requests-main">
 
+<!-- CITIZEN REQUEST SUBMISSION -->
+
+<section class="analytics-panel citizen-submit-panel">
+
+    <div class="analytics-title">
+        <div>
+            <h2>Submit a Citizen Request</h2>
+            <p>Report an issue with city infrastructure or public services</p>
+        </div>
+
+        <span class="analytics-section-icon">📝</span>
+    </div>
+
+    <form method="POST"
+          action="{{ url_for('submit_citizen_request') }}"
+          class="citizen-submit-form">
+
+        <div class="citizen-submit-field">
+
+            <label for="citizen_name">Your Name</label>
+
+            <input type="text"
+                   id="citizen_name"
+                   name="citizen_name"
+                   placeholder="Enter your full name"
+                   maxlength="100"
+                   required>
+
+        </div>
+
+        <div class="citizen-submit-field">
+
+            <label for="category">Problem Category</label>
+
+            <select id="category"
+                    name="category"
+                    required>
+
+                <option value="" disabled selected>
+                    Select a category
+                </option>
+
+                <option value="Road Maintenance">
+                    Road Maintenance
+                </option>
+
+                <option value="Street Lighting">
+                    Street Lighting
+                </option>
+
+                <option value="Waste Management">
+                    Waste Management
+                </option>
+
+                <option value="Water Supply">
+                    Water Supply
+                </option>
+
+                <option value="Public Transportation">
+                    Public Transportation
+                </option>
+
+                <option value="Other">
+                    Other
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="citizen-submit-field">
+
+            <label for="description">Problem Description</label>
+
+            <textarea id="description"
+                      name="description"
+                      placeholder="Describe the problem and where it occurred..."
+                      rows="5"
+                      required></textarea>
+
+        </div>
+
+        <button type="submit" class="citizen-submit-btn">
+            Submit Request →
+        </button>
+
+    </form>
+
+</section>
+
         <section class="sc-heading">
             <div>
                 <span class="sc-eyebrow">PUBLIC SERVICE MANAGEMENT</span>

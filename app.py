@@ -419,6 +419,48 @@ def update_citizen_request_status(request_id):
     return redirect(url_for("citizen_requests"))
 
 
+@app.route("/citizen-requests/submit", methods=["POST"])
+def submit_citizen_request():
+
+    citizen_name = request.form.get("citizen_name", "").strip()
+    category = request.form.get("category", "").strip()
+    description = request.form.get("description", "").strip()
+
+    allowed_categories = {
+        "Road Maintenance",
+        "Street Lighting",
+        "Waste Management",
+        "Water Supply",
+        "Public Transportation",
+        "Other"
+    }
+
+    if (
+        not citizen_name
+        or not category
+        or not description
+        or category not in allowed_categories
+    ):
+        return redirect(url_for("citizen_requests"))
+
+    new_request = CitizenRequest(
+        citizen_name=citizen_name,
+        category=category,
+        description=description,
+        status="Pending"
+    )
+
+    try:
+        db.session.add(new_request)
+        db.session.commit()
+
+    except Exception:
+        db.session.rollback()
+        raise
+
+    return redirect(url_for("citizen_requests"))
+
+
 # Create database tables
 with app.app_context():
     db.create_all()

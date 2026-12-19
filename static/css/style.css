@@ -4943,3 +4943,87 @@ body.modal-open {
         width: 100%;
     }
 }
+
+/* =========================================
+   CITIZEN REQUEST SUBMISSION FORM
+========================================= */
+
+.citizen-submit-panel {
+    margin-bottom: 30px;
+}
+
+.citizen-submit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.citizen-submit-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.citizen-submit-field label {
+    color: #c5d9e9;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.citizen-submit-field input,
+.citizen-submit-field select,
+.citizen-submit-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid rgba(70, 190, 255, 0.3);
+    border-radius: 9px;
+    background: rgba(5, 25, 50, 0.75);
+    color: #eaf6ff;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.citizen-submit-field input:focus,
+.citizen-submit-field select:focus,
+.citizen-submit-field textarea:focus {
+    border-color: #19caff;
+    box-shadow: 0 0 10px rgba(25, 202, 255, 0.12);
+}
+
+.citizen-submit-field select option {
+    background: #0b2038;
+    color: #eaf6ff;
+}
+
+.citizen-submit-field textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.citizen-submit-btn {
+    align-self: flex-start;
+    padding: 12px 20px;
+    border: 1px solid rgba(25, 202, 255, 0.5);
+    border-radius: 9px;
+    background: rgba(25, 202, 255, 0.14);
+    color: #63d8ff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.citizen-submit-btn:hover {
+    background: rgba(25, 202, 255, 0.27);
+    box-shadow: 0 0 15px rgba(25, 202, 255, 0.15);
+}
+
+@media (max-width: 600px) {
+    .citizen-submit-btn {
+        width: 100%;
+    }
+}
