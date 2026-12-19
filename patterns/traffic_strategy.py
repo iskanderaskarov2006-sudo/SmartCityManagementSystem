@@ -78,13 +78,7 @@ class EmergencyPriorityStrategy(TrafficStrategy):
         if emergency_vehicle:
             return "Green"
 
-        if traffic_density == "High":
-            return "Green"
-
-        elif traffic_density == "Medium":
-            return "Yellow"
-
-        return "Red"
+        return current_state
 
 
 class TrafficController:
