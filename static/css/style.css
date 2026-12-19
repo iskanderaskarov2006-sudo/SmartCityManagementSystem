@@ -5974,3 +5974,31 @@ html {
     align-items: flex-start;
     text-align: left;
 }
+/* Unified header and navigation across all pages */
+
+.smart-city-page .sc-header {
+    height: 136px;
+    min-height: 136px;
+    box-sizing: border-box;
+}
+
+.smart-city-page .sc-navigation {
+    height: 76px;
+    min-height: 76px;
+    padding: 0 4.5%;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+}
+
+.smart-city-page .sc-navigation a {
+    box-sizing: border-box;
+    height: 50px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+}
