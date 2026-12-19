@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Citizen Requests - Smart City</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="smart-city-page">
+
+    <header class="sc-header">
+
+        <div class="sc-brand">
+            <div class="sc-logo">🌐</div>
+
+            <div>
+                <h1>Smart City Management System</h1>
+                <p>Integrated platform for monitoring and managing city infrastructure</p>
+            </div>
+        </div>
+
+        <div class="sc-system-status">
+            <span class="status-indicator"></span>
+            System Online
+        </div>
+
+    </header>
+
+    <nav class="sc-navigation">
+        <a href="{{ url_for('dashboard') }}">📊 Dashboard</a>
+        <a href="{{ url_for('devices') }}">📡 Devices</a>
+        <a href="{{ url_for('traffic') }}">🚦 Traffic Management</a>
+        <a href="{{ url_for('notifications') }}">🔔 Notifications</a>
+        <a href="{{ url_for('system_info') }}">⚙️ System Information</a>
+        <a href="{{ url_for('device_integration') }}">🔌 Device Integration</a>
+        <a href="{{ url_for('city_overview') }}">🏙️ City Overview</a>
+        <a href="{{ url_for('citizen_requests') }}">📨 Citizen Requests</a>
+    </nav>
+
+    <main class="sc-main citizen-requests-main">
+
+        <section class="sc-heading">
+            <div>
+                <span class="sc-eyebrow">PUBLIC SERVICE MANAGEMENT</span>
+
+                <h2>Citizen Requests Management</h2>
+
+                <p>
+                    Review citizen reports, manage requests
+                    and monitor problem resolution.
+                </p>
+            </div>
+        </section>
+
+        <section class="analytics-panel citizen-requests-panel">
+
+            <div class="analytics-title">
+                <div>
+                    <h2>Registered Requests</h2>
+                    <p>All submitted citizen requests</p>
+                </div>
+
+                <span class="analytics-section-icon">📨</span>
+            </div>
+
+            {% if requests_list %}
+
+                <div class="citizen-requests-list">
+
+                    {% for item in requests_list %}
+
+                        <div class="citizen-request-card">
+
+                            <div class="citizen-request-header">
+
+                                <div>
+                                    <span class="citizen-request-id">
+                                        REQUEST #{{ item.id }}
+                                    </span>
+
+                                    <h3>{{ item.category }}</h3>
+                                </div>
+
+                                <span class="request-status status-{{ item.status|lower|replace(' ', '-') }}">
+                                    {{ item.status }}
+                                </span>
+
+                            </div>
+
+                            <div class="citizen-request-info">
+
+                                <p>
+                                    <strong>Citizen:</strong>
+                                    {{ item.citizen_name }}
+                                </p>
+
+                                <p>
+                                    <strong>Description:</strong>
+                                    {{ item.description }}
+                                </p>
+
+                                <p>
+                                    <strong>Submitted:</strong>
+                                    {{ item.created_at.strftime('%d.%m.%Y %H:%M') }}
+                                </p>
+
+                            </div>
+
+                            <div class="citizen-request-actions">
+
+                                <form method="POST"
+                                      action="{{ url_for('update_citizen_request_status', request_id=item.id) }}">
+
+                                    <label for="status-{{ item.id }}">
+                                        Update Status
+                                    </label>
+
+                                    <select name="status"
+                                            id="status-{{ item.id }}">
+
+                                        <option value="Pending"
+                                            {% if item.status == "Pending" %}selected{% endif %}>
+                                            Pending
+                                        </option>
+
+                                        <option value="Approved"
+                                            {% if item.status == "Approved" %}selected{% endif %}>
+                                            Approved
+                                        </option>
+
+                                        <option value="In Progress"
+                                            {% if item.status == "In Progress" %}selected{% endif %}>
+                                            In Progress
+                                        </option>
+
+                                        <option value="Resolved"
+                                            {% if item.status == "Resolved" %}selected{% endif %}>
+                                            Resolved
+                                        </option>
+
+                                        <option value="Rejected"
+                                            {% if item.status == "Rejected" %}selected{% endif %}>
+                                            Rejected
+                                        </option>
+
+                                    </select>
+
+                                    <button type="submit"
+                                            class="request-update-btn">
+                                        Update Status →
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="citizen-requests-empty">
+                    <span>📭</span>
+
+                    <h3>No Citizen Requests</h3>
+
+                    <p>
+                        There are currently no registered
+                        citizen requests in the system.
+                    </p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <footer class="sc-footer">
+            <p>Smart City Management System | Citizen Services Management</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>

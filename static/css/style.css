@@ -4757,3 +4757,189 @@ body.modal-open {
     border-radius: 12px;
     background: rgba(255, 150, 40, 0.08);
 }
+
+/* =========================================
+   CITIZEN REQUESTS MANAGEMENT
+========================================= */
+
+.citizen-requests-panel {
+    margin-bottom: 30px;
+}
+
+.citizen-requests-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.citizen-request-card {
+    padding: 22px;
+    border: 1px solid rgba(70, 190, 255, 0.2);
+    border-radius: 14px;
+    background: rgba(5, 25, 50, 0.65);
+    transition: 0.25s ease;
+}
+
+.citizen-request-card:hover {
+    border-color: rgba(25, 202, 255, 0.5);
+    box-shadow: 0 0 18px rgba(25, 202, 255, 0.08);
+}
+
+.citizen-request-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.citizen-request-id {
+    color: #63caff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.citizen-request-header h3 {
+    margin: 7px 0 0;
+    color: #eaf6ff;
+    font-size: 20px;
+}
+
+.request-status {
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    background: rgba(150, 150, 150, 0.15);
+    color: #d5e2ed;
+}
+
+.status-pending {
+    color: #ffd166;
+    background: rgba(255, 209, 102, 0.12);
+}
+
+.status-approved {
+    color: #63caff;
+    background: rgba(99, 202, 255, 0.12);
+}
+
+.status-in-progress {
+    color: #bd9aff;
+    background: rgba(189, 154, 255, 0.12);
+}
+
+.status-resolved {
+    color: #64e6a0;
+    background: rgba(100, 230, 160, 0.12);
+}
+
+.status-rejected {
+    color: #ff7b88;
+    background: rgba(255, 123, 136, 0.12);
+}
+
+.citizen-request-info {
+    padding: 15px;
+    border-radius: 10px;
+    background: rgba(10, 40, 70, 0.45);
+}
+
+.citizen-request-info p {
+    margin: 8px 0;
+    color: #c5d9e9;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.citizen-request-info strong {
+    color: #63caff;
+}
+
+.citizen-request-actions {
+    margin-top: 18px;
+}
+
+.citizen-request-actions form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.citizen-request-actions label {
+    color: #c5d9e9;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.citizen-request-actions select {
+    min-width: 160px;
+    padding: 10px 13px;
+    border: 1px solid rgba(70, 190, 255, 0.3);
+    border-radius: 8px;
+    background: #0b2038;
+    color: #eaf6ff;
+    outline: none;
+}
+
+.citizen-request-actions select:focus {
+    border-color: #19caff;
+}
+
+.request-update-btn {
+    padding: 10px 17px;
+    border: 1px solid rgba(25, 202, 255, 0.5);
+    border-radius: 8px;
+    background: rgba(25, 202, 255, 0.12);
+    color: #63d8ff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.request-update-btn:hover {
+    background: rgba(25, 202, 255, 0.25);
+    box-shadow: 0 0 14px rgba(25, 202, 255, 0.15);
+}
+
+.citizen-requests-empty {
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.citizen-requests-empty span {
+    font-size: 42px;
+}
+
+.citizen-requests-empty h3 {
+    color: #eaf6ff;
+    margin: 15px 0 8px;
+}
+
+.citizen-requests-empty p {
+    color: #9db7cc;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .citizen-request-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .citizen-request-actions form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .citizen-request-actions select,
+    .request-update-btn {
+        width: 100%;
+    }
+}

@@ -375,6 +375,50 @@ def city_overview():
     )
 
 
+@app.route("/citizen-requests")
+def citizen_requests():
+    requests_list = CitizenRequest.query.order_by(
+        CitizenRequest.created_at.desc()
+    ).all()
+
+    return render_template(
+        "citizen_requests.html",
+        requests_list=requests_list
+    )
+
+
+@app.route(
+    "/citizen-requests/<int:request_id>/status",
+    methods=["POST"]
+)
+def update_citizen_request_status(request_id):
+
+    citizen_request = CitizenRequest.query.get_or_404(request_id)
+
+    new_status = request.form.get("status")
+
+    allowed_statuses = {
+        "Pending",
+        "Approved",
+        "In Progress",
+        "Resolved",
+        "Rejected"
+    }
+
+    if new_status not in allowed_statuses:
+        return redirect(url_for("citizen_requests"))
+
+    try:
+        citizen_request.status = new_status
+        db.session.commit()
+
+    except Exception:
+        db.session.rollback()
+        raise
+
+    return redirect(url_for("citizen_requests"))
+
+
 # Create database tables
 with app.app_context():
     db.create_all()
