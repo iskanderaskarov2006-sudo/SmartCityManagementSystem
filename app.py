@@ -9,6 +9,7 @@ from flask import (
     session,
     flash
 )
+from auth.decorators import login_required, admin_required
 from extensions import db
 from patterns.device_factory import (
     AirQualitySensorFactory,
@@ -94,6 +95,7 @@ from models import (
 
 
 @app.route("/")
+@admin_required
 def dashboard():
     statistics = {
         "devices": IoTDevice.query.count(),
@@ -197,6 +199,10 @@ def login():
             session["user_id"] = user.id
 
             flash("Welcome back!", "success")
+
+            if user.role == "Admin":
+                return redirect(url_for("dashboard"))
+
             return redirect(url_for("citizen_portal"))
 
         flash("Invalid email or password.", "error")
@@ -218,6 +224,7 @@ def logout():
 
 # Display traffic lights
 @app.route("/traffic")
+@admin_required
 def traffic():
     all_traffic_lights = TrafficLight.query.order_by(
         TrafficLight.id
@@ -232,6 +239,7 @@ def traffic():
 
 # Add a new traffic light
 @app.route("/traffic/add", methods=["POST"])
+@admin_required
 def add_traffic_light():
     location = request.form.get("location", "").strip()
 
@@ -256,6 +264,7 @@ def add_traffic_light():
 
 # Delete a traffic light
 @app.route("/traffic/delete/<int:light_id>", methods=["POST"])
+@admin_required
 def delete_traffic_light(light_id):
     light = TrafficLight.query.get_or_404(light_id)
 
@@ -271,6 +280,7 @@ def delete_traffic_light(light_id):
 
 # Delete all traffic lights
 @app.route("/traffic/delete-all", methods=["POST"])
+@admin_required
 def delete_all_traffic_lights():
     try:
         TrafficLight.query.delete(synchronize_session=False)
@@ -284,6 +294,7 @@ def delete_all_traffic_lights():
 
 # Apply selected traffic strategy
 @app.route("/traffic/control/<int:light_id>", methods=["POST"])
+@admin_required
 def control_traffic(light_id):
 
     light = db.get_or_404(TrafficLight, light_id)
@@ -307,6 +318,7 @@ def control_traffic(light_id):
 
 # Display all IoT devices
 @app.route("/devices")
+@admin_required
 def devices():
     all_devices = IoTDevice.query.order_by(IoTDevice.id).all()
 
@@ -318,6 +330,7 @@ def devices():
 
 # Add a new IoT device
 @app.route("/devices/add", methods=["POST"])
+@admin_required
 def add_device():
     name = request.form.get("name", "").strip()
     device_type = request.form.get("device_type", "").strip()
@@ -330,6 +343,7 @@ def add_device():
 
 # Change device status using Command and Observer Patterns
 @app.route("/devices/toggle/<int:device_id>", methods=["POST"])
+@admin_required
 def toggle_device(device_id):
     device = db.get_or_404(IoTDevice, device_id)
 
@@ -340,6 +354,7 @@ def toggle_device(device_id):
 
 # Delete a device
 @app.route("/devices/delete/<int:device_id>", methods=["POST"])
+@admin_required
 def delete_device(device_id):
     device = db.get_or_404(IoTDevice, device_id)
 
@@ -349,6 +364,7 @@ def delete_device(device_id):
 
 # Delete all devices
 @app.route("/devices/delete-all", methods=["POST"])
+@admin_required
 def delete_all_devices():
     try:
         IoTDevice.query.delete(synchronize_session=False)
@@ -362,6 +378,7 @@ def delete_all_devices():
 
 # Display system notifications
 @app.route("/notifications")
+@admin_required
 def notifications():
     all_notifications = Notification.query.order_by(
         Notification.created_at.desc()
@@ -375,6 +392,7 @@ def notifications():
 
 # Clear all system notifications
 @app.route("/notifications/clear", methods=["POST"])
+@admin_required
 def clear_notifications():
     try:
         Notification.query.delete()
@@ -388,6 +406,7 @@ def clear_notifications():
 
 # Mark a notification as read
 @app.route("/notifications/read/<int:notification_id>", methods=["POST"])
+@admin_required
 def mark_notification_read(notification_id):
     notification = Notification.query.get_or_404(notification_id)
 
@@ -399,6 +418,7 @@ def mark_notification_read(notification_id):
 
 # Delete a single notification
 @app.route("/notifications/delete/<int:notification_id>", methods=["POST"])
+@admin_required
 def delete_notification(notification_id):
     notification = Notification.query.get_or_404(notification_id)
 
@@ -410,6 +430,7 @@ def delete_notification(notification_id):
 
 # Display system configuration
 @app.route("/system-info")
+@admin_required
 def system_info():
     config_data = system_config.get_config()
 
@@ -421,6 +442,7 @@ def system_info():
 
 # Display external device integration
 @app.route("/device-integration")
+@admin_required
 def device_integration():
 
     manufacturer_a = ManufacturerADevice()
@@ -463,6 +485,7 @@ def device_integration():
 
 # Display centralized city overview
 @app.route("/city-overview")
+@admin_required
 def city_overview():
 
     facade = SmartCityFacade()
@@ -477,6 +500,7 @@ def city_overview():
 
 # Citizen Portal
 @app.route("/citizen-portal")
+@login_required
 def citizen_portal():
 
     user_id = session.get("user_id")
@@ -501,6 +525,7 @@ def citizen_portal():
 
 
 @app.route("/citizen-requests")
+@admin_required
 def citizen_requests():
     requests_list = CitizenRequest.query.order_by(
         CitizenRequest.created_at.desc()
@@ -516,6 +541,7 @@ def citizen_requests():
     "/citizen-requests/<int:request_id>/status",
     methods=["POST"]
 )
+@admin_required
 def update_citizen_request_status(request_id):
 
     citizen_request = CitizenRequest.query.get_or_404(request_id)
@@ -551,6 +577,7 @@ def update_citizen_request_status(request_id):
 
 
 @app.route("/citizen-requests/submit", methods=["POST"])
+@login_required
 def submit_citizen_request():
 
     user_id = session.get("user_id")
