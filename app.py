@@ -396,6 +396,9 @@ def update_citizen_request_status(request_id):
     citizen_request = CitizenRequest.query.get_or_404(request_id)
 
     new_status = request.form.get("status")
+    admin_comment = request.form.get(
+        "admin_comment", ""
+    ).strip()
 
     allowed_statuses = {
         "Pending",
@@ -410,6 +413,8 @@ def update_citizen_request_status(request_id):
 
     try:
         citizen_request.status = new_status
+        citizen_request.admin_comment = admin_comment or None
+
         db.session.commit()
 
     except Exception:

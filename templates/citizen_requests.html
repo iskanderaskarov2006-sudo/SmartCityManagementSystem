@@ -202,7 +202,12 @@
                                 </p>
 
                             </div>
-
+                            {% if item.admin_comment %}
+    <div class="citizen-admin-comment">
+        <strong>Administrator's Comment</strong>
+        <p>{{ item.admin_comment }}</p>
+    </div>
+{% endif %}
                             <div class="citizen-request-actions">
 
                                 <form method="POST"
@@ -241,7 +246,16 @@
                                         </option>
 
                                     </select>
+                                    <label for="admin-comment-{{ item.id }}">
+    Admin Comment
+</label>
 
+<textarea
+    id="admin-comment-{{ item.id }}"
+    name="admin_comment"
+    rows="3"
+    maxlength="2000"
+    placeholder="Enter an explanation or progress update...">{{ item.admin_comment or '' }}</textarea>
                                     <button type="submit"
                                             class="request-update-btn">
                                         Update Status →

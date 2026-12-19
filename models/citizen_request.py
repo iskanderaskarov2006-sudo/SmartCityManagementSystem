@@ -34,6 +34,10 @@ class CitizenRequest(db.Model):
         default="General City Services"
     )
 
+    admin_comment = db.Column(
+    db.Text,
+    nullable=True
+    )
     created_at = db.Column(
         db.DateTime(timezone=True),
         nullable=False,

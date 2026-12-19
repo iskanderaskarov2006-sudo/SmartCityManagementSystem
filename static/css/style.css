@@ -5027,3 +5027,50 @@ body.modal-open {
         width: 100%;
     }
 }
+/* =========================================
+   ADMIN COMMENTS
+========================================= */
+
+.citizen-request-actions textarea {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 85px;
+    padding: 12px 14px;
+    border: 1px solid rgba(70, 190, 255, 0.3);
+    border-radius: 9px;
+    background: rgba(5, 25, 50, 0.75);
+    color: #eaf6ff;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+    outline: none;
+}
+
+.citizen-request-actions textarea:focus {
+    border-color: #19caff;
+    box-shadow: 0 0 10px rgba(25, 202, 255, 0.12);
+}
+
+.citizen-request-actions textarea::placeholder {
+    color: #829bb0;
+}
+.citizen-admin-comment {
+    margin-top: 15px;
+    padding: 14px 16px;
+    border-left: 3px solid #19caff;
+    border-radius: 8px;
+    background: rgba(25, 202, 255, 0.07);
+}
+
+.citizen-admin-comment strong {
+    color: #63d8ff;
+    font-size: 13px;
+}
+
+.citizen-admin-comment p {
+    margin: 8px 0 0;
+    color: #c5d9e9;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
