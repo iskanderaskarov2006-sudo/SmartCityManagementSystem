@@ -3926,3 +3926,175 @@ textarea:focus-visible {
         width: 100%;
     }
 }
+
+/* =========================================
+   ADD DEVICE MODAL
+========================================= */
+
+.devices-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.modal-open-btn {
+    margin-left: auto;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.device-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(1, 8, 22, 0.78);
+    backdrop-filter: blur(8px);
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.device-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.device-modal {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+
+    padding: 30px;
+
+    background: rgba(5, 24, 52, 0.97);
+    border: 1px solid rgba(57, 190, 255, 0.55);
+    border-radius: 18px;
+
+    box-shadow:
+        0 0 25px rgba(0, 153, 255, 0.15),
+        0 20px 60px rgba(0, 0, 0, 0.5);
+
+    transform: translateY(20px) scale(0.97);
+    transition: transform 0.25s ease;
+}
+
+.device-modal-overlay.active .device-modal {
+    transform: translateY(0) scale(1);
+}
+
+.device-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 17px;
+
+    width: 35px;
+    height: 35px;
+
+    border: none;
+    background: transparent;
+    color: #a9dfff;
+
+    font-size: 30px;
+    cursor: pointer;
+
+    transition: color 0.2s ease;
+}
+
+.device-modal-close:hover {
+    color: #ffffff;
+}
+
+.device-modal-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding-right: 25px;
+}
+
+.device-modal-heading h3 {
+    margin: 0 0 6px;
+}
+
+.device-modal-heading p {
+    margin: 0;
+}
+
+.device-modal .device-add-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.device-modal .device-form-group {
+    width: 100%;
+}
+
+.device-modal .device-form-group input,
+.device-modal .device-form-group select {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.device-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.device-modal-cancel {
+    padding: 11px 20px;
+
+    color: #c5e7ff;
+    background: rgba(100, 150, 200, 0.12);
+
+    border: 1px solid rgba(120, 190, 255, 0.3);
+    border-radius: 8px;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.device-modal-cancel:hover {
+    background: rgba(100, 150, 200, 0.25);
+}
+
+.device-modal-actions .device-add-btn {
+    cursor: pointer;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+@media (max-width: 600px) {
+    .devices-section-heading {
+        flex-wrap: wrap;
+    }
+
+    .modal-open-btn {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .device-modal {
+        padding: 24px 18px;
+    }
+
+    .device-modal-actions {
+        flex-direction: column;
+    }
+
+    .device-modal-actions button {
+        width: 100%;
+    }
+}

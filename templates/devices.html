@@ -21,17 +21,15 @@
         </div>
     </header>
 
-    
-<nav class="sc-navigation">
-    <a href="{{ url_for('dashboard') }}">⌂ Dashboard</a>
-    <a href="{{ url_for('devices') }}">📡 Devices</a>
-    <a href="{{ url_for('traffic') }}">🚦 Traffic Management</a>
-    <a href="{{ url_for('notifications') }}">🔔 Notifications</a>
-    <a href="{{ url_for('system_info') }}">⚙️ System Information</a>
-    <a href="{{ url_for('device_integration') }}">🔌 Device Integration</a>
-    <a href="{{ url_for('city_overview') }}">🏙️ City Overview</a>
-</nav>
-
+    <nav class="sc-navigation">
+        <a href="{{ url_for('dashboard') }}">⌂ Dashboard</a>
+        <a href="{{ url_for('devices') }}" class="active">📡 Devices</a>
+        <a href="{{ url_for('traffic') }}">🚦 Traffic Management</a>
+        <a href="{{ url_for('notifications') }}">🔔 Notifications</a>
+        <a href="{{ url_for('system_info') }}">⚙️ System Information</a>
+        <a href="{{ url_for('device_integration') }}">🔌 Device Integration</a>
+        <a href="{{ url_for('city_overview') }}">🏙️ City Overview</a>
+    </nav>
 
     <main class="sc-main devices-main">
 
@@ -45,71 +43,22 @@
             </div>
         </section>
 
-        <!-- Add Device Section -->
-        <section class="devices-panel">
-
-            <div class="devices-section-heading">
-                <div class="devices-heading-icon">＋</div>
-                <div>
-                    <h3>Add New Device</h3>
-                    <p>Register a new device in the smart city network.</p>
-                </div>
-            </div>
-
-            <form class="device-add-form"
-                  method="POST"
-                  action="{{ url_for('add_device') }}">
-
-                <div class="device-form-group">
-                    <label for="device-name">Device Name</label>
-                    <input
-                        type="text"
-                        id="device-name"
-                        name="name"
-                        placeholder="Enter device name"
-                        maxlength="100"
-                        required>
-                </div>
-
-                <div class="device-form-group">
-                    <label for="device-type">Device Type</label>
-                    <select id="device-type" name="device_type" required>
-                        <option value="">Select device type</option>
-                        <option value="Air Quality Sensor">Air Quality Sensor</option>
-                        <option value="Camera">Camera</option>
-                        <option value="Motion Sensor">Motion Sensor</option>
-                        <option value="Temperature Sensor">Temperature Sensor</option>
-                    </select>
-                </div>
-
-                <div class="device-form-group">
-                    <label for="device-location">Location</label>
-                    <input
-                        type="text"
-                        id="device-location"
-                        name="location"
-                        placeholder="Enter device location"
-                        maxlength="100"
-                        required>
-                </div>
-
-                <button type="submit" class="device-add-btn">
-                    <span>＋</span> Add Device
-                </button>
-
-            </form>
-
-        </section>
-
         <!-- Registered Devices Section -->
         <section class="devices-panel registered-devices-panel">
 
             <div class="devices-section-heading">
                 <div class="devices-heading-icon">⌘</div>
+
                 <div>
                     <h3>Registered Devices</h3>
                     <p>Overview of connected devices and their current status.</p>
                 </div>
+
+                <button type="button"
+                        class="device-add-btn modal-open-btn"
+                        id="openDeviceModal">
+                    <span>＋</span> Add Device
+                </button>
             </div>
 
             <div class="devices-table-wrapper">
@@ -193,7 +142,7 @@
                             <td colspan="6" class="devices-empty">
                                 <div class="devices-empty-icon">⌁</div>
                                 <strong>No devices registered</strong>
-                                <p>Add your first IoT device using the form above.</p>
+                                <p>Add your first IoT device using the button above.</p>
                             </td>
                         </tr>
                         {% endfor %}
@@ -204,11 +153,119 @@
 
         </section>
 
+        <!-- Add Device Modal -->
+        <div class="device-modal-overlay" id="deviceModal">
+
+            <div class="device-modal">
+
+                <button type="button"
+                        class="device-modal-close"
+                        id="closeDeviceModal"
+                        aria-label="Close">
+                    &times;
+                </button>
+
+                <div class="device-modal-heading">
+                    <div class="devices-heading-icon">＋</div>
+                    <div>
+                        <h3>Add New Device</h3>
+                        <p>Register a new device in the smart city network.</p>
+                    </div>
+                </div>
+
+                <form class="device-add-form"
+                      method="POST"
+                      action="{{ url_for('add_device') }}">
+
+                    <div class="device-form-group">
+                        <label for="device-name">Device Name</label>
+                        <input
+                            type="text"
+                            id="device-name"
+                            name="name"
+                            placeholder="Enter device name"
+                            maxlength="100"
+                            required>
+                    </div>
+
+                    <div class="device-form-group">
+                        <label for="device-type">Device Type</label>
+                        <select id="device-type" name="device_type" required>
+                            <option value="">Select device type</option>
+                            <option value="Air Quality Sensor">Air Quality Sensor</option>
+                            <option value="Camera">Camera</option>
+                            <option value="Motion Sensor">Motion Sensor</option>
+                            <option value="Temperature Sensor">Temperature Sensor</option>
+                        </select>
+                    </div>
+
+                    <div class="device-form-group">
+                        <label for="device-location">Location</label>
+                        <input
+                            type="text"
+                            id="device-location"
+                            name="location"
+                            placeholder="Enter device location"
+                            maxlength="100"
+                            required>
+                    </div>
+
+                    <div class="device-modal-actions">
+                        <button type="button"
+                                class="device-modal-cancel"
+                                id="cancelDeviceModal">
+                            Cancel
+                        </button>
+
+                        <button type="submit" class="device-add-btn">
+                            <span>＋</span> Add Device
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
         <footer class="sc-footer">
             <p>Smart City Management System | IoT Infrastructure</p>
         </footer>
 
     </main>
+
+    <script>
+        const deviceModal = document.getElementById("deviceModal");
+        const openDeviceModal = document.getElementById("openDeviceModal");
+        const closeDeviceModal = document.getElementById("closeDeviceModal");
+        const cancelDeviceModal = document.getElementById("cancelDeviceModal");
+
+        function openModal() {
+            deviceModal.classList.add("active");
+            document.body.classList.add("modal-open");
+        }
+
+        function closeModal() {
+            deviceModal.classList.remove("active");
+            document.body.classList.remove("modal-open");
+        }
+
+        openDeviceModal.addEventListener("click", openModal);
+        closeDeviceModal.addEventListener("click", closeModal);
+        cancelDeviceModal.addEventListener("click", closeModal);
+
+        deviceModal.addEventListener("click", function(event) {
+            if (event.target === deviceModal) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                closeModal();
+            }
+        });
+    </script>
 
 </body>
 </html>
