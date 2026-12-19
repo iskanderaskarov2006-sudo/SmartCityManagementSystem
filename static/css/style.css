@@ -5869,3 +5869,30 @@ body.modal-open {
 html {
     overflow-y: scroll;
 }
+/* FIX: stable navigation layout */
+
+.sc-navigation {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: 5px !important;
+}
+
+.sc-navigation a {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    transform: none !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+}
+
+.sc-navigation a:hover,
+.sc-navigation a.active {
+    transform: none !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+}
