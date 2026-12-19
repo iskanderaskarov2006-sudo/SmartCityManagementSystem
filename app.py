@@ -9,6 +9,11 @@ from flask import (
     session,
     flash
 )
+from auth.decorators import (
+    login_required,
+    admin_required,
+    demo_or_admin_required
+)
 from auth.decorators import login_required, admin_required
 from extensions import db
 from patterns.device_factory import (
@@ -95,7 +100,7 @@ from models import (
 
 
 @app.route("/")
-@admin_required
+@demo_or_admin_required
 def dashboard():
     statistics = {
         "devices": IoTDevice.query.count(),

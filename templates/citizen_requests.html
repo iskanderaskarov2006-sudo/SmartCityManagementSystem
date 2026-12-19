@@ -25,18 +25,22 @@
 
         <div class="sc-header-actions">
 
-            <div class="sc-system-status">
-                <span class="status-indicator"></span>
-                System Online
-            </div>
+    <div class="sc-system-status">
+        <span class="status-indicator"></span>
+        System Online
+    </div>
 
-            <form method="POST" action="{{ url_for('logout') }}">
-                <button type="submit" class="sc-logout-btn">
-                    Logout
-                </button>
-            </form>
+    {% if session.get('user_id') %}
+    <form method="POST" action="{{ url_for('logout') }}">
+        <button type="submit" class="sc-logout-btn">
+            Logout
+        </button>
+    </form>
+    {% else %}
+    <span class="demo-mode-label">Public Demo</span>
+    {% endif %}
 
-        </div>
+</div>
 
     </header>
 
@@ -100,7 +104,8 @@
             </div>
 
         </section>
-
+        
+        {% if session.get('user_id') %}
         <section class="analytics-panel citizen-requests-panel">
 
             <div class="analytics-title">
@@ -274,7 +279,33 @@
             {% endif %}
 
         </section>
+        {% else %}
 
+<section class="analytics-panel citizen-requests-panel">
+
+    <div class="analytics-title">
+        <div>
+            <h2>Citizen Requests</h2>
+            <p>Public Service Management</p>
+        </div>
+
+        <span class="analytics-section-icon">📨</span>
+    </div>
+
+    <div class="citizen-requests-empty">
+        <span>🔒</span>
+
+        <h3>Administrator Access Required</h3>
+
+        <p>
+            Citizen requests contain private information
+            and are available only to authorized administrators.
+        </p>
+    </div>
+
+</section>
+
+{% endif %}
         <footer class="sc-footer">
             <p>Smart City Management System | Citizen Services Management</p>
         </footer>

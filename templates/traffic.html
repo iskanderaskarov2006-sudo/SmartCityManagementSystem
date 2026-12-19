@@ -19,22 +19,25 @@
                 <p>Integrated platform for monitoring and managing city infrastructure</p>
             </div>
         </div>
-        
-<div class="sc-header-actions">
 
-    <div class="sc-system-status">
-        <span class="status-indicator"></span>
-        System Online
-    </div>
+        <div class="sc-header-actions">
 
-    <form method="POST" action="{{ url_for('logout') }}">
-        <button type="submit" class="sc-logout-btn">
-            Logout
-        </button>
-    </form>
+            <div class="sc-system-status">
+                <span class="status-indicator"></span>
+                System Online
+            </div>
 
-</div>
+            {% if session.get('user_id') %}
+            <form method="POST" action="{{ url_for('logout') }}">
+                <button type="submit" class="sc-logout-btn">
+                    Logout
+                </button>
+            </form>
+            {% else %}
+            <span class="demo-mode-label">Public Demo</span>
+            {% endif %}
 
+        </div>
     </header>
 
     <nav class="sc-navigation">
@@ -80,27 +83,29 @@
                     <p>Traffic signal monitoring and configuration</p>
                 </div>
 
+                {% if session.get('user_id') %}
                 <div class="traffic-header-actions">
 
-    <button type="button"
-            class="traffic-add-btn"
-            id="openTrafficModal">
-        <span>＋</span> Add Traffic Light
-    </button>
+                    <button type="button"
+                            class="traffic-add-btn"
+                            id="openTrafficModal">
+                        <span>＋</span> Add Traffic Light
+                    </button>
 
-    {% if traffic_lights %}
-    <form method="POST"
-          action="{{ url_for('delete_all_traffic_lights') }}"
-          onsubmit="return confirm('Are you sure you want to delete ALL registered traffic lights? This action cannot be undone.');">
+                    {% if traffic_lights %}
+                    <form method="POST"
+                          action="{{ url_for('delete_all_traffic_lights') }}"
+                          onsubmit="return confirm('Are you sure you want to delete ALL registered traffic lights? This action cannot be undone.');">
 
-        <button type="submit" class="traffic-delete-all-btn">
-            🗑 Delete All Traffic Lights
-        </button>
+                        <button type="submit" class="traffic-delete-all-btn">
+                            🗑 Delete All Traffic Lights
+                        </button>
 
-    </form>
-    {% endif %}
+                    </form>
+                    {% endif %}
 
-</div>
+                </div>
+                {% endif %}
             </div>
 
             {% if traffic_lights %}
@@ -176,91 +181,93 @@
 
                             </div>
 
-                            
-<div class="traffic-strategy-form">
+                            {% if session.get('user_id') %}
 
-    <h4>Apply Traffic Strategy</h4>
+                            <div class="traffic-strategy-form">
 
-    <form method="POST"
-          action="{{ url_for('control_traffic', light_id=light.id) }}"
-          class="traffic-control-form">
+                                <h4>Apply Traffic Strategy</h4>
 
-        <div class="traffic-form-group strategy-selection">
-            <label>Control Strategy</label>
+                                <form method="POST"
+                                      action="{{ url_for('control_traffic', light_id=light.id) }}"
+                                      class="traffic-control-form">
 
-            <div class="strategy-options">
+                                    <div class="traffic-form-group strategy-selection">
+                                        <label>Control Strategy</label>
 
-                <label class="strategy-option">
-                    <input type="radio"
-                           name="strategy"
-                           value="fixed"
-                           checked>
-                    <span>Fixed Timing</span>
-                </label>
+                                        <div class="strategy-options">
 
-                <label class="strategy-option">
-                    <input type="radio"
-                           name="strategy"
-                           value="density">
-                    <span>Traffic Density</span>
-                </label>
+                                            <label class="strategy-option">
+                                                <input type="radio"
+                                                       name="strategy"
+                                                       value="fixed"
+                                                       checked>
+                                                <span>Fixed Timing</span>
+                                            </label>
 
-                <label class="strategy-option">
-                    <input type="radio"
-                           name="strategy"
-                           value="emergency">
-                    <span>Emergency Priority</span>
-                </label>
+                                            <label class="strategy-option">
+                                                <input type="radio"
+                                                       name="strategy"
+                                                       value="density">
+                                                <span>Traffic Density</span>
+                                            </label>
 
-            </div>
-        </div>
+                                            <label class="strategy-option">
+                                                <input type="radio"
+                                                       name="strategy"
+                                                       value="emergency">
+                                                <span>Emergency Priority</span>
+                                            </label>
 
-        <div class="traffic-form-group density-group">
+                                        </div>
+                                    </div>
 
-            <label for="density-{{ light.id }}">
-                Traffic Density
-            </label>
+                                    <div class="traffic-form-group density-group">
 
-            <select id="density-{{ light.id }}"
-                    name="traffic_density"
-                    required>
+                                        <label for="density-{{ light.id }}">
+                                            Traffic Density
+                                        </label>
 
-                <option value="Low">Low</option>
-                <option value="Medium" selected>Medium</option>
-                <option value="High">High</option>
+                                        <select id="density-{{ light.id }}"
+                                                name="traffic_density"
+                                                required>
 
-            </select>
+                                            <option value="Low">Low</option>
+                                            <option value="Medium" selected>Medium</option>
+                                            <option value="High">High</option>
 
-        </div>
+                                        </select>
 
-        <div class="emergency-option-panel">
+                                    </div>
 
-            <label class="emergency-option">
+                                    <div class="emergency-option-panel">
 
-                <input type="checkbox"
-                       name="emergency_vehicle"
-                       value="yes">
+                                        <label class="emergency-option">
 
-                <span class="emergency-checkbox-text">
-                    <strong>Emergency vehicle detected</strong>
-                    <small>
-                        Give priority to emergency transport.
-                    </small>
-                </span>
+                                            <input type="checkbox"
+                                                   name="emergency_vehicle"
+                                                   value="yes">
 
-            </label>
+                                            <span class="emergency-checkbox-text">
+                                                <strong>Emergency vehicle detected</strong>
+                                                <small>
+                                                    Give priority to emergency transport.
+                                                </small>
+                                            </span>
 
-        </div>
+                                        </label>
 
-        <button type="submit" class="apply-traffic-btn">
-            Apply Strategy
-            <span>→</span>
-        </button>
+                                    </div>
 
-    </form>
+                                    <button type="submit" class="apply-traffic-btn">
+                                        Apply Strategy
+                                        <span>→</span>
+                                    </button>
 
-</div>
+                                </form>
 
+                            </div>
+
+                            {% endif %}
 
                             <div class="available-strategies">
 
@@ -300,6 +307,7 @@
 
                             </div>
 
+                            {% if session.get('user_id') %}
                             <div class="traffic-card-footer">
                                 <form method="POST"
                                       action="{{ url_for('delete_traffic_light', light_id=light.id) }}"
@@ -312,6 +320,7 @@
 
                                 </form>
                             </div>
+                            {% endif %}
 
                         </article>
 
@@ -328,14 +337,18 @@
                         There are currently no traffic lights available
                         in the system.
                     </p>
+
+                    {% if session.get('user_id') %}
                     <p>Use the Add Traffic Light button to register your first one.</p>
+                    {% endif %}
                 </div>
 
             {% endif %}
 
         </section>
 
-        <!-- Add Traffic Light Modal -->
+        {% if session.get('user_id') %}
+
         <div class="traffic-modal-overlay" id="trafficModal">
 
             <div class="traffic-modal">
@@ -394,12 +407,15 @@
 
         </div>
 
+        {% endif %}
+
         <footer class="sc-footer">
             <p>Smart City Management System | Intelligent Traffic Control</p>
         </footer>
 
     </main>
 
+    {% if session.get('user_id') %}
     <script>
         const trafficModal = document.getElementById("trafficModal");
 
@@ -438,6 +454,7 @@
             }
         });
     </script>
+    {% endif %}
 
 </body>
 </html>

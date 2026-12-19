@@ -46,3 +46,28 @@ def admin_required(function):
         return function(*args, **kwargs)
 
     return decorated_function
+
+
+def demo_or_admin_required(function):
+
+    @wraps(function)
+    def decorated_function(*args, **kwargs):
+
+        user_id = session.get("user_id")
+
+        # Visitors without an account can view public demo pages.
+        if not user_id:
+            return function(*args, **kwargs)
+
+        user = User.query.get(user_id)
+
+        if not user:
+            session.clear()
+            return function(*args, **kwargs)
+
+        if user.role == "Admin":
+            return function(*args, **kwargs)
+
+        return redirect(url_for("citizen_portal"))
+
+    return decorated_function

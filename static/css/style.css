@@ -5353,3 +5353,12 @@ body.modal-open {
     border-color: #ff596b;
     box-shadow: 0 0 15px rgba(255, 75, 90, 0.25);
 }
+.demo-mode-label {
+    padding: 9px 15px;
+    border: 1px solid rgba(0, 200, 255, 0.4);
+    border-radius: 8px;
+    background: rgba(0, 150, 220, 0.12);
+    color: #65d4ff;
+    font-size: 13px;
+    font-weight: 600;
+}

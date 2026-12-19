@@ -20,22 +20,25 @@
             <p>Integrated platform for monitoring and managing city infrastructure</p>
         </div>
     </div>
-    
-<div class="sc-header-actions">
 
-    <div class="sc-system-status">
-        <span class="status-indicator"></span>
-        System Online
+    <div class="sc-header-actions">
+
+        <div class="sc-system-status">
+            <span class="status-indicator"></span>
+            System Online
+        </div>
+
+        {% if session.get('user_id') %}
+        <form method="POST" action="{{ url_for('logout') }}">
+            <button type="submit" class="sc-logout-btn">
+                Logout
+            </button>
+        </form>
+        {% else %}
+        <span class="demo-mode-label">Public Demo</span>
+        {% endif %}
+
     </div>
-
-    <form method="POST" action="{{ url_for('logout') }}">
-        <button type="submit" class="sc-logout-btn">
-            Logout
-        </button>
-    </form>
-
-</div>
-
 </header>
 
 <nav class="sc-navigation">
@@ -65,7 +68,7 @@
             <p>Manage your system activity and alerts.</p>
         </div>
 
-        {% if notifications %}
+        {% if session.get('user_id') and notifications %}
         <form action="{{ url_for('clear_notifications') }}"
               method="POST"
               onsubmit="return confirm('Delete all notifications?');">
@@ -120,6 +123,7 @@
                         {% endif %}
                     </p>
 
+                    {% if session.get('user_id') %}
                     <div class="notification-actions">
 
                         {% if not notification.is_read %}
@@ -142,6 +146,7 @@
                         </form>
 
                     </div>
+                    {% endif %}
 
                 </article>
 

@@ -19,22 +19,25 @@
                 <p>Integrated platform for monitoring and managing city infrastructure</p>
             </div>
         </div>
-        
-<div class="sc-header-actions">
 
-    <div class="sc-system-status">
-        <span class="status-indicator"></span>
-        System Online
-    </div>
+        <div class="sc-header-actions">
 
-    <form method="POST" action="{{ url_for('logout') }}">
-        <button type="submit" class="sc-logout-btn">
-            Logout
-        </button>
-    </form>
+            <div class="sc-system-status">
+                <span class="status-indicator"></span>
+                System Online
+            </div>
 
-</div>
+            {% if session.get('user_id') %}
+            <form method="POST" action="{{ url_for('logout') }}">
+                <button type="submit" class="sc-logout-btn">
+                    Logout
+                </button>
+            </form>
+            {% else %}
+            <span class="demo-mode-label">Public Demo</span>
+            {% endif %}
 
+        </div>
     </header>
 
     <nav class="sc-navigation">
@@ -60,7 +63,6 @@
             </div>
         </section>
 
-        <!-- Registered Devices Section -->
         <section class="devices-panel registered-devices-panel">
 
             <div class="devices-section-heading">
@@ -71,27 +73,29 @@
                     <p>Overview of connected devices and their current status.</p>
                 </div>
 
+                {% if session.get('user_id') %}
                 <div class="devices-header-actions">
 
-    <button type="button"
-            class="device-add-btn modal-open-btn"
-            id="openDeviceModal">
-        <span>＋</span> Add Device
-    </button>
+                    <button type="button"
+                            class="device-add-btn modal-open-btn"
+                            id="openDeviceModal">
+                        <span>＋</span> Add Device
+                    </button>
 
-    {% if devices %}
-    <form method="POST"
-          action="{{ url_for('delete_all_devices') }}"
-          onsubmit="return confirm('Are you sure you want to delete ALL registered devices? This action cannot be undone.');">
+                    {% if devices %}
+                    <form method="POST"
+                          action="{{ url_for('delete_all_devices') }}"
+                          onsubmit="return confirm('Are you sure you want to delete ALL registered devices? This action cannot be undone.');">
 
-        <button type="submit" class="device-delete-all-btn">
-            🗑 Delete All Devices
-        </button>
+                        <button type="submit" class="device-delete-all-btn">
+                            🗑 Delete All Devices
+                        </button>
 
-    </form>
-    {% endif %}
+                    </form>
+                    {% endif %}
 
-</div>
+                </div>
+                {% endif %}
             </div>
 
             <div class="devices-table-wrapper">
@@ -104,7 +108,10 @@
                             <th>Device Type</th>
                             <th>Location</th>
                             <th>Status</th>
+
+                            {% if session.get('user_id') %}
                             <th>Actions</th>
+                            {% endif %}
                         </tr>
                     </thead>
 
@@ -135,6 +142,7 @@
                                 {% endif %}
                             </td>
 
+                            {% if session.get('user_id') %}
                             <td>
                                 <div class="device-actions">
 
@@ -168,14 +176,16 @@
 
                                 </div>
                             </td>
+                            {% endif %}
                         </tr>
 
                         {% else %}
                         <tr>
-                            <td colspan="6" class="devices-empty">
+                            <td colspan="{% if session.get('user_id') %}6{% else %}5{% endif %}"
+                                class="devices-empty">
                                 <div class="devices-empty-icon">⌁</div>
                                 <strong>No devices registered</strong>
-                                <p>Add your first IoT device using the button above.</p>
+                                <p>No IoT devices are currently registered.</p>
                             </td>
                         </tr>
                         {% endfor %}
@@ -186,7 +196,8 @@
 
         </section>
 
-        <!-- Add Device Modal -->
+        {% if session.get('user_id') %}
+
         <div class="device-modal-overlay" id="deviceModal">
 
             <div class="device-modal">
@@ -212,13 +223,12 @@
 
                     <div class="device-form-group">
                         <label for="device-name">Device Name</label>
-                        <input
-                            type="text"
-                            id="device-name"
-                            name="name"
-                            placeholder="Enter device name"
-                            maxlength="100"
-                            required>
+                        <input type="text"
+                               id="device-name"
+                               name="name"
+                               placeholder="Enter device name"
+                               maxlength="100"
+                               required>
                     </div>
 
                     <div class="device-form-group">
@@ -234,13 +244,12 @@
 
                     <div class="device-form-group">
                         <label for="device-location">Location</label>
-                        <input
-                            type="text"
-                            id="device-location"
-                            name="location"
-                            placeholder="Enter device location"
-                            maxlength="100"
-                            required>
+                        <input type="text"
+                               id="device-location"
+                               name="location"
+                               placeholder="Enter device location"
+                               maxlength="100"
+                               required>
                     </div>
 
                     <div class="device-modal-actions">
@@ -261,12 +270,15 @@
 
         </div>
 
+        {% endif %}
+
         <footer class="sc-footer">
             <p>Smart City Management System | IoT Infrastructure</p>
         </footer>
 
     </main>
 
+    {% if session.get('user_id') %}
     <script>
         const deviceModal = document.getElementById("deviceModal");
         const openDeviceModal = document.getElementById("openDeviceModal");
@@ -299,6 +311,7 @@
             }
         });
     </script>
+    {% endif %}
 
 </body>
 </html>
