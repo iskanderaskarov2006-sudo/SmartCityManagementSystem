@@ -7,20 +7,22 @@ class CitizenRequest(db.Model):
 
     id = db.Column(db.Integer, primary_key=True)
 
-    citizen_name = db.Column(
-        db.String(100),
-        nullable=False
+    user_id = db.Column(
+        db.Integer,
+        db.ForeignKey("users.id"),
+        nullable=True
     )
 
-    category = db.Column(
-        db.String(50),
-        nullable=False
+    user = db.relationship(
+        "User",
+        backref=db.backref("citizen_requests", lazy=True)
     )
 
-    description = db.Column(
-        db.Text,
-        nullable=False
-    )
+    citizen_name = db.Column(db.String(100), nullable=False)
+
+    category = db.Column(db.String(50), nullable=False)
+
+    description = db.Column(db.Text, nullable=False)
 
     status = db.Column(
         db.String(20),
@@ -35,9 +37,10 @@ class CitizenRequest(db.Model):
     )
 
     admin_comment = db.Column(
-    db.Text,
-    nullable=True
+        db.Text,
+        nullable=True
     )
+
     created_at = db.Column(
         db.DateTime(timezone=True),
         nullable=False,

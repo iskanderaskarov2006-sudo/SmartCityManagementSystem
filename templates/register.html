@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Registration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="smart-city-page">
+
+    <div class="citizen-auth-container">
+
+        <h1>Create Account</h1>
+        <p>Register to access the Citizen Portal</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash-message {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('register') }}">
+
+            <label>Full Name</label>
+            <input type="text" name="name" required maxlength="100">
+
+            <label>Email Address</label>
+            <input type="email" name="email" required maxlength="150">
+
+            <label>Password</label>
+            <input type="password" name="password" required minlength="8">
+
+            <label>Confirm Password</label>
+            <input type="password" name="confirm_password" required minlength="8">
+
+            <button type="submit">Create Account</button>
+
+        </form>
+
+        <p>
+            Already have an account?
+            <a href="{{ url_for('login') }}">Login</a>
+        </p>
+
+    </div>
+
+</body>
+</html>

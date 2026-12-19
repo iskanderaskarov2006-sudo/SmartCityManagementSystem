@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Portal</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="smart-city-page">
+
+    <div class="citizen-portal-container">
+
+        <header class="citizen-portal-header">
+            <div>
+                <h1>🌐 Citizen Portal</h1>
+                <p>Welcome, {{ user.name }}!</p>
+            </div>
+
+            <form method="POST" action="{{ url_for('logout') }}">
+                <button type="submit" class="citizen-logout-btn">
+                    Logout
+                </button>
+            </form>
+        </header>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash-message {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <section class="citizen-section">
+            <h2>Submit a New Request</h2>
+
+            <form method="POST"
+                  action="{{ url_for('submit_citizen_request') }}">
+
+                <label>Request Category</label>
+
+                <select name="category" required>
+                    <option value="">Select a category</option>
+                    <option value="Road Maintenance">Road Maintenance</option>
+                    <option value="Street Lighting">Street Lighting</option>
+                    <option value="Waste Management">Waste Management</option>
+                    <option value="Water Supply">Water Supply</option>
+                    <option value="Public Transportation">
+                        Public Transportation
+                    </option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label>Description</label>
+
+                <textarea name="description"
+                          rows="5"
+                          required
+                          placeholder="Describe your problem or request..."></textarea>
+
+                <button type="submit">
+                    Submit Request
+                </button>
+
+            </form>
+        </section>
+
+        <section class="citizen-section">
+            <h2>My Requests</h2>
+
+            {% if requests_list %}
+
+                {% for item in requests_list %}
+
+                    <div class="citizen-request-card">
+
+                        <div class="citizen-request-heading">
+                            <h3>Request #{{ item.id }}</h3>
+
+                            <span class="request-status">
+                                {{ item.status }}
+                            </span>
+                        </div>
+
+                        <p>
+                            <strong>Category:</strong>
+                            {{ item.category }}
+                        </p>
+
+                        <p>
+                            <strong>Description:</strong>
+                            {{ item.description }}
+                        </p>
+
+                        <p>
+                            <strong>Responsible Department:</strong>
+                            {{ item.assigned_department }}
+                        </p>
+
+                        <p>
+                            <strong>Submitted:</strong>
+                            {{ item.created_at.strftime('%d.%m.%Y %H:%M') }}
+                        </p>
+
+                        {% if item.admin_comment %}
+                            <div class="admin-comment">
+                                <strong>Administrator Comment:</strong>
+                                <p>{{ item.admin_comment }}</p>
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p class="no-requests">
+                    You have not submitted any requests yet.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+    </div>
+
+</body>
+</html>

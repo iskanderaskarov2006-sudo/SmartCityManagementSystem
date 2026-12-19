@@ -1,6 +1,14 @@
 import os
 from sqlalchemy import func
-from flask import Flask, render_template, request, redirect, url_for
+from flask import (
+    Flask,
+    render_template,
+    request,
+    redirect,
+    url_for,
+    session,
+    flash
+)
 from extensions import db
 from patterns.device_factory import (
     AirQualitySensorFactory,
@@ -30,6 +38,12 @@ from services.traffic_service import TrafficService
 
 # Create Flask application
 app = Flask(__name__)
+
+# Setting secret key
+app.config["SECRET_KEY"] = os.environ.get(
+    "SECRET_KEY",
+    "smart-city-development-secret-key"
+)
 
 # Initialize Singleton configuration
 system_config = SystemConfig()
@@ -74,9 +88,9 @@ from models import (
     ParkingSpot,
     EnvironmentData,
     CitizenRequest,
-    Notification
+    Notification,
+    User
 )
-
 
 
 @app.route("/")
@@ -114,6 +128,92 @@ def dashboard():
         "dashboard.html",
         stats=statistics
     )
+
+
+# Citizen registration
+@app.route("/register", methods=["GET", "POST"])
+def register():
+
+    if request.method == "POST":
+
+        name = request.form.get("name", "").strip()
+        email = request.form.get("email", "").strip().lower()
+        password = request.form.get("password", "")
+        confirm_password = request.form.get("confirm_password", "")
+
+        if not name or not email or not password:
+            flash("Please fill in all required fields.", "error")
+            return redirect(url_for("register"))
+
+        if len(password) < 8:
+            flash("Password must contain at least 8 characters.", "error")
+            return redirect(url_for("register"))
+
+        if password != confirm_password:
+            flash("Passwords do not match.", "error")
+            return redirect(url_for("register"))
+
+        existing_user = User.query.filter_by(email=email).first()
+
+        if existing_user:
+            flash("An account with this email already exists.", "error")
+            return redirect(url_for("register"))
+
+        new_user = User(
+            name=name,
+            email=email
+        )
+
+        new_user.set_password(password)
+
+        try:
+            db.session.add(new_user)
+            db.session.commit()
+
+        except Exception:
+            db.session.rollback()
+            raise
+
+        flash("Registration successful. You can now log in.", "success")
+        return redirect(url_for("login"))
+
+    return render_template("register.html")
+
+
+# Citizen login
+@app.route("/login", methods=["GET", "POST"])
+def login():
+
+    if request.method == "POST":
+
+        email = request.form.get("email", "").strip().lower()
+        password = request.form.get("password", "")
+
+        user = User.query.filter_by(email=email).first()
+
+        if user and user.check_password(password):
+
+            session.clear()
+            session["user_id"] = user.id
+
+            flash("Welcome back!", "success")
+            return redirect(url_for("citizen_portal"))
+
+        flash("Invalid email or password.", "error")
+        return redirect(url_for("login"))
+
+    return render_template("login.html")
+
+
+# Citizen logout
+@app.route("/logout", methods=["POST"])
+def logout():
+
+    session.clear()
+
+    flash("You have successfully logged out.", "success")
+
+    return redirect(url_for("login"))
 
 
 # Display traffic lights
@@ -375,6 +475,31 @@ def city_overview():
     )
 
 
+# Citizen Portal
+@app.route("/citizen-portal")
+def citizen_portal():
+
+    user_id = session.get("user_id")
+
+    if not user_id:
+        flash("Please log in to access the Citizen Portal.", "error")
+        return redirect(url_for("login"))
+
+    user = db.get_or_404(User, user_id)
+
+    user_requests = CitizenRequest.query.filter_by(
+        user_id=user.id
+    ).order_by(
+        CitizenRequest.created_at.desc()
+    ).all()
+
+    return render_template(
+        "citizen_portal.html",
+        user=user,
+        requests_list=user_requests
+    )
+
+
 @app.route("/citizen-requests")
 def citizen_requests():
     requests_list = CitizenRequest.query.order_by(
@@ -424,10 +549,18 @@ def update_citizen_request_status(request_id):
     return redirect(url_for("citizen_requests"))
 
 
+
 @app.route("/citizen-requests/submit", methods=["POST"])
 def submit_citizen_request():
 
-    citizen_name = request.form.get("citizen_name", "").strip()
+    user_id = session.get("user_id")
+
+    if not user_id:
+        flash("Please log in to submit a request.", "error")
+        return redirect(url_for("login"))
+
+    user = db.get_or_404(User, user_id)
+
     category = request.form.get("category", "").strip()
     description = request.form.get("description", "").strip()
 
@@ -441,15 +574,16 @@ def submit_citizen_request():
     }
 
     if (
-        not citizen_name
-        or not category
+        not category
         or not description
         or category not in department_mapping
     ):
-        return redirect(url_for("citizen_requests"))
+        flash("Please provide valid request information.", "error")
+        return redirect(url_for("citizen_portal"))
 
     new_request = CitizenRequest(
-        citizen_name=citizen_name,
+        user_id=user.id,
+        citizen_name=user.name,
         category=category,
         description=description,
         status="Pending",
@@ -464,7 +598,9 @@ def submit_citizen_request():
         db.session.rollback()
         raise
 
-    return redirect(url_for("citizen_requests"))
+    flash("Your request has been submitted successfully.", "success")
+
+    return redirect(url_for("citizen_portal"))
 
 
 # Create database tables
