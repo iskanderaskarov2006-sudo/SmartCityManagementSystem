@@ -12,41 +12,90 @@
 
 <body class="smart-city-page">
 
-    <header class="sc-header">
-        <div class="sc-brand">
-            <div>
-                <h1>Smart City Management System</h1>
-                <p>Intelligent Urban Infrastructure Platform</p>
-            </div>
+    
+<header class="sc-header">
+
+    <div class="sc-brand">
+        <div class="sc-logo">🌐</div>
+
+        <div>
+            <h1>Smart City Management System</h1>
+            <p>Integrated platform for monitoring and managing city infrastructure</p>
+        </div>
+    </div>
+
+    <div class="sc-header-actions">
+
+        <div class="sc-system-status">
+            <span class="status-indicator"></span>
+            System Online
         </div>
 
-        <div class="sc-header-actions">
-            <div class="sc-system-status">
-                <span class="status-indicator"></span>
-                System Online
-            </div>
+        {% if session.get('user_id') %}
+        <form method="POST" action="{{ url_for('logout') }}">
+            <button type="submit" class="sc-logout-btn">
+                Logout
+            </button>
+        </form>
+        {% else %}
+        <span class="demo-mode-label">Public Demo</span>
+        {% endif %}
 
-            {% if session.get('user_id') %}
-                <form action="{{ url_for('logout') }}" method="POST">
-                    <button type="submit" class="sc-logout-btn">Logout</button>
-                </form>
-            {% else %}
-                <span class="demo-mode-label">Public Demo</span>
-            {% endif %}
-        </div>
-    </header>
+    </div>
 
-    <nav class="sc-navigation">
-        <a href="{{ url_for('dashboard') }}"><span>📊</span> Dashboard</a>
-        <a href="{{ url_for('devices') }}"><span>📡</span> Devices</a>
-        <a href="{{ url_for('traffic') }}"><span>🚦</span> Traffic Management</a>
-        <a href="{{ url_for('parking') }}" class="active"><span>🅿️</span> Parking</a>
-        <a href="{{ url_for('notifications') }}"><span>🔔</span> Notifications</a>
-        <a href="{{ url_for('system_info') }}"><span>⚙️</span> System Information</a>
-        <a href="{{ url_for('device_integration') }}"><span>🔌</span> Device Integration</a>
-        <a href="{{ url_for('city_overview') }}"><span>🏙️</span> City Overview</a>
-        <a href="{{ url_for('citizen_requests') }}"><span>📨</span> Citizen Requests</a>
-    </nav>
+</header>
+
+
+    
+<nav class="sc-navigation">
+
+    <a href="{{ url_for('dashboard') }}"
+       class="{% if request.endpoint == 'dashboard' %}active{% endif %}">
+        📊 Dashboard
+    </a>
+
+    <a href="{{ url_for('devices') }}"
+       class="{% if request.endpoint == 'devices' %}active{% endif %}">
+        📡 Devices
+    </a>
+
+    <a href="{{ url_for('traffic') }}"
+       class="{% if request.endpoint == 'traffic' %}active{% endif %}">
+        🚦 Traffic Management
+    </a>
+
+    <a href="{{ url_for('parking') }}"
+       class="{% if request.endpoint == 'parking' %}active{% endif %}">
+        🅿️ Parking
+    </a>
+
+    <a href="{{ url_for('notifications') }}"
+       class="{% if request.endpoint == 'notifications' %}active{% endif %}">
+        🔔 Notifications
+    </a>
+
+    <a href="{{ url_for('system_info') }}"
+       class="{% if request.endpoint == 'system_info' %}active{% endif %}">
+        ⚙️ System Information
+    </a>
+
+    <a href="{{ url_for('device_integration') }}"
+       class="{% if request.endpoint == 'device_integration' %}active{% endif %}">
+        🔌 Device Integration
+    </a>
+
+    <a href="{{ url_for('city_overview') }}"
+       class="{% if request.endpoint == 'city_overview' %}active{% endif %}">
+        🏙️ City Overview
+    </a>
+
+    <a href="{{ url_for('citizen_requests') }}"
+       class="{% if request.endpoint == 'citizen_requests' %}active{% endif %}">
+        📨 Citizen Requests
+    </a>
+
+</nav>
+
 
     <main class="parking-main">
 
