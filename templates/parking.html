@@ -65,9 +65,9 @@
     </a>
 
     <a href="{{ url_for('parking') }}"
-       class="{% if request.endpoint == 'parking' %}active{% endif %}">
-        🅿️ Parking
-    </a>
+   class="{% if request.endpoint == 'parking' %}active{% endif %}">
+    <span>🅿️</span> Parking
+</a>
 
     <a href="{{ url_for('notifications') }}"
        class="{% if request.endpoint == 'notifications' %}active{% endif %}">
