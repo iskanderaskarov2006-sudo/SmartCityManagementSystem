@@ -109,6 +109,18 @@
                     <h2>Registered Requests</h2>
                     <p>All submitted citizen requests</p>
                 </div>
+                
+                {% if requests_list %}
+<form method="POST"
+      action="{{ url_for('delete_all_citizen_requests') }}"
+      onsubmit="return confirm('WARNING! Are you sure you want to delete ALL citizen requests? This action cannot be undone.');">
+
+    <button type="submit" class="request-delete-all-btn">
+        🗑 Delete All Requests
+    </button>
+
+</form>
+{% endif %}
 
                 <span class="analytics-section-icon">📨</span>
 

@@ -652,6 +652,23 @@ def delete_citizen_request(request_id):
     return redirect(url_for("citizen_requests"))
 
 
+@app.route("/citizen-requests/delete-all", methods=["POST"])
+@admin_required
+def delete_all_citizen_requests():
+
+    try:
+        CitizenRequest.query.delete(synchronize_session=False)
+        db.session.commit()
+
+    except Exception:
+        db.session.rollback()
+        raise
+
+    flash("All citizen requests have been deleted.", "success")
+
+    return redirect(url_for("citizen_requests"))
+
+
 # Create database tables
 with app.app_context():
     db.create_all()
