@@ -5900,3 +5900,26 @@ html {
     font-size: 15px !important;
     font-weight: 600 !important;
 }
+.parking-stat-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.parking-stat-content h3 {
+    color: #ffffff;
+    font-size: 18px;
+    margin: 0;
+}
+
+.parking-stat-value {
+    color: #ffffff;
+    font-size: 38px;
+    font-weight: 700;
+}
+
+.parking-stat-content p {
+    color: #d1e8fa;
+    font-size: 14px;
+    margin: 0;
+}

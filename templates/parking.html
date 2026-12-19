@@ -126,31 +126,37 @@
 
         <section class="parking-stats">
 
-            <div class="parking-stat-card">
-                <div class="parking-stat-icon">🅿️</div>
-                <div>
-                    <span>Total Parking Spots</span>
-                    <h3>{{ total_spots }}</h3>
-                </div>
-            </div>
+    <div class="parking-stat-card">
+        <div class="parking-stat-icon">🅿️</div>
 
-            <div class="parking-stat-card">
-                <div class="parking-stat-icon available-icon">✓</div>
-                <div>
-                    <span>Available Spots</span>
-                    <h3>{{ available_spots }}</h3>
-                </div>
-            </div>
+        <div class="parking-stat-content">
+            <h3>Total Parking Spots</h3>
+            <div class="parking-stat-value">{{ total_spots }}</div>
+            <p>Registered parking spaces</p>
+        </div>
+    </div>
 
-            <div class="parking-stat-card">
-                <div class="parking-stat-icon occupied-icon">●</div>
-                <div>
-                    <span>Occupied Spots</span>
-                    <h3>{{ occupied_spots }}</h3>
-                </div>
-            </div>
+    <div class="parking-stat-card">
+        <div class="parking-stat-icon available-icon">✓</div>
 
-        </section>
+        <div class="parking-stat-content">
+            <h3>Available Spots</h3>
+            <div class="parking-stat-value">{{ available_spots }}</div>
+            <p>Currently available spaces</p>
+        </div>
+    </div>
+
+    <div class="parking-stat-card">
+        <div class="parking-stat-icon occupied-icon">●</div>
+
+        <div class="parking-stat-content">
+            <h3>Occupied Spots</h3>
+            <div class="parking-stat-value">{{ occupied_spots }}</div>
+            <p>Currently occupied spaces</p>
+        </div>
+    </div>
+
+</section>
 
         <!-- ADD PARKING SPOT - ADMIN ONLY -->
 
