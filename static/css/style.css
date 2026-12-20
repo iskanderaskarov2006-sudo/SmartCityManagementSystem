@@ -6092,7 +6092,40 @@ main.sc-main.notifications-main {
 
 .notifications-main .sc-heading-icon {
     font-size: 43px !important;
-    transform: scale(1.12);
     transform-origin: center;
     flex-shrink: 0;
+}
+/* Identical heading layout on Dashboard and Notifications */
+
+.sc-dashboard-main .sc-heading,
+.notifications-main .sc-heading {
+    display: grid !important;
+    grid-template-columns: 55px 1fr;
+    align-items: center;
+    column-gap: 22px;
+    min-height: 55px;
+    margin: 0 0 48px !important;
+}
+
+.sc-dashboard-main .sc-heading-icon,
+.notifications-main .sc-heading-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: none !important;
+    font-size: 43px !important;
+}
+
+.sc-dashboard-main .sc-heading > div:last-child,
+.notifications-main .sc-heading > div:last-child {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.sc-dashboard-main .sc-heading h2,
+.notifications-main .sc-heading h2 {
+    margin: 0 !important;
+    line-height: 1.3;
 }
