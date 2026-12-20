@@ -6022,3 +6022,17 @@ html {
 .notifications-main .sc-heading-icon {
     flex-shrink: 0;
 }
+.notifications-main {
+    width: auto !important;
+    max-width: 1600px !important;
+    margin: 0 auto !important;
+    padding: 25px 4% 55px !important;
+    box-sizing: border-box !important;
+}
+
+.notifications-main .sc-heading {
+    position: static !important;
+    transform: none !important;
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+}
