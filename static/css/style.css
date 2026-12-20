@@ -2604,12 +2604,18 @@ textarea:focus-visible {
 /* Empty notifications */
 
 .empty-notifications {
-    padding: 65px 20px;
+    padding: 45px 30px;
     text-align: center;
 
-    background: transparent;
-    border: none;
-    border-radius: 0;
+    background: rgba(5, 35, 65, 0.78);
+    border: 1px solid rgba(67, 217, 255, 0.55);
+    border-radius: 18px;
+
+    box-shadow: 0 0 20px rgba(0, 174, 255, 0.12);
+    backdrop-filter: blur(10px);
+
+    max-width: 650px;
+    margin: 30px auto;
 }
 
 .empty-notifications-icon {
@@ -2627,7 +2633,6 @@ textarea:focus-visible {
 .empty-notifications p {
     max-width: 400px;
     margin: 0 auto;
-
     color: #9ebbd0;
     font-size: 13px;
     line-height: 1.6;
