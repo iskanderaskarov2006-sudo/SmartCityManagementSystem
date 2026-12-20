@@ -270,16 +270,15 @@ def update_parking_statuses():
 
     for spot in parking_spots:
 
-        # Do not change manually occupied parking spots.
-        if spot.status == "Occupied":
-            continue
-
         active_reservation = ParkingReservation.query.filter(
             ParkingReservation.parking_spot_id == spot.id,
             ParkingReservation.status == "Active",
             ParkingReservation.start_time <= current_time,
             ParkingReservation.end_time > current_time
         ).first()
+
+        if spot.status == "Occupied":
+            continue
 
         if active_reservation:
             spot.status = "Reserved"
@@ -524,7 +523,9 @@ def create_parking_reservation():
         )
 
         db.session.add(reservation)
-        db.session.commit()
+        db.session.flush()
+
+        update_parking_statuses()
 
         flash("Parking spot reserved successfully.", "success")
 
@@ -550,8 +551,16 @@ def cancel_parking_reservation(reservation_id):
     )
 
     try:
+        spot = reservation.parking_spot
+
         db.session.delete(reservation)
-        db.session.commit()
+        db.session.flush()
+
+        if spot.status != "Occupied":
+            update_parking_statuses()
+
+        else:
+            db.session.commit()
 
         flash("Reservation cancelled successfully.", "success")
 
