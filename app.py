@@ -525,12 +525,8 @@ def cancel_parking_reservation(reservation_id):
         ParkingReservation, reservation_id
     )
 
-    if reservation.status != "Active":
-        flash("This reservation is not active.", "error")
-        return redirect(url_for("parking"))
-
     try:
-        reservation.status = "Cancelled"
+        db.session.delete(reservation)
         db.session.commit()
 
         flash("Reservation cancelled successfully.", "success")
