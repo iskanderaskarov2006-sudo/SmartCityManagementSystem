@@ -1,5 +1,5 @@
 import os
-
+from datetime import datetime
 from sqlalchemy import func
 from flask import Flask, render_template, request, redirect, url_for, flash
 
@@ -105,6 +105,7 @@ from models import (
     IoTDevice,
     TrafficLight,
     ParkingSpot,
+    ParkingReservation,
     EnvironmentData,
     CitizenRequest,
     Notification
@@ -283,13 +284,16 @@ def parking():
             status="Occupied"
         ).count()
     }
-
+    reservations = ParkingReservation.query.order_by(
+    ParkingReservation.start_time.desc()
+).all()
     return render_template(
         "parking.html",
         parking_spots=parking_spots,
         total_spots=statistics["total"],
         available_spots=statistics["available"],
-        occupied_spots=statistics["occupied"]
+        occupied_spots=statistics["occupied"],
+        reservations=reservations
     )
 
 
@@ -410,6 +414,126 @@ def delete_all_parking_spots():
         db.session.commit()
 
         flash("All parking spots have been deleted.", "success")
+
+    except Exception:
+        db.session.rollback()
+        raise
+
+    return redirect(url_for("parking"))
+
+
+# =========================
+# Parking Reservations
+# =========================
+
+@app.route("/parking/reserve", methods=["POST"])
+def create_parking_reservation():
+
+    spot_id = request.form.get("parking_spot_id", type=int)
+    customer_name = request.form.get("customer_name", "").strip()
+    start_value = request.form.get("start_time", "").strip()
+    end_value = request.form.get("end_time", "").strip()
+
+    if not spot_id or not customer_name or not start_value or not end_value:
+        flash("Please fill in all reservation fields.", "error")
+        return redirect(url_for("parking"))
+
+    if len(customer_name) > 100:
+        flash("Customer name must not exceed 100 characters.", "error")
+        return redirect(url_for("parking"))
+
+    spot = db.session.get(ParkingSpot, spot_id)
+
+    if spot is None:
+        flash("Parking spot not found.", "error")
+        return redirect(url_for("parking"))
+
+    if spot.status != "Available":
+        flash("This parking spot is currently occupied.", "error")
+        return redirect(url_for("parking"))
+
+    try:
+        start_time = datetime.strptime(
+            start_value, "%Y-%m-%dT%H:%M"
+        )
+
+        end_time = datetime.strptime(
+            end_value, "%Y-%m-%dT%H:%M"
+        )
+
+        if start_time <= datetime.now():
+            raise ValueError("Reservation must start in the future.")
+
+        if end_time <= start_time:
+            raise ValueError("End time must be later than start time.")
+
+        # Check for overlapping active reservations.
+        overlapping_reservation = ParkingReservation.query.filter(
+            ParkingReservation.parking_spot_id == spot.id,
+            ParkingReservation.status == "Active",
+            ParkingReservation.start_time < end_time,
+            ParkingReservation.end_time > start_time
+        ).first()
+
+        if overlapping_reservation:
+            flash(
+                "This parking spot is already reserved for the selected time.",
+                "error"
+            )
+            return redirect(url_for("parking"))
+
+        duration_hours = (
+            end_time - start_time
+        ).total_seconds() / 3600
+
+        total_price = round(
+            duration_hours * spot.price_per_hour, 2
+        )
+
+        reservation = ParkingReservation(
+            parking_spot_id=spot.id,
+            customer_name=customer_name,
+            start_time=start_time,
+            end_time=end_time,
+            total_price=total_price,
+            status="Active"
+        )
+
+        db.session.add(reservation)
+        db.session.commit()
+
+        flash("Parking spot reserved successfully.", "success")
+
+    except ValueError as error:
+        db.session.rollback()
+        flash(str(error), "error")
+
+    except Exception:
+        db.session.rollback()
+        raise
+
+    return redirect(url_for("parking"))
+
+
+@app.route(
+    "/parking/reservation/cancel/<int:reservation_id>",
+    methods=["POST"]
+)
+def cancel_parking_reservation(reservation_id):
+
+    reservation = db.get_or_404(
+        ParkingReservation, reservation_id
+    )
+
+    if reservation.status != "Active":
+        flash("This reservation is not active.", "error")
+        return redirect(url_for("parking"))
+
+    try:
+        reservation.status = "Cancelled"
+        db.session.commit()
+
+        flash("Reservation cancelled successfully.", "success")
 
     except Exception:
         db.session.rollback()

@@ -200,6 +200,87 @@
 
     </section>
 
+<!-- PARKING RESERVATION -->
+
+<section class="parking-panel">
+
+    <div class="parking-section-heading">
+        <div>
+            <h3>Reserve a Parking Spot</h3>
+            <p>Book an available parking space for a selected time period.</p>
+        </div>
+    </div>
+
+    {% if parking_spots %}
+
+        <form action="{{ url_for('create_parking_reservation') }}"
+              method="POST"
+              class="parking-add-form">
+
+            <div class="parking-form-group">
+                <label for="customer_name">Customer Name</label>
+                <input type="text"
+                       id="customer_name"
+                       name="customer_name"
+                       maxlength="100"
+                       placeholder="Enter your name"
+                       required>
+            </div>
+
+            <div class="parking-form-group">
+                <label for="parking_spot_id">Parking Spot</label>
+
+                <select id="parking_spot_id"
+                        name="parking_spot_id"
+                        required>
+
+                    <option value="">Select a parking spot</option>
+
+                    {% for spot in parking_spots %}
+                        {% if spot.status == "Available" %}
+                            <option value="{{ spot.id }}">
+                                #{{ spot.id }} — {{ spot.location }}
+                                ({{ "%.2f"|format(spot.price_per_hour) }} KZT/hour)
+                            </option>
+                        {% endif %}
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div class="parking-form-group">
+                <label for="start_time">Start Time</label>
+                <input type="datetime-local"
+                       id="start_time"
+                       name="start_time"
+                       required>
+            </div>
+
+            <div class="parking-form-group">
+                <label for="end_time">End Time</label>
+                <input type="datetime-local"
+                       id="end_time"
+                       name="end_time"
+                       required>
+            </div>
+
+            <button type="submit" class="parking-add-btn">
+                Reserve Parking Spot
+            </button>
+
+        </form>
+
+    {% else %}
+
+        <div class="parking-empty">
+            <h3>No Available Parking Spots</h3>
+            <p>Add a parking spot before creating a reservation.</p>
+        </div>
+
+    {% endif %}
+
+</section>
+
 
     <!-- PARKING SPOTS -->
 
@@ -340,6 +421,128 @@
         {% endif %}
 
     </section>
+
+<!-- PARKING RESERVATIONS -->
+
+<section class="parking-panel">
+
+    <div class="parking-section-heading">
+        <div>
+            <h3>Parking Reservations</h3>
+            <p>View and manage all parking reservations.</p>
+        </div>
+    </div>
+
+    {% if reservations %}
+
+        <div class="parking-table-wrapper">
+
+            <table class="parking-table">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Customer</th>
+                        <th>Parking Spot</th>
+                        <th>Start Time</th>
+                        <th>End Time</th>
+                        <th>Total Price</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for reservation in reservations %}
+
+                    <tr>
+
+                        <td class="parking-id">
+                            #{{ reservation.id }}
+                        </td>
+
+                        <td>
+                            {{ reservation.customer_name }}
+                        </td>
+
+                        <td>
+                            #{{ reservation.parking_spot_id }}
+                        </td>
+
+                        <td>
+                            {{ reservation.start_time.strftime('%Y-%m-%d %H:%M') }}
+                        </td>
+
+                        <td>
+                            {{ reservation.end_time.strftime('%Y-%m-%d %H:%M') }}
+                        </td>
+
+                        <td class="parking-price">
+                            {{ "%.2f"|format(reservation.total_price) }} KZT
+                        </td>
+
+                        <td>
+                            {% if reservation.status == "Active" %}
+                                <span class="parking-status available">
+                                    <span></span>
+                                    Active
+                                </span>
+                            {% else %}
+                                <span class="parking-status occupied">
+                                    <span></span>
+                                    Cancelled
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+
+                            {% if reservation.status == "Active" %}
+
+                                <form action="{{ url_for(
+                                    'cancel_parking_reservation',
+                                    reservation_id=reservation.id
+                                ) }}"
+                                method="POST"
+                                onsubmit="return confirm('Cancel this reservation?');">
+
+                                    <button type="submit"
+                                            class="parking-action-btn parking-delete-btn">
+                                        Cancel
+                                    </button>
+
+                                </form>
+
+                            {% else %}
+
+                                <span>—</span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <div class="parking-empty">
+            <div>📅</div>
+            <h3>No Reservations Found</h3>
+            <p>There are currently no parking reservations.</p>
+        </div>
+
+    {% endif %}
+
+</section>
 
 </main>
 
