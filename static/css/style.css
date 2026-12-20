@@ -6023,28 +6023,12 @@ html {
     padding: 0 4.5% !important;
     box-sizing: border-box !important;
 }
-/* Align Notifications heading with Dashboard */
-
+/* Notifications heading alignment */
 .notifications-main .sc-heading {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-    margin: 0 0 48px;
-}
-/* Fix Notifications heading alignment */
-
-.notifications-main .sc-heading {
-    display: flex !important;
-    justify-content: flex-start !important;
-    align-items: center !important;
-    width: 100% !important;
-    margin: 0 0 48px !important;
-    padding: 0 !important;
-    gap: 22px !important;
-    text-align: left !important;
+    justify-content: flex-start;
+    text-align: left;
 }
 
-.notifications-main .sc-heading > div {
-    margin: 0 !important;
-    text-align: left !important;
+.notifications-main .sc-heading-icon {
+    flex-shrink: 0;
 }
