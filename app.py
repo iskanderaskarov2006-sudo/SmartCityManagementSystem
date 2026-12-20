@@ -262,12 +262,41 @@ def control_traffic(light_id):
     return redirect(url_for("traffic"))
 
 
+def update_parking_statuses():
+
+    current_time = datetime.now()
+
+    parking_spots = ParkingSpot.query.all()
+
+    for spot in parking_spots:
+
+        # Do not change manually occupied parking spots.
+        if spot.status == "Occupied":
+            continue
+
+        active_reservation = ParkingReservation.query.filter(
+            ParkingReservation.parking_spot_id == spot.id,
+            ParkingReservation.status == "Active",
+            ParkingReservation.start_time <= current_time,
+            ParkingReservation.end_time > current_time
+        ).first()
+
+        if active_reservation:
+            spot.status = "Reserved"
+        else:
+            spot.status = "Available"
+
+    db.session.commit()
+
+
 # =========================
 # Parking Management
 # =========================
 
 @app.route("/parking")
 def parking():
+
+    update_parking_statuses()
 
     parking_spots = ParkingSpot.query.order_by(
         ParkingSpot.id
@@ -302,14 +331,9 @@ def add_parking_spot():
 
     location = request.form.get("location", "").strip()
     price = request.form.get("price_per_hour", "").strip()
-    status = request.form.get("status", "Available").strip()
 
     if not location or not price:
         flash("Please fill in all fields.", "error")
-        return redirect(url_for("parking"))
-
-    if status not in {"Available", "Occupied"}:
-        flash("Invalid parking status.", "error")
         return redirect(url_for("parking"))
 
     try:
@@ -320,7 +344,7 @@ def add_parking_spot():
 
         new_spot = ParkingSpot(
             location=location,
-            status=status,
+            status="Available",
             price_per_hour=price
         )
 
@@ -448,7 +472,7 @@ def create_parking_reservation():
         flash("Parking spot not found.", "error")
         return redirect(url_for("parking"))
 
-    if spot.status != "Available":
+    if spot.status == "Occupied":
         flash("This parking spot is currently occupied.", "error")
         return redirect(url_for("parking"))
 

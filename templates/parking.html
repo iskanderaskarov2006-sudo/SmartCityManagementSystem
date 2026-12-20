@@ -174,14 +174,6 @@
             </div>
 
             <div class="parking-form-group">
-                <label for="status">Initial Status</label>
-                <select id="status" name="status" required>
-                    <option value="Available">Available</option>
-                    <option value="Occupied">Occupied</option>
-                </select>
-            </div>
-
-            <div class="parking-form-group">
                 <label for="price_per_hour">Price per Hour (KZT)</label>
                 <input type="number"
                        id="price_per_hour"
@@ -357,16 +349,27 @@
                                           method="POST">
 
                                         {% if spot.status == "Available" %}
-                                            <button type="submit"
-                                                    class="parking-action-btn occupy-btn">
-                                                Mark Occupied
-                                            </button>
-                                        {% else %}
-                                            <button type="submit"
-                                                    class="parking-action-btn available-btn">
-                                                Mark Available
-                                            </button>
-                                        {% endif %}
+
+    <span class="parking-status available">
+        <span></span>
+        Available
+    </span>
+
+{% elif spot.status == "Reserved" %}
+
+    <span class="parking-status reserved">
+        <span></span>
+        Reserved
+    </span>
+
+{% else %}
+
+    <span class="parking-status occupied">
+        <span></span>
+        Occupied
+    </span>
+
+{% endif %}
 
                                     </form>
 
