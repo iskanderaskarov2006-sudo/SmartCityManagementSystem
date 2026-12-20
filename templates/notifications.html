@@ -24,8 +24,13 @@
     </div>
 
     <div class="sc-header-actions">
-        <span class="demo-mode-label">Public Demo</span>
+
+    <div class="sc-system-status">
+        <span class="status-indicator"></span>
+        System Online
     </div>
+
+</div>
 
 </header>
 
@@ -47,26 +52,16 @@
 
 <main class="container">
 
-    <section class="notifications-heading">
+    <section class="sc-heading">
 
-        <div>
-            <h2>Notifications</h2>
-            <p>Monitor system events and notifications from city infrastructure.</p>
-        </div>
+    <div class="sc-heading-icon">🔔</div>
 
-        {% if notifications %}
-            <form action="{{ url_for('clear_notifications') }}"
-                  method="POST"
-                  onsubmit="return confirm('Are you sure you want to clear all notifications?');">
+    <div>
+        <h2>Notifications</h2>
+        <p>Monitor system events and notifications from city infrastructure.</p>
+    </div>
 
-                <button type="submit" class="clear-notifications-btn">
-                    Clear All
-                </button>
-
-            </form>
-        {% endif %}
-
-    </section>
+</section>
 
 
     {% if notifications %}
