@@ -6036,3 +6036,9 @@ html {
     margin-left: 0 !important;
     padding-left: 0 !important;
 }
+.sc-heading-icon {
+    width: 43px;
+    min-width: 43px;
+    text-align: center;
+    display: block;
+}
