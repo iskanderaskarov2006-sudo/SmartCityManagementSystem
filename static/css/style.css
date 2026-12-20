@@ -3727,12 +3727,6 @@ textarea:focus-visible {
    NOTIFICATIONS CENTER - MANAGEMENT
 ========================================== */
 
-.notifications-main {
-    max-width: 1250px;
-    margin: 0 auto;
-    padding: 40px 35px;
-}
-
 .notifications-heading {
     display: flex;
     justify-content: space-between;
@@ -3908,10 +3902,6 @@ textarea:focus-visible {
 }
 
 @media (max-width: 650px) {
-    .notifications-main {
-        padding: 25px 15px;
-    }
-
     .notifications-heading {
         align-items: flex-start;
         flex-direction: column;
