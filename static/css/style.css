@@ -6088,3 +6088,11 @@ main.sc-main.notifications-main {
     font-size: 43px !important;
     line-height: 1;
 }
+/* Match Notifications icon size with Dashboard */
+
+.notifications-main .sc-heading-icon {
+    font-size: 43px !important;
+    transform: scale(1.12);
+    transform-origin: center;
+    flex-shrink: 0;
+}
