@@ -561,21 +561,6 @@ def delete_notification(notification_id):
 
     return redirect(url_for("notifications"))
 
-@app.route("/notifications/clear", methods=["POST"])
-def clear_notifications():
-
-    try:
-        db.session.query(Notification).delete()
-        db.session.commit()
-
-        flash("All notifications cleared successfully.", "success")
-
-    except Exception:
-        db.session.rollback()
-        raise
-
-    return redirect(url_for("notifications"))
-
 
 # =========================
 # System Information
