@@ -519,8 +519,6 @@ def clear_notifications():
         Notification.query.delete()
         db.session.commit()
 
-        flash("All notifications have been cleared.", "success")
-
     except Exception:
         db.session.rollback()
         raise
