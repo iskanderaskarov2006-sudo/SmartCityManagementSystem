@@ -395,8 +395,6 @@ def delete_parking_spot(spot_id):
         db.session.delete(spot)
         db.session.commit()
 
-        flash("Parking spot deleted successfully.", "success")
-
     except Exception:
         db.session.rollback()
         raise
