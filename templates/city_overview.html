@@ -41,6 +41,7 @@
     <!-- NAVIGATION -->
     
 <nav class="sc-navigation">
+
     <a href="{{ url_for('dashboard') }}"
        class="{% if request.endpoint == 'dashboard' %}active{% endif %}">
         📊 Dashboard
@@ -56,7 +57,10 @@
         🚦 Traffic Management
     </a>
 
-    <a href="{{ url_for('parking') }}"><span>🅿️</span> Parking</a>
+    <a href="{{ url_for('parking') }}"
+       class="{% if request.endpoint == 'parking' %}active{% endif %}">
+        <span>🅿️</span> Parking
+    </a>
 
     <a href="{{ url_for('notifications') }}"
        class="{% if request.endpoint == 'notifications' %}active{% endif %}">
@@ -82,6 +86,7 @@
        class="{% if request.endpoint == 'citizen_requests' %}active{% endif %}">
         📨 Citizen Requests
     </a>
+
 </nav>
 
 
