@@ -6077,3 +6077,14 @@ main.sc-main.notifications-main {
     margin: 0 !important;
     line-height: 1.3;
 }
+.sc-heading-icon {
+    width: 55px;
+    min-width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 43px !important;
+    line-height: 1;
+}
