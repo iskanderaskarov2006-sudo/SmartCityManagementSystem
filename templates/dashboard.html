@@ -24,22 +24,12 @@
 
     <div class="sc-header-actions">
 
-        <div class="sc-system-status">
-            <span class="status-indicator"></span>
-            System Online
-        </div>
-
-        {% if session.get('user_id') %}
-        <form method="POST" action="{{ url_for('logout') }}">
-            <button type="submit" class="sc-logout-btn">
-                Logout
-            </button>
-        </form>
-        {% else %}
-        <span class="demo-mode-label">Public Demo</span>
-        {% endif %}
-
+    <div class="sc-system-status">
+        <span class="status-indicator"></span>
+        System Online
     </div>
+
+</div>
 
 </header>
 

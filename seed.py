@@ -63,18 +63,21 @@ with app.app_context():
         requests = [
             CitizenRequest(
                 citizen_name="Alex",
-                category="Road",
-                description="Road damage near Central Avenue"
+                category="Road Maintenance",
+                description="Road damage near Central Avenue",
+                assigned_department="Road Maintenance Department"
             ),
             CitizenRequest(
                 citizen_name="Daniel",
                 category="Street Lighting",
-                description="Street light is not working"
+                description="Street light is not working",
+                assigned_department="Electrical Services"
             ),
             CitizenRequest(
                 citizen_name="Sarah",
-                category="Traffic",
-                description="Traffic light malfunction"
+                category="Other",
+                description="Traffic light malfunction",
+                assigned_department="General City Services"
             )
         ]
         db.session.add_all(requests)

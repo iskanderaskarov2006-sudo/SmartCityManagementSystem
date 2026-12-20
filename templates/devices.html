@@ -21,22 +21,12 @@
         </div>
 
         <div class="sc-header-actions">
-
             <div class="sc-system-status">
                 <span class="status-indicator"></span>
                 System Online
             </div>
 
-            {% if session.get('user_id') %}
-            <form method="POST" action="{{ url_for('logout') }}">
-                <button type="submit" class="sc-logout-btn">
-                    Logout
-                </button>
-            </form>
-            {% else %}
             <span class="demo-mode-label">Public Demo</span>
-            {% endif %}
-
         </div>
     </header>
 
@@ -74,7 +64,6 @@
                     <p>Overview of connected devices and their current status.</p>
                 </div>
 
-                {% if session.get('user_id') %}
                 <div class="devices-header-actions">
 
                     <button type="button"
@@ -96,7 +85,6 @@
                     {% endif %}
 
                 </div>
-                {% endif %}
             </div>
 
             <div class="devices-table-wrapper">
@@ -109,10 +97,7 @@
                             <th>Device Type</th>
                             <th>Location</th>
                             <th>Status</th>
-
-                            {% if session.get('user_id') %}
                             <th>Actions</th>
-                            {% endif %}
                         </tr>
                     </thead>
 
@@ -143,7 +128,6 @@
                                 {% endif %}
                             </td>
 
-                            {% if session.get('user_id') %}
                             <td>
                                 <div class="device-actions">
 
@@ -177,13 +161,11 @@
 
                                 </div>
                             </td>
-                            {% endif %}
                         </tr>
 
                         {% else %}
                         <tr>
-                            <td colspan="{% if session.get('user_id') %}6{% else %}5{% endif %}"
-                                class="devices-empty">
+                            <td colspan="6" class="devices-empty">
                                 <div class="devices-empty-icon">⌁</div>
                                 <strong>No devices registered</strong>
                                 <p>No IoT devices are currently registered.</p>
@@ -197,7 +179,7 @@
 
         </section>
 
-        {% if session.get('user_id') %}
+        <!-- Add Device Modal -->
 
         <div class="device-modal-overlay" id="deviceModal">
 
@@ -271,15 +253,12 @@
 
         </div>
 
-        {% endif %}
-
         <footer class="sc-footer">
             <p>Smart City Management System | IoT Infrastructure</p>
         </footer>
 
     </main>
 
-    {% if session.get('user_id') %}
     <script>
         const deviceModal = document.getElementById("deviceModal");
         const openDeviceModal = document.getElementById("openDeviceModal");
@@ -312,7 +291,6 @@
             }
         });
     </script>
-    {% endif %}
 
 </body>
 </html>

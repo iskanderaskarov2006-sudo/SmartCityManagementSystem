@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Traffic Management - Smart City</title>
 
     <link rel="stylesheet"
@@ -21,22 +22,12 @@
         </div>
 
         <div class="sc-header-actions">
-
             <div class="sc-system-status">
                 <span class="status-indicator"></span>
                 System Online
             </div>
 
-            {% if session.get('user_id') %}
-            <form method="POST" action="{{ url_for('logout') }}">
-                <button type="submit" class="sc-logout-btn">
-                    Logout
-                </button>
-            </form>
-            {% else %}
             <span class="demo-mode-label">Public Demo</span>
-            {% endif %}
-
         </div>
     </header>
 
@@ -84,7 +75,6 @@
                     <p>Traffic signal monitoring and configuration</p>
                 </div>
 
-                {% if session.get('user_id') %}
                 <div class="traffic-header-actions">
 
                     <button type="button"
@@ -106,7 +96,6 @@
                     {% endif %}
 
                 </div>
-                {% endif %}
             </div>
 
             {% if traffic_lights %}
@@ -181,8 +170,6 @@
                                 </div>
 
                             </div>
-
-                            {% if session.get('user_id') %}
 
                             <div class="traffic-strategy-form">
 
@@ -268,8 +255,6 @@
 
                             </div>
 
-                            {% endif %}
-
                             <div class="available-strategies">
 
                                 <h4>Available Strategies</h4>
@@ -308,7 +293,6 @@
 
                             </div>
 
-                            {% if session.get('user_id') %}
                             <div class="traffic-card-footer">
                                 <form method="POST"
                                       action="{{ url_for('delete_traffic_light', light_id=light.id) }}"
@@ -321,7 +305,6 @@
 
                                 </form>
                             </div>
-                            {% endif %}
 
                         </article>
 
@@ -338,17 +321,14 @@
                         There are currently no traffic lights available
                         in the system.
                     </p>
-
-                    {% if session.get('user_id') %}
                     <p>Use the Add Traffic Light button to register your first one.</p>
-                    {% endif %}
                 </div>
 
             {% endif %}
 
         </section>
 
-        {% if session.get('user_id') %}
+        <!-- Add Traffic Light Modal -->
 
         <div class="traffic-modal-overlay" id="trafficModal">
 
@@ -408,15 +388,12 @@
 
         </div>
 
-        {% endif %}
-
         <footer class="sc-footer">
             <p>Smart City Management System | Intelligent Traffic Control</p>
         </footer>
 
     </main>
 
-    {% if session.get('user_id') %}
     <script>
         const trafficModal = document.getElementById("trafficModal");
 
@@ -455,7 +432,6 @@
             }
         });
     </script>
-    {% endif %}
 
 </body>
 </html>

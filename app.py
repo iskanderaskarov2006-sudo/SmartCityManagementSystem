@@ -1,20 +1,10 @@
 import os
+
 from sqlalchemy import func
-from flask import (
-    Flask,
-    render_template,
-    request,
-    redirect,
-    url_for,
-    session,
-    flash
-)
-from auth.decorators import (
-    login_required,
-    admin_required,
-    demo_or_admin_required
-)
+from flask import Flask, render_template, request, redirect, url_for, flash
+
 from extensions import db
+
 from patterns.device_factory import (
     AirQualitySensorFactory,
     CameraFactory,
@@ -38,20 +28,32 @@ from patterns.device_adapter import (
     ManufacturerBAdapter
 )
 from patterns.smart_city_facade import SmartCityFacade
+
 from services.device_service import DeviceService
 from services.traffic_service import TrafficService
 
-# Create Flask application
+
+# =========================
+# Flask Application
+# =========================
+
 app = Flask(__name__)
 
-# Setting secret key
 app.config["SECRET_KEY"] = os.environ.get(
     "SECRET_KEY",
     "smart-city-development-secret-key"
 )
 
-# Initialize Singleton configuration
+
+# =========================
+# Design Patterns
+# =========================
+
+# Singleton
 system_config = SystemConfig()
+
+
+# Factory Method
 device_factories = {
     "Air Quality Sensor": AirQualitySensorFactory(),
     "Camera": CameraFactory(),
@@ -59,20 +61,31 @@ device_factories = {
     "Temperature Sensor": TemperatureSensorFactory()
 }
 
+
+# Observer
 device_subject = DeviceSubject()
 device_subject.attach(NotificationObserver())
 
+
+# Device Service
 device_service = DeviceService(
     device_factories,
     device_subject
 )
+
+
+# Strategy
 traffic_service = TrafficService({
     "fixed": FixedTimingStrategy(),
     "density": TrafficDensityStrategy(),
     "emergency": EmergencyPriorityStrategy()
 })
 
-# Database configuration
+
+# =========================
+# Database Configuration
+# =========================
+
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 DATABASE_DIR = os.path.join(BASE_DIR, "database")
 
@@ -81,10 +94,11 @@ os.makedirs(DATABASE_DIR, exist_ok=True)
 app.config["SQLALCHEMY_DATABASE_URI"] = (
     "sqlite:///" + os.path.join(DATABASE_DIR, "smart_city.db")
 )
+
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
-# Initialize database
 db.init_app(app)
+
 
 # Import models
 from models import (
@@ -93,14 +107,17 @@ from models import (
     ParkingSpot,
     EnvironmentData,
     CitizenRequest,
-    Notification,
-    User
+    Notification
 )
 
 
+# =========================
+# Dashboard
+# =========================
+
 @app.route("/")
-@demo_or_admin_required
 def dashboard():
+
     statistics = {
         "devices": IoTDevice.query.count(),
 
@@ -136,100 +153,13 @@ def dashboard():
     )
 
 
-# Citizen registration
-@app.route("/register", methods=["GET", "POST"])
-def register():
+# =========================
+# Traffic Management
+# =========================
 
-    if request.method == "POST":
-
-        name = request.form.get("name", "").strip()
-        email = request.form.get("email", "").strip().lower()
-        password = request.form.get("password", "")
-        confirm_password = request.form.get("confirm_password", "")
-
-        if not name or not email or not password:
-            flash("Please fill in all required fields.", "error")
-            return redirect(url_for("register"))
-
-        if len(password) < 8:
-            flash("Password must contain at least 8 characters.", "error")
-            return redirect(url_for("register"))
-
-        if password != confirm_password:
-            flash("Passwords do not match.", "error")
-            return redirect(url_for("register"))
-
-        existing_user = User.query.filter_by(email=email).first()
-
-        if existing_user:
-            flash("An account with this email already exists.", "error")
-            return redirect(url_for("register"))
-
-        new_user = User(
-            name=name,
-            email=email
-        )
-
-        new_user.set_password(password)
-
-        try:
-            db.session.add(new_user)
-            db.session.commit()
-
-        except Exception:
-            db.session.rollback()
-            raise
-
-        flash("Registration successful. You can now log in.", "success")
-        return redirect(url_for("login"))
-
-    return render_template("register.html")
-
-
-# Citizen login
-@app.route("/login", methods=["GET", "POST"])
-def login():
-
-    if request.method == "POST":
-
-        email = request.form.get("email", "").strip().lower()
-        password = request.form.get("password", "")
-
-        user = User.query.filter_by(email=email).first()
-
-        if user and user.check_password(password):
-
-            session.clear()
-            session["user_id"] = user.id
-
-            flash("Welcome back!", "success")
-
-            if user.role == "Admin":
-                return redirect(url_for("dashboard"))
-
-            return redirect(url_for("citizen_portal"))
-
-        flash("Invalid email or password.", "error")
-        return redirect(url_for("login"))
-
-    return render_template("login.html")
-
-
-# Citizen logout
-@app.route("/logout", methods=["POST"])
-def logout():
-
-    session.clear()
-
-    flash("You have successfully logged out.", "success")
-
-    return redirect(url_for("login"))
-
-
-# Display traffic lights
 @app.route("/traffic")
-@demo_or_admin_required
 def traffic():
+
     all_traffic_lights = TrafficLight.query.order_by(
         TrafficLight.id
     ).all()
@@ -240,14 +170,13 @@ def traffic():
     )
 
 
-
-# Add a new traffic light
 @app.route("/traffic/add", methods=["POST"])
-@admin_required
 def add_traffic_light():
+
     location = request.form.get("location", "").strip()
 
     if not location:
+        flash("Please enter a traffic light location.", "error")
         return redirect(url_for("traffic"))
 
     new_light = TrafficLight(
@@ -259,6 +188,8 @@ def add_traffic_light():
     try:
         db.session.add(new_light)
         db.session.commit()
+        flash("Traffic light added successfully.", "success")
+
     except Exception:
         db.session.rollback()
         raise
@@ -266,15 +197,16 @@ def add_traffic_light():
     return redirect(url_for("traffic"))
 
 
-# Delete a traffic light
 @app.route("/traffic/delete/<int:light_id>", methods=["POST"])
-@admin_required
 def delete_traffic_light(light_id):
-    light = TrafficLight.query.get_or_404(light_id)
+
+    light = db.get_or_404(TrafficLight, light_id)
 
     try:
         db.session.delete(light)
         db.session.commit()
+        flash("Traffic light deleted successfully.", "success")
+
     except Exception:
         db.session.rollback()
         raise
@@ -282,13 +214,14 @@ def delete_traffic_light(light_id):
     return redirect(url_for("traffic"))
 
 
-# Delete all traffic lights
 @app.route("/traffic/delete-all", methods=["POST"])
-@admin_required
 def delete_all_traffic_lights():
+
     try:
         TrafficLight.query.delete(synchronize_session=False)
         db.session.commit()
+        flash("All traffic lights have been deleted.", "success")
+
     except Exception:
         db.session.rollback()
         raise
@@ -296,9 +229,7 @@ def delete_all_traffic_lights():
     return redirect(url_for("traffic"))
 
 
-# Apply selected traffic strategy
 @app.route("/traffic/control/<int:light_id>", methods=["POST"])
-@admin_required
 def control_traffic(light_id):
 
     light = db.get_or_404(TrafficLight, light_id)
@@ -309,6 +240,16 @@ def control_traffic(light_id):
     emergency_vehicle = (
         request.form.get("emergency_vehicle") == "yes"
     )
+
+    allowed_strategies = {
+        "fixed",
+        "density",
+        "emergency"
+    }
+
+    if strategy_name not in allowed_strategies:
+        flash("Invalid traffic strategy.", "error")
+        return redirect(url_for("traffic"))
 
     traffic_service.control_traffic(
         light,
@@ -324,42 +265,47 @@ def control_traffic(light_id):
 # Parking Management
 # =========================
 
-# Display all parking spots
 @app.route("/parking")
-@demo_or_admin_required
 def parking():
+
     parking_spots = ParkingSpot.query.order_by(
         ParkingSpot.id
     ).all()
 
     statistics = {
         "total": ParkingSpot.query.count(),
+
         "available": ParkingSpot.query.filter_by(
             status="Available"
         ).count(),
+
         "occupied": ParkingSpot.query.filter_by(
             status="Occupied"
         ).count()
     }
 
     return render_template(
-    "parking.html",
-    parking_spots=parking_spots,
-    total_spots=statistics["total"],
-    available_spots=statistics["available"],
-    occupied_spots=statistics["occupied"]
-)
+        "parking.html",
+        parking_spots=parking_spots,
+        total_spots=statistics["total"],
+        available_spots=statistics["available"],
+        occupied_spots=statistics["occupied"]
+    )
 
 
-# Add a new parking spot
 @app.route("/parking/add", methods=["POST"])
-@admin_required
 def add_parking_spot():
+
     location = request.form.get("location", "").strip()
     price = request.form.get("price_per_hour", "").strip()
+    status = request.form.get("status", "Available").strip()
 
     if not location or not price:
         flash("Please fill in all fields.", "error")
+        return redirect(url_for("parking"))
+
+    if status not in {"Available", "Occupied"}:
+        flash("Invalid parking status.", "error")
         return redirect(url_for("parking"))
 
     try:
@@ -370,13 +316,14 @@ def add_parking_spot():
 
         new_spot = ParkingSpot(
             location=location,
-            status="Available",
+            status=status,
             price_per_hour=price
         )
 
         db.session.add(new_spot)
         db.session.commit()
 
+        flash("Parking spot added successfully.", "success")
 
     except ValueError:
         db.session.rollback()
@@ -389,10 +336,9 @@ def add_parking_spot():
     return redirect(url_for("parking"))
 
 
-# Toggle parking spot status
 @app.route("/parking/toggle/<int:spot_id>", methods=["POST"])
-@admin_required
 def toggle_parking_spot(spot_id):
+
     spot = db.get_or_404(ParkingSpot, spot_id)
 
     if spot.status == "Available":
@@ -411,10 +357,9 @@ def toggle_parking_spot(spot_id):
     return redirect(url_for("parking"))
 
 
-# Update parking price
 @app.route("/parking/update-price/<int:spot_id>", methods=["POST"])
-@admin_required
 def update_parking_price(spot_id):
+
     spot = db.get_or_404(ParkingSpot, spot_id)
 
     price = request.form.get("price_per_hour", "").strip()
@@ -441,10 +386,9 @@ def update_parking_price(spot_id):
     return redirect(url_for("parking"))
 
 
-# Delete a parking spot
 @app.route("/parking/delete/<int:spot_id>", methods=["POST"])
-@admin_required
 def delete_parking_spot(spot_id):
+
     spot = db.get_or_404(ParkingSpot, spot_id)
 
     try:
@@ -460,10 +404,9 @@ def delete_parking_spot(spot_id):
     return redirect(url_for("parking"))
 
 
-# Delete all parking spots
 @app.route("/parking/delete-all", methods=["POST"])
-@admin_required
 def delete_all_parking_spots():
+
     try:
         ParkingSpot.query.delete(synchronize_session=False)
         db.session.commit()
@@ -477,11 +420,16 @@ def delete_all_parking_spots():
     return redirect(url_for("parking"))
 
 
-# Display all IoT devices
+# =========================
+# IoT Devices Management
+# =========================
+
 @app.route("/devices")
-@demo_or_admin_required
 def devices():
-    all_devices = IoTDevice.query.order_by(IoTDevice.id).all()
+
+    all_devices = IoTDevice.query.order_by(
+        IoTDevice.id
+    ).all()
 
     return render_template(
         "devices.html",
@@ -489,23 +437,31 @@ def devices():
     )
 
 
-# Add a new IoT device
 @app.route("/devices/add", methods=["POST"])
-@admin_required
 def add_device():
+
     name = request.form.get("name", "").strip()
     device_type = request.form.get("device_type", "").strip()
     location = request.form.get("location", "").strip()
 
-    device_service.add_device(name, device_type, location)
+    if not name or not device_type or not location:
+        flash("Please fill in all device fields.", "error")
+        return redirect(url_for("devices"))
+
+    device_service.add_device(
+        name,
+        device_type,
+        location
+    )
+
+    flash("Device added successfully.", "success")
 
     return redirect(url_for("devices"))
 
 
-# Change device status using Command and Observer Patterns
 @app.route("/devices/toggle/<int:device_id>", methods=["POST"])
-@admin_required
 def toggle_device(device_id):
+
     device = db.get_or_404(IoTDevice, device_id)
 
     device_service.toggle_device(device)
@@ -513,23 +469,25 @@ def toggle_device(device_id):
     return redirect(url_for("devices"))
 
 
-# Delete a device
 @app.route("/devices/delete/<int:device_id>", methods=["POST"])
-@admin_required
 def delete_device(device_id):
+
     device = db.get_or_404(IoTDevice, device_id)
 
     device_service.delete_device(device)
 
     return redirect(url_for("devices"))
 
-# Delete all devices
+
 @app.route("/devices/delete-all", methods=["POST"])
-@admin_required
 def delete_all_devices():
+
     try:
         IoTDevice.query.delete(synchronize_session=False)
         db.session.commit()
+
+        flash("All devices have been deleted.", "success")
+
     except Exception:
         db.session.rollback()
         raise
@@ -537,10 +495,13 @@ def delete_all_devices():
     return redirect(url_for("devices"))
 
 
-# Display system notifications
+# =========================
+# Notifications
+# =========================
+
 @app.route("/notifications")
-@demo_or_admin_required
 def notifications():
+
     all_notifications = Notification.query.order_by(
         Notification.created_at.desc()
     ).all()
@@ -551,12 +512,30 @@ def notifications():
     )
 
 
-# Clear all system notifications
 @app.route("/notifications/clear", methods=["POST"])
-@admin_required
 def clear_notifications():
+
     try:
         Notification.query.delete()
+        db.session.commit()
+
+        flash("All notifications have been cleared.", "success")
+
+    except Exception:
+        db.session.rollback()
+        raise
+
+    return redirect(url_for("notifications"))
+
+
+@app.route("/notifications/read/<int:notification_id>", methods=["POST"])
+def mark_notification_read(notification_id):
+
+    notification = db.get_or_404(Notification, notification_id)
+
+    notification.is_read = True
+
+    try:
         db.session.commit()
     except Exception:
         db.session.rollback()
@@ -565,34 +544,31 @@ def clear_notifications():
     return redirect(url_for("notifications"))
 
 
-# Mark a notification as read
-@app.route("/notifications/read/<int:notification_id>", methods=["POST"])
-@admin_required
-def mark_notification_read(notification_id):
-    notification = Notification.query.get_or_404(notification_id)
-
-    notification.is_read = True
-    db.session.commit()
-
-    return redirect(url_for("notifications"))
-
-
-# Delete a single notification
 @app.route("/notifications/delete/<int:notification_id>", methods=["POST"])
-@admin_required
 def delete_notification(notification_id):
-    notification = Notification.query.get_or_404(notification_id)
 
-    db.session.delete(notification)
-    db.session.commit()
+    notification = db.get_or_404(Notification, notification_id)
+
+    try:
+        db.session.delete(notification)
+        db.session.commit()
+
+        flash("Notification deleted successfully.", "success")
+
+    except Exception:
+        db.session.rollback()
+        raise
 
     return redirect(url_for("notifications"))
 
 
-# Display system configuration
+# =========================
+# System Information
+# =========================
+
 @app.route("/system-info")
-@demo_or_admin_required
 def system_info():
+
     config_data = system_config.get_config()
 
     return render_template(
@@ -601,9 +577,12 @@ def system_info():
     )
 
 
-# Display external device integration
+# =========================
+# Device Integration
+# Adapter Pattern
+# =========================
+
 @app.route("/device-integration")
-@demo_or_admin_required
 def device_integration():
 
     manufacturer_a = ManufacturerADevice()
@@ -612,7 +591,7 @@ def device_integration():
     adapter_a = ManufacturerAAdapter(manufacturer_a)
     adapter_b = ManufacturerBAdapter(manufacturer_b)
 
-    devices = [
+    devices_list = [
         {
             "manufacturer": "Manufacturer A",
             "original_method": "get_connection_info()",
@@ -627,26 +606,30 @@ def device_integration():
         }
     ]
 
-    total_devices = len(devices)
+    total_devices = len(devices_list)
+
     online_devices = sum(
-        1 for device in devices
+        1 for device in devices_list
         if device["status"] == "Online"
     )
+
     offline_devices = total_devices - online_devices
 
     return render_template(
         "device_integration.html",
-        devices=devices,
+        devices=devices_list,
         total_devices=total_devices,
         online_devices=online_devices,
         offline_devices=offline_devices
     )
 
 
+# =========================
+# City Overview
+# Facade Pattern
+# =========================
 
-# Display centralized city overview
 @app.route("/city-overview")
-@demo_or_admin_required
 def city_overview():
 
     facade = SmartCityFacade()
@@ -659,35 +642,13 @@ def city_overview():
     )
 
 
-# Citizen Portal
-@app.route("/citizen-portal")
-@login_required
-def citizen_portal():
-
-    user_id = session.get("user_id")
-
-    if not user_id:
-        flash("Please log in to access the Citizen Portal.", "error")
-        return redirect(url_for("login"))
-
-    user = db.get_or_404(User, user_id)
-
-    user_requests = CitizenRequest.query.filter_by(
-        user_id=user.id
-    ).order_by(
-        CitizenRequest.created_at.desc()
-    ).all()
-
-    return render_template(
-        "citizen_portal.html",
-        user=user,
-        requests_list=user_requests
-    )
-
+# =========================
+# Citizen Requests
+# =========================
 
 @app.route("/citizen-requests")
-@demo_or_admin_required
 def citizen_requests():
+
     requests_list = CitizenRequest.query.order_by(
         CitizenRequest.created_at.desc()
     ).all()
@@ -698,16 +659,74 @@ def citizen_requests():
     )
 
 
+@app.route("/citizen-requests/submit", methods=["POST"])
+def submit_citizen_request():
+
+    citizen_name = request.form.get(
+        "citizen_name", ""
+    ).strip()
+
+    category = request.form.get(
+        "category", ""
+    ).strip()
+
+    description = request.form.get(
+        "description", ""
+    ).strip()
+
+    department_mapping = {
+        "Road Maintenance": "Road Maintenance Department",
+        "Street Lighting": "Electrical Services",
+        "Waste Management": "Sanitation Department",
+        "Water Supply": "Water Services",
+        "Public Transportation": "Transport Department",
+        "Other": "General City Services"
+    }
+
+    if (
+        not citizen_name
+        or not category
+        or not description
+        or category not in department_mapping
+    ):
+        flash("Please provide valid request information.", "error")
+        return redirect(url_for("citizen_requests"))
+
+    new_request = CitizenRequest(
+        user_id=None,
+        citizen_name=citizen_name,
+        category=category,
+        description=description,
+        status="Pending",
+        assigned_department=department_mapping[category]
+    )
+
+    try:
+        db.session.add(new_request)
+        db.session.commit()
+
+        flash("Citizen request submitted successfully.", "success")
+
+    except Exception:
+        db.session.rollback()
+        raise
+
+    return redirect(url_for("citizen_requests"))
+
+
 @app.route(
     "/citizen-requests/<int:request_id>/status",
     methods=["POST"]
 )
-@admin_required
 def update_citizen_request_status(request_id):
 
-    citizen_request = CitizenRequest.query.get_or_404(request_id)
+    citizen_request = db.get_or_404(
+        CitizenRequest,
+        request_id
+    )
 
     new_status = request.form.get("status")
+
     admin_comment = request.form.get(
         "admin_comment", ""
     ).strip()
@@ -721,6 +740,7 @@ def update_citizen_request_status(request_id):
     }
 
     if new_status not in allowed_statuses:
+        flash("Invalid request status.", "error")
         return redirect(url_for("citizen_requests"))
 
     try:
@@ -729,111 +749,69 @@ def update_citizen_request_status(request_id):
 
         db.session.commit()
 
+        flash("Request status updated successfully.", "success")
+
     except Exception:
         db.session.rollback()
         raise
 
     return redirect(url_for("citizen_requests"))
-
-
-
-@app.route("/citizen-requests/submit", methods=["POST"])
-@login_required
-def submit_citizen_request():
-
-    user_id = session.get("user_id")
-
-    if not user_id:
-        flash("Please log in to submit a request.", "error")
-        return redirect(url_for("login"))
-
-    user = db.get_or_404(User, user_id)
-
-    category = request.form.get("category", "").strip()
-    description = request.form.get("description", "").strip()
-
-    department_mapping = {
-        "Road Maintenance": "Road Maintenance Department",
-        "Street Lighting": "Electrical Services",
-        "Waste Management": "Sanitation Department",
-        "Water Supply": "Water Services",
-        "Public Transportation": "Transport Department",
-        "Other": "General City Services"
-    }
-
-    if (
-        not category
-        or not description
-        or category not in department_mapping
-    ):
-        flash("Please provide valid request information.", "error")
-        return redirect(url_for("citizen_portal"))
-
-    new_request = CitizenRequest(
-        user_id=user.id,
-        citizen_name=user.name,
-        category=category,
-        description=description,
-        status="Pending",
-        assigned_department=department_mapping[category]
-    )
-
-    try:
-        db.session.add(new_request)
-        db.session.commit()
-
-    except Exception:
-        db.session.rollback()
-        raise
-
-    flash("Your request has been submitted successfully.", "success")
-
-    return redirect(url_for("citizen_portal"))
 
 
 @app.route(
     "/citizen-requests/delete/<int:request_id>",
     methods=["POST"]
 )
-@admin_required
 def delete_citizen_request(request_id):
 
-    citizen_request = CitizenRequest.query.get_or_404(request_id)
+    citizen_request = db.get_or_404(
+        CitizenRequest,
+        request_id
+    )
 
     try:
         db.session.delete(citizen_request)
         db.session.commit()
 
+        flash("Citizen request deleted successfully.", "success")
+
     except Exception:
         db.session.rollback()
         raise
-
-    flash("Citizen request deleted successfully.", "success")
 
     return redirect(url_for("citizen_requests"))
 
 
 @app.route("/citizen-requests/delete-all", methods=["POST"])
-@admin_required
 def delete_all_citizen_requests():
 
     try:
-        CitizenRequest.query.delete(synchronize_session=False)
+        CitizenRequest.query.delete(
+            synchronize_session=False
+        )
+
         db.session.commit()
+
+        flash("All citizen requests have been deleted.", "success")
 
     except Exception:
         db.session.rollback()
         raise
 
-    flash("All citizen requests have been deleted.", "success")
-
     return redirect(url_for("citizen_requests"))
 
 
-# Create database tables
+# =========================
+# Database Initialization
+# =========================
+
 with app.app_context():
     db.create_all()
 
+
+# =========================
+# Run Application
+# =========================
 
 if __name__ == "__main__":
     app.run(

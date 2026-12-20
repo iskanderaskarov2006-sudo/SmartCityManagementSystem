@@ -24,25 +24,14 @@
         </div>
 
         <div class="sc-header-actions">
-
-    <div class="sc-system-status">
-        <span class="status-indicator"></span>
-        System Online
-    </div>
-
-    {% if session.get('user_id') %}
-    <form method="POST" action="{{ url_for('logout') }}">
-        <button type="submit" class="sc-logout-btn">
-            Logout
-        </button>
-    </form>
-    {% else %}
-    <span class="demo-mode-label">Public Demo</span>
-    {% endif %}
-
-</div>
+            <div class="sc-system-status">
+                <span class="status-indicator"></span>
+                System Online
+            </div>
+        </div>
 
     </header>
+
 
     <nav class="sc-navigation">
 
@@ -61,7 +50,9 @@
             🚦 Traffic Management
         </a>
 
-        <a href="{{ url_for('parking') }}"><span>🅿️</span> Parking</a>
+        <a href="{{ url_for('parking') }}">
+            🅿️ Parking
+        </a>
 
         <a href="{{ url_for('notifications') }}"
            class="{% if request.endpoint == 'notifications' %}active{% endif %}">
@@ -84,11 +75,12 @@
         </a>
 
         <a href="{{ url_for('citizen_requests') }}"
-           class="{% if request.endpoint == 'citizen_requests' %}active{% endif %}">
+           class="active">
             📨 Citizen Requests
         </a>
 
     </nav>
+
 
     <main class="sc-main citizen-requests-main">
 
@@ -100,14 +92,134 @@
                 <h2>Citizen Requests Management</h2>
 
                 <p>
-                    Review citizen reports, manage requests
+                    Create citizen reports, manage requests
                     and monitor problem resolution.
                 </p>
             </div>
 
         </section>
-        
-        {% if session.get('user_id') %}
+
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="citizen-flash-messages">
+                    {% for category, message in messages %}
+                        <div class="citizen-flash {{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+
+        <!-- CREATE REQUEST -->
+
+        <section class="analytics-panel citizen-requests-panel">
+
+            <div class="analytics-title">
+
+                <div>
+                    <h2>Create New Request</h2>
+                    <p>Register a new citizen report in the system.</p>
+                </div>
+
+                <span class="analytics-section-icon">✉️</span>
+
+            </div>
+
+            <form method="POST"
+                  action="{{ url_for('submit_citizen_request') }}"
+                  class="citizen-create-form">
+
+                <div class="citizen-form-group">
+
+                    <label for="citizen-name">
+                        Citizen Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="citizen-name"
+                        name="citizen_name"
+                        maxlength="100"
+                        placeholder="Enter citizen name"
+                        required>
+
+                </div>
+
+
+                <div class="citizen-form-group">
+
+                    <label for="request-category">
+                        Request Category
+                    </label>
+
+                    <select
+                        id="request-category"
+                        name="category"
+                        required>
+
+                        <option value="">Select a category</option>
+
+                        <option value="Road Maintenance">
+                            Road Maintenance
+                        </option>
+
+                        <option value="Street Lighting">
+                            Street Lighting
+                        </option>
+
+                        <option value="Waste Management">
+                            Waste Management
+                        </option>
+
+                        <option value="Water Supply">
+                            Water Supply
+                        </option>
+
+                        <option value="Public Transportation">
+                            Public Transportation
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="citizen-form-group">
+
+                    <label for="request-description">
+                        Description
+                    </label>
+
+                    <textarea
+                        id="request-description"
+                        name="description"
+                        rows="4"
+                        placeholder="Describe the problem..."
+                        required></textarea>
+
+                </div>
+
+
+                <button type="submit" class="request-update-btn">
+                    + Submit Request
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- REGISTERED REQUESTS -->
+
         <section class="analytics-panel citizen-requests-panel">
 
             <div class="analytics-title">
@@ -116,22 +228,23 @@
                     <h2>Registered Requests</h2>
                     <p>All submitted citizen requests</p>
                 </div>
-                
+
                 {% if requests_list %}
-<form method="POST"
-      action="{{ url_for('delete_all_citizen_requests') }}"
-      onsubmit="return confirm('WARNING! Are you sure you want to delete ALL citizen requests? This action cannot be undone.');">
+                    <form method="POST"
+                          action="{{ url_for('delete_all_citizen_requests') }}"
+                          onsubmit="return confirm('WARNING! Are you sure you want to delete ALL citizen requests? This action cannot be undone.');">
 
-    <button type="submit" class="request-delete-all-btn">
-        🗑 Delete All Requests
-    </button>
+                        <button type="submit" class="request-delete-all-btn">
+                            🗑 Delete All Requests
+                        </button>
 
-</form>
-{% endif %}
+                    </form>
+                {% endif %}
 
                 <span class="analytics-section-icon">📨</span>
 
             </div>
+
 
             {% if requests_list %}
 
@@ -157,6 +270,7 @@
 
                             </div>
 
+
                             <div class="citizen-request-info">
 
                                 <p>
@@ -181,6 +295,7 @@
 
                             </div>
 
+
                             {% if item.admin_comment %}
 
                                 <div class="citizen-admin-comment">
@@ -189,6 +304,9 @@
                                 </div>
 
                             {% endif %}
+
+
+                            <!-- UPDATE REQUEST STATUS -->
 
                             <div class="citizen-request-actions">
 
@@ -229,6 +347,7 @@
 
                                     </select>
 
+
                                     <label for="admin-comment-{{ item.id }}">
                                         Admin Comment
                                     </label>
@@ -240,21 +359,28 @@
                                         maxlength="2000"
                                         placeholder="Enter an explanation or progress update...">{{ item.admin_comment or '' }}</textarea>
 
+
                                     <button type="submit"
                                             class="request-update-btn">
                                         Update Status →
                                     </button>
 
                                 </form>
+
+
+                                <!-- DELETE REQUEST -->
+
                                 <form method="POST"
-      action="{{ url_for('delete_citizen_request', request_id=item.id) }}"
-      onsubmit="return confirm('Are you sure you want to delete this request? This action cannot be undone.');">
+                                      action="{{ url_for('delete_citizen_request', request_id=item.id) }}"
+                                      onsubmit="return confirm('Are you sure you want to delete this request? This action cannot be undone.');">
 
-    <button type="submit" class="request-delete-btn">
-        🗑 Delete Request
-    </button>
+                                    <button type="submit"
+                                            class="request-delete-btn">
+                                        🗑 Delete Request
+                                    </button>
 
-</form>
+                                </form>
+
                             </div>
 
                         </div>
@@ -262,6 +388,7 @@
                     {% endfor %}
 
                 </div>
+
 
             {% else %}
 
@@ -281,33 +408,8 @@
             {% endif %}
 
         </section>
-        {% else %}
 
-<section class="analytics-panel citizen-requests-panel">
 
-    <div class="analytics-title">
-        <div>
-            <h2>Citizen Requests</h2>
-            <p>Public Service Management</p>
-        </div>
-
-        <span class="analytics-section-icon">📨</span>
-    </div>
-
-    <div class="citizen-requests-empty">
-        <span>🔒</span>
-
-        <h3>Administrator Access Required</h3>
-
-        <p>
-            Citizen requests contain private information
-            and are available only to authorized administrators.
-        </p>
-    </div>
-
-</section>
-
-{% endif %}
         <footer class="sc-footer">
             <p>Smart City Management System | Citizen Services Management</p>
         </footer>
