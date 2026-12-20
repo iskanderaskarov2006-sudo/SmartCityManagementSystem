@@ -343,68 +343,59 @@
 
                             <td>
 
-                                <div class="parking-actions">
+    <div class="parking-actions">
 
-                                    <form action="{{ url_for('toggle_parking_spot', spot_id=spot.id) }}"
-                                          method="POST">
+        <form action="{{ url_for('toggle_parking_spot', spot_id=spot.id) }}"
+              method="POST">
 
-                                        {% if spot.status == "Available" %}
+            {% if spot.status == "Available" %}
+                <button type="submit"
+                        class="parking-action-btn occupy-btn">
+                    Mark Occupied
+                </button>
 
-    <span class="parking-status available">
-        <span></span>
-        Available
-    </span>
+            {% elif spot.status == "Occupied" %}
+                <button type="submit"
+                        class="parking-action-btn available-btn">
+                    Mark Available
+                </button>
+            {% endif %}
 
-{% elif spot.status == "Reserved" %}
+        </form>
 
-    <span class="parking-status reserved">
-        <span></span>
-        Reserved
-    </span>
+        <form action="{{ url_for('update_parking_price', spot_id=spot.id) }}"
+              method="POST"
+              class="parking-price-form">
 
-{% else %}
+            <input type="number"
+                   name="price_per_hour"
+                   min="0"
+                   step="0.01"
+                   value="{{ spot.price_per_hour }}"
+                   required>
 
-    <span class="parking-status occupied">
-        <span></span>
-        Occupied
-    </span>
+            <button type="submit"
+                    class="parking-action-btn price-btn">
+                Update Price
+            </button>
 
-{% endif %}
+        </form>
 
-                                    </form>
+        <form action="{{ url_for('delete_parking_spot', spot_id=spot.id) }}"
+              method="POST"
+              onsubmit="return confirm('Delete this parking spot?');">
 
-                                    <form action="{{ url_for('update_parking_price', spot_id=spot.id) }}"
-                                          method="POST"
-                                          class="parking-price-form">
+            <button type="submit"
+                    class="parking-action-btn parking-delete-btn">
+                Delete
+            </button>
 
-                                        <input type="number"
-                                               name="price_per_hour"
-                                               min="0"
-                                               step="0.01"
-                                               value="{{ spot.price_per_hour }}"
-                                               required>
+        </form>
 
-                                        <button type="submit"
-                                                class="parking-action-btn price-btn">
-                                            Update Price
-                                        </button>
+    </div>
 
-                                    </form>
+</td>
 
-                                    <form action="{{ url_for('delete_parking_spot', spot_id=spot.id) }}"
-                                          method="POST"
-                                          onsubmit="return confirm('Delete this parking spot?');">
-
-                                        <button type="submit"
-                                                class="parking-action-btn parking-delete-btn">
-                                            Delete
-                                        </button>
-
-                                    </form>
-
-                                </div>
-
-                            </td>
 
                         </tr>
                         {% endfor %}
