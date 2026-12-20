@@ -270,6 +270,17 @@ def update_parking_statuses():
 
     for spot in parking_spots:
 
+        # Find expired reservations
+        expired_reservations = ParkingReservation.query.filter(
+            ParkingReservation.parking_spot_id == spot.id,
+            ParkingReservation.status == "Active",
+            ParkingReservation.end_time <= current_time
+        ).all()
+
+        for reservation in expired_reservations:
+            db.session.delete(reservation)
+
+        # Check whether a reservation is currently active
         active_reservation = ParkingReservation.query.filter(
             ParkingReservation.parking_spot_id == spot.id,
             ParkingReservation.status == "Active",
