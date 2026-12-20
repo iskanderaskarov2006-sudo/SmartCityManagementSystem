@@ -506,9 +506,6 @@ def create_parking_reservation():
             )
             return redirect(url_for("parking"))
 
-        print("Hourly price:", spot.price_per_hour)
-        print("Duration:", duration_hours)
-        print("Total:", total_price)
         duration_hours = (
             end_time - start_time
         ).total_seconds() / 3600
