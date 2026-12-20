@@ -429,10 +429,24 @@ def delete_parking_spot(spot_id):
 def delete_all_parking_spots():
 
     try:
-        ParkingSpot.query.delete(synchronize_session=False)
+        # Load all parking spots
+        parking_spots = ParkingSpot.query.all()
+
+        # Delete reservations associated with each spot
+        for spot in parking_spots:
+            for reservation in spot.reservations:
+                db.session.delete(reservation)
+
+        # Delete all parking spots
+        for spot in parking_spots:
+            db.session.delete(spot)
+
         db.session.commit()
 
-        flash("All parking spots have been deleted.", "success")
+        flash(
+            "All parking spots and reservations have been deleted.",
+            "success"
+        )
 
     except Exception:
         db.session.rollback()
