@@ -503,9 +503,9 @@ textarea:focus-visible {
             transparent 42%
         ),
         linear-gradient(
-            rgba(2, 10, 25, 0.42),
-            rgba(2, 10, 25, 0.52)
-        ),
+    rgba(2, 10, 25, 0.62),
+    rgba(2, 10, 25, 0.72)
+),
         url("../images/smart-city-bg.png");
 
     background-size: 100% 100%;
