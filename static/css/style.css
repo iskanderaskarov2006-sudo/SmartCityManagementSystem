@@ -6042,3 +6042,38 @@ html {
     text-align: center;
     display: block;
 }
+/* Keep Dashboard and Notifications layouts consistent */
+
+main.sc-main.sc-dashboard-main,
+main.sc-main.notifications-main {
+    max-width: 1600px !important;
+    width: 100%;
+    margin: 0 auto !important;
+    padding: 25px 4% 55px !important;
+    box-sizing: border-box;
+}
+
+/* Align page headings */
+
+.sc-dashboard-main .sc-heading,
+.notifications-main .sc-heading {
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 22px !important;
+    width: 100%;
+    margin: 0 0 48px !important;
+    padding: 0 !important;
+    text-align: left !important;
+}
+
+.sc-dashboard-main .sc-heading-icon,
+.notifications-main .sc-heading-icon {
+    flex-shrink: 0;
+}
+
+.sc-dashboard-main .sc-heading h2,
+.notifications-main .sc-heading h2 {
+    margin: 0 !important;
+    line-height: 1.3;
+}
