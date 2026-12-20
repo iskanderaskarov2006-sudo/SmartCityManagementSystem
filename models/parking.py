@@ -62,6 +62,10 @@ class ParkingReservation(db.Model):
     )
 
     parking_spot = db.relationship(
-        "ParkingSpot",
-        backref=db.backref("reservations", lazy=True)
+    "ParkingSpot",
+    backref=db.backref(
+        "reservations",
+        lazy=True,
+        cascade="all, delete-orphan"
     )
+)

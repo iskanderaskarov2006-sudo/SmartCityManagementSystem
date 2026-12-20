@@ -406,8 +406,17 @@ def delete_parking_spot(spot_id):
     spot = db.get_or_404(ParkingSpot, spot_id)
 
     try:
+        ParkingReservation.query.filter_by(
+            parking_spot_id=spot.id
+        ).delete(synchronize_session=False)
+
         db.session.delete(spot)
         db.session.commit()
+
+        flash(
+            "Parking spot and its reservations deleted successfully.",
+            "success"
+        )
 
     except Exception:
         db.session.rollback()
