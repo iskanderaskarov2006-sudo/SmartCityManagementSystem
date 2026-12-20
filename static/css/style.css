@@ -5703,9 +5703,11 @@ body.modal-open {
 
 .parking-actions {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 9px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
 }
 
 .parking-actions form {
@@ -5754,21 +5756,11 @@ body.modal-open {
 
 .parking-price-form {
     display: flex;
+    flex-direction: row;
     align-items: center;
-    gap: 7px;
-}
-
-.parking-price-form input {
-    width: 105px;
-    min-height: 34px;
-    margin: 0;
-    padding: 6px 9px;
-    box-sizing: border-box;
-
-    color: #ffffff;
-    background: rgba(2, 19, 39, 0.85);
-    border: 1px solid rgba(66, 177, 220, 0.4);
-    border-radius: 7px;
+    gap: 10px;
+    margin: 12px 0 0 0;
+    flex-wrap: nowrap;
 }
 
 .parking-delete-btn {
@@ -5877,10 +5869,6 @@ body.modal-open {
 
     .parking-add-btn {
         width: 100%;
-    }
-
-    .parking-price-form {
-        flex-wrap: wrap;
     }
 }
 /* Keep Parking header and navigation identical */
@@ -6134,21 +6122,7 @@ main.sc-main.notifications-main {
     margin: 0 !important;
     line-height: 1.3;
 }
-.parking-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    width: 100%;
-}
-
-.parking-price-form {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 12px;
-}
-
 .parking-actions form:last-child {
-    margin-left: auto;
-    margin-top: 12px;
+    margin: 12px 0 0 auto;
+    flex-shrink: 0;
 }
