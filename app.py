@@ -277,9 +277,6 @@ def update_parking_statuses():
             ParkingReservation.end_time > current_time
         ).first()
 
-        if spot.status == "Occupied":
-            continue
-
         if active_reservation:
             spot.status = "Reserved"
         else:
@@ -355,27 +352,6 @@ def add_parking_spot():
     except ValueError:
         db.session.rollback()
         flash("Please enter a valid non-negative price.", "error")
-
-    except Exception:
-        db.session.rollback()
-        raise
-
-    return redirect(url_for("parking"))
-
-
-@app.route("/parking/toggle/<int:spot_id>", methods=["POST"])
-def toggle_parking_spot(spot_id):
-
-    spot = db.get_or_404(ParkingSpot, spot_id)
-
-    if spot.status == "Available":
-        spot.status = "Occupied"
-    else:
-        spot.status = "Available"
-
-    try:
-        db.session.commit()
-        flash("Parking status updated successfully.", "success")
 
     except Exception:
         db.session.rollback()

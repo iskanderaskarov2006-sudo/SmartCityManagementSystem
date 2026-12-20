@@ -345,24 +345,6 @@
 
     <div class="parking-actions">
 
-        <form action="{{ url_for('toggle_parking_spot', spot_id=spot.id) }}"
-              method="POST">
-
-            {% if spot.status == "Available" %}
-                <button type="submit"
-                        class="parking-action-btn occupy-btn">
-                    Mark Occupied
-                </button>
-
-            {% elif spot.status == "Occupied" %}
-                <button type="submit"
-                        class="parking-action-btn available-btn">
-                    Mark Available
-                </button>
-            {% endif %}
-
-        </form>
-
         <form action="{{ url_for('update_parking_price', spot_id=spot.id) }}"
               method="POST"
               class="parking-price-form">
