@@ -538,6 +538,23 @@ def cancel_parking_reservation(reservation_id):
     return redirect(url_for("parking"))
 
 
+@app.route("/parking/reservations/clear", methods=["POST"])
+def clear_parking_reservations():
+
+    try:
+        ParkingReservation.query.delete(
+            synchronize_session=False
+        )
+
+        db.session.commit()
+
+        return redirect(url_for("parking"))
+
+    except Exception:
+        db.session.rollback()
+        raise
+
+
 # =========================
 # IoT Devices Management
 # =========================
