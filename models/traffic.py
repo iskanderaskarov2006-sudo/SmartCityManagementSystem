@@ -22,3 +22,14 @@ class TrafficLight(db.Model):
         nullable=False,
         default=True
     )
+
+    fixed_timing_enabled = db.Column(
+        db.Boolean,
+        nullable=False,
+        default=False
+    )
+
+    next_switch_at = db.Column(
+        db.DateTime,
+        nullable=True
+    )
