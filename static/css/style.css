@@ -6126,3 +6126,32 @@ main.sc-main.notifications-main {
     margin: 12px 0 0 auto;
     flex-shrink: 0;
 }
+/* Traffic Light Countdown */
+
+.traffic-countdown {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    text-align: center;
+}
+
+.countdown-label {
+    color: #a9bfd3;
+    font-size: 13px;
+}
+
+.countdown-value {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.countdown-inactive {
+    color: #91a4b8;
+    font-size: 13px;
+}

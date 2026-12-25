@@ -104,7 +104,8 @@
 
                     {% for light in traffic_lights %}
 
-                        <article class="traffic-control-card">
+                        <article class="traffic-control-card"
+         data-light-id="{{ light.id }}">
 
                             <div class="traffic-card-top">
                                 <div>
@@ -152,22 +153,29 @@
                                     </div>
 
                                     <div class="signal-state-text">
-                                        {% if light.current_state == "Green" %}
-                                            <strong class="signal-green-text">
-                                                Green
-                                            </strong>
-                                        {% elif light.current_state == "Yellow" %}
-                                            <strong class="signal-yellow-text">
-                                                Yellow
-                                            </strong>
-                                        {% else %}
-                                            <strong class="signal-red-text">
-                                                Red
-                                            </strong>
-                                        {% endif %}
-                                    </div>
+    <strong class="signal-state-label
+        {% if light.current_state == 'Green' %}
+            signal-green-text
+        {% elif light.current_state == 'Yellow' %}
+            signal-yellow-text
+        {% else %}
+            signal-red-text
+        {% endif %}">
+        {{ light.current_state }}
+    </strong>
+</div>
 
                                 </div>
+                                <div class="traffic-countdown">
+    {% if light.fixed_timing_enabled and light.next_switch_at %}
+        <span class="countdown-label">Next signal change in</span>
+        <strong class="countdown-value">--</strong>
+    {% else %}
+        <span class="countdown-inactive">
+            Automatic timing is inactive
+        </span>
+    {% endif %}
+</div>
 
                             </div>
 
@@ -431,6 +439,115 @@
                 closeModal();
             }
         });
+                // Traffic light live updates
+
+        const trafficStatusUrl = "{{ url_for('traffic_status') }}";
+
+        async function updateTrafficLights() {
+            try {
+                const response = await fetch(trafficStatusUrl);
+
+                if (!response.ok) {
+                    return;
+                }
+
+                const lights = await response.json();
+
+                lights.forEach(light => {
+
+                    const card = document.querySelector(
+                        `[data-light-id="${light.id}"]`
+                    );
+
+                    if (!card) return;
+
+                    const signalLights = card.querySelectorAll(
+                        ".signal-light"
+                    );
+
+                    const stateLabel = card.querySelector(
+                        ".signal-state-label"
+                    );
+
+                    const countdown = card.querySelector(
+                        ".traffic-countdown"
+                    );
+
+                    const states = ["Red", "Yellow", "Green"];
+
+                    signalLights.forEach((element, index) => {
+                        element.className = "signal-light";
+                    });
+
+                    const activeIndex = states.indexOf(
+                        light.current_state
+                    );
+
+                    if (activeIndex !== -1) {
+                        const activeClasses = [
+                            "signal-active-red",
+                            "signal-active-yellow",
+                            "signal-active-green"
+                        ];
+
+                        signalLights[activeIndex].classList.add(
+                            activeClasses[activeIndex]
+                        );
+                    }
+
+                    if (stateLabel) {
+                        stateLabel.textContent = light.current_state;
+
+                        stateLabel.className = "signal-state-label";
+
+                        if (light.current_state === "Red") {
+                            stateLabel.classList.add("signal-red-text");
+                        } else if (light.current_state === "Yellow") {
+                            stateLabel.classList.add("signal-yellow-text");
+                        } else {
+                            stateLabel.classList.add("signal-green-text");
+                        }
+                    }
+
+                    if (countdown) {
+
+                        if (
+                            light.fixed_timing_enabled &&
+                            light.next_switch_at !== null
+                        ) {
+                            const remaining = Math.max(
+                                0,
+                                Math.ceil(
+                                    (light.next_switch_at - Date.now()) / 1000
+                                )
+                            );
+
+                            countdown.innerHTML = `
+                                <span class="countdown-label">
+                                    Next signal change in
+                                </span>
+                                <strong class="countdown-value">
+                                    ${remaining}s
+                                </strong>
+                            `;
+                        } else {
+                            countdown.innerHTML = `
+                                <span class="countdown-inactive">
+                                    Automatic timing is inactive
+                                </span>
+                            `;
+                        }
+                    }
+                });
+
+            } catch (error) {
+                console.error("Traffic update error:", error);
+            }
+        }
+
+        updateTrafficLights();
+
+        setInterval(updateTrafficLights, 1000);
     </script>
 
 </body>

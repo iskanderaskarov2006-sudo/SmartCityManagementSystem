@@ -33,13 +33,9 @@ class FixedTimingStrategy(TrafficStrategy):
     ):
         self.validate_input(current_state, traffic_density)
 
-        signal_sequence = ["Red", "Yellow", "Green"]
-
-        current_index = signal_sequence.index(current_state)
-
-        next_index = (current_index + 1) % len(signal_sequence)
-
-        return signal_sequence[next_index]
+        # Keep the current signal when Fixed Timing is selected.
+        # The automatic scheduler handles the next transitions.
+        return current_state
 
 
 class TrafficDensityStrategy(TrafficStrategy):

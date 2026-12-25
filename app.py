@@ -1,7 +1,8 @@
+from apscheduler.schedulers.background import BackgroundScheduler
 import os
-from datetime import datetime
+from datetime import datetime, timezone
 from sqlalchemy import func
-from flask import Flask, render_template, request, redirect, url_for, flash
+from flask import Flask, render_template, request, redirect, url_for, flash, jsonify
 
 from extensions import db
 
@@ -169,6 +170,42 @@ def traffic():
         "traffic.html",
         traffic_lights=all_traffic_lights
     )
+
+
+@app.route("/traffic/status")
+def traffic_status():
+
+    lights = TrafficLight.query.order_by(
+        TrafficLight.id
+    ).all()
+
+    result = []
+
+    for light in lights:
+
+        next_switch_timestamp = None
+
+        if light.next_switch_at:
+            switch_time = light.next_switch_at
+
+            if switch_time.tzinfo is None:
+                switch_time = switch_time.replace(
+                    tzinfo=timezone.utc
+                )
+
+            next_switch_timestamp = int(
+                switch_time.timestamp() * 1000
+            )
+
+        result.append({
+            "id": light.id,
+            "current_state": light.current_state,
+            "fixed_timing_enabled": light.fixed_timing_enabled,
+            "is_active": light.is_active,
+            "next_switch_at": next_switch_timestamp
+        })
+
+    return jsonify(result)
 
 
 @app.route("/traffic/add", methods=["POST"])
@@ -986,12 +1023,40 @@ with app.app_context():
 
 
 # =========================
+# Traffic Light Scheduler
+# =========================
+
+def run_traffic_cycle():
+    with app.app_context():
+        traffic_service.update_fixed_timing()
+
+
+# =========================
 # Run Application
 # =========================
 
 if __name__ == "__main__":
-    app.run(
-        host="127.0.0.1",
-        port=5000,
-        debug=False
+
+    scheduler = BackgroundScheduler(timezone="UTC")
+
+    scheduler.add_job(
+        func=run_traffic_cycle,
+        trigger="interval",
+        seconds=1,
+        id="traffic_light_cycle",
+        replace_existing=True,
+        max_instances=1,
+        coalesce=True
     )
+
+    scheduler.start()
+
+    try:
+        app.run(
+            host="127.0.0.1",
+            port=5000,
+            debug=False
+        )
+
+    finally:
+        scheduler.shutdown(wait=False)
